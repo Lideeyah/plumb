@@ -1,4 +1,4 @@
-Plumb verification, 2026-12-28T13:50:00.171Z, commit f4a9556
+Plumb verification, 2026-12-28T14:11:01.053Z, commit d59345b
 
 Measurement integrity
 PASS  1  Every rendered figure traces to a stored result with a sample size and time
@@ -14,13 +14,13 @@ The two effects
 PASS  5  One item is a knowledge failure and another a language failure
          jamb-deadline is wrong in all 5 languages; nafdac-directive is right in English and wrong in yo, ig, ha. Of 43: {"known":0,"language-failure":7,"knowledge-failure":31,"mixed":5} (0.0 s)
 PASS  6  Token premium is measured with a real tokeniser on real text
-         yo 2.17x (Belebele passages, 488), ig 1.65x (Belebele passages, 488), ha 1.55x (Belebele passages, 488), pcm 1.13x (MAFAND-MT en-pcm test, 1564). Pidgin remeasured now and agrees (0.6 s)
+         yo 2.17x (Belebele passages, 488), ig 1.65x (Belebele passages, 488), ha 1.55x (Belebele passages, 488), pcm 1.13x (MAFAND-MT en-pcm test, 1564). Pidgin remeasured now and agrees (0.5 s)
 
 Adaptation and gating
 PASS  7  The open adapter finishes with no credentials and no network
-         Built reader-78be983b in a process with fetch disabled (1.6 s)
+         Built reader-78be983b in a process with fetch disabled (1.5 s)
 PASS  8  A candidate that does not win is refused, with its margin
-         Weakened candidate refused, -42 net against 1 needed (-19.5 points). An identical one refused at 0 net (8.2 s)
+         Weakened candidate refused, -42 net against 1 needed (-19.5 points). An identical one refused at 0 net (8.3 s)
 PASS  9  A promotion can be rolled back, and the cause is recorded
          reader-78be983b rolled back, cause "Verification run", record chain intact (0.0 s)
 PASS 10  The platform adapter is chosen with credentials, falls back, and the interface says so
@@ -34,11 +34,11 @@ PASS 11  Wrong answer, correction, review, adaptation, gate, changed answer
 
 Completeness
 PASS 12  No unfinished work anywhere in the repository
-         98 files clean, one commit identity, types check, 33 unit tests pass (30.9 s)
+         98 files clean, one commit identity, types check, 33 unit tests pass (34.2 s)
 PASS 13  A clean clone builds and starts with the documented command
-         `pnpm install && pnpm start` serves both surfaces from a fresh clone of f4a9556 (4.9 s)
+         `pnpm install && pnpm start` serves both surfaces from a fresh clone of d59345b (5.7 s)
 PASS 14  Both public addresses answer and render
-         https://lideeyah.github.io/plumb/ 200, https://lideeyah.github.io/plumb/instrument/ 200 (3.6 s)
+         https://lideeyah.github.io/plumb/ 200, https://lideeyah.github.io/plumb/instrument/ 200 (3.8 s)
 
 Interface
 PASS 15  Both surfaces finish their walks on an empty store
@@ -48,9 +48,9 @@ PASS 16  The question page never uses the instrument’s vocabulary
 PASS 17  Every rendered figure has a provenance tag beside it
          372 figures, all tagged (0.0 s)
 PASS 18  No serious or critical accessibility problems on any route
-         16 audits, light and dark, none serious or critical (23.7 s)
+         16 audits, light and dark, none serious or critical (25.4 s)
 PASS 19  Screenshots of every route, light and dark
-         12 images in docs/screenshots (11.6 s)
+         12 images in docs/screenshots (12.2 s)
 
 Design conformance
 PASS 20  Every colour, size, radius, space and easing in the built CSS is a token
