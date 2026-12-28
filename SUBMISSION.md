@@ -11,7 +11,7 @@
 1. **Answer.** Plumb matches a question, in English, Pidgin, Yoruba, Igbo or Hausa, to a statement checked against an official page.
 2. **Confidence gate.** It compares how sure it is with a threshold it learned.
 3. **Withheld answer.** Below the threshold it does not give its own answer. It asks a general model, marks the reply UNVERIFIED, and shows the closest checked statement beside it.
-4. **Correction.** Someone reports the answer. A reviewer confirms the fix with a source and asks the question another way.
+4. **Correction.** Someone reports the answer. A reviewer confirms the fix with a source and asks the question another way, and that wording joins the gate's questions.
 5. **Re-adaptation.** The adapter rebuilds itself from the checked statements plus the correction.
 6. **Promotion gate.** Old and new versions face the same held-out questions. The new one must win more than it loses, at no higher cost, or it is refused with its margin on record.
 7. **Changed answer.** The next person to ask gets the new one.
@@ -56,6 +56,7 @@ Seven small packages: `serve` runs the loop, `adapt` learns, `gate` decides, `co
 | Yoruba | 7.0% (3 of 43) | 27.9% (12 of 43) | 16.7% to 42.7% |
 | Igbo | 0.0% (0 of 43) | 11.6% (5 of 43) | 5.1% to 24.5% |
 | Hausa | 0.0% (0 of 43) | 11.6% (5 of 43) | 5.1% to 24.5% |
+| The four besides English | 8.1% (14 of 172) | 20.3% (35 of 172) | 15.0% to 27.0% |
 | All five | 9.8% (21 of 215) | 21.4% (46 of 215) | 16.4% to 27.4% |
 
 - Gate: 27 questions won, 2 lost, net 25 against 1 needed. Verdict: passed.
@@ -78,7 +79,7 @@ The general model is Nemotron 3.5 Lightning, a 30B open-weight model. [Data, gra
 | Mixed | 5 of 43 | Wrong in English, right in another language |
 | Known | 0 of 43 | Right in all five languages |
 
-Control on school questions, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20).
+Control on school questions, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20). Asked in 1 of the 4 languages this dataset shares with Plumb.
 <!-- /results -->
 
 ## Five minutes
@@ -110,7 +111,7 @@ Then open http://localhost:4173.
 ## What is different here
 
 - **It withholds.** Being unsure has its own route and its own label.
-- **A correction has to be proved, then tested on wording the adapter has not seen**, before it changes an answer.
+- **A correction has to be confirmed against a source, and the new version has to win at the gate**, before an answer changes.
 - **A refusal is as visible as a win**, with the margin it lost by.
 - **Missing knowledge and missing language are told apart question by question**, by asking each one in five languages.
 

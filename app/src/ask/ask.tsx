@@ -8,7 +8,7 @@ import { Mark } from '../ui/mark.tsx'
 import { Alert, asProblem, type Problem } from '../ui/problem.tsx'
 import { Answer } from './answer.tsx'
 
-const EXAMPLES = ['nin-cost', 'vote-close', 'dl-validity']
+const EXAMPLES = ['nin-cost', 'nysc-camp', 'dl-validity']
 const examples = (lang: Lang) => EXAMPLES.map((id) => CORPUS.questions.find((q) => q.docId === id && q.lang === lang)!.text)
 const firstLang = (): Lang => {
   const saved = localStorage.getItem('plumb:lang') as Lang | null

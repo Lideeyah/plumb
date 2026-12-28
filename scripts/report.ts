@@ -29,7 +29,7 @@ export function report(): Record<string, string> {
   const g = gate.body, per = (v: number) => `$${(v * 1000).toFixed(4)}`
 
   const accuracy = table(['Held-out questions', 'General model alone', 'Plumb', 'Likely range for Plumb'],
-    [...LANGS.map((l) => [NAME[l], pct(alone.filter((r) => r.lang === l)), pct(plumb.filter((r) => r.lang === l)), span(plumb.filter((r) => r.lang === l))]), ['All five', pct(alone), pct(plumb), span(plumb)]])
+    [...LANGS.map((l) => [NAME[l], pct(alone.filter((r) => r.lang === l)), pct(plumb.filter((r) => r.lang === l)), span(plumb.filter((r) => r.lang === l))]), ['The four besides English', ...[alone, plumb].map((s) => pct(s.filter((r) => r.lang !== 'en'))), span(plumb.filter((r) => r.lang !== 'en'))], ['All five', pct(alone), pct(plumb), span(plumb)]])
   const alonePlumb = plumb.filter((r) => r.route === 'adapted'), same = alone.filter((_, i) => plumb[i]!.route === 'adapted')
   const main = [accuracy, '',
     `- Gate: ${g.wins} questions won, ${g.losses} lost, net ${g.net} against ${g.threshold.minNetWins} needed. Verdict: ${g.verdict}.`,
@@ -44,7 +44,7 @@ export function report(): Record<string, string> {
     ['Language', `${effects['language-failure']} of ${total}`, 'Right in English, wrong in at least one other language'],
     ['Mixed', `${effects.mixed} of ${total}`, 'Wrong in English, right in another language'],
     ['Known', `${effects.known} of ${total}`, 'Right in all five languages'],
-  ]), ...(control ? ['', `Control on school questions, AfriMMLU, multiple choice, chance is 25%: ${LANGS.filter((l) => control.items.some((r) => r.lang === l)).map((l) => `${NAME[l]} ${pct(control.items.filter((r) => r.lang === l))}`).join(', ')}.`] : [])].join('\n')
+  ]), ...(control ? ['', `Control on school questions, AfriMMLU, multiple choice, chance is 25%: ${LANGS.filter((l) => control.items.some((r) => r.lang === l)).map((l) => `${NAME[l]} ${pct(control.items.filter((r) => r.lang === l))}`).join(', ')}. Asked in ${new Set(control.items.map((r) => r.lang)).size} of the ${LANGS.length - 1} languages this dataset shares with Plumb.`] : [])].join('\n')
   const premium = table(['Language', 'Tokeniser', 'Same content', 'Per word', 'Published, per word', 'Corpus', 'Passages'],
     tax.rows.map((r) => [NAME[r.lang], r.tokeniser, `${r.multiplier.toFixed(2)}×`, `${r.perWordMultiplier.toFixed(2)}×`, r.published ? `${r.published.toFixed(2)}×` : 'not reported', r.corpus, String(r.pairs)]))
   const runsTable = table(['Run', 'Model', 'Sample', 'Batch', 'Status', 'Finished', 'List price'],

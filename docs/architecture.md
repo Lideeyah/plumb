@@ -163,6 +163,7 @@ A question Plumb answers alone needs no model call, so its cost does not grow wi
 | Yoruba | 7.0% (3 of 43) | 27.9% (12 of 43) | 16.7% to 42.7% |
 | Igbo | 0.0% (0 of 43) | 11.6% (5 of 43) | 5.1% to 24.5% |
 | Hausa | 0.0% (0 of 43) | 11.6% (5 of 43) | 5.1% to 24.5% |
+| The four besides English | 8.1% (14 of 172) | 20.3% (35 of 172) | 15.0% to 27.0% |
 | All five | 9.8% (21 of 215) | 21.4% (46 of 215) | 16.4% to 27.4% |
 
 - Gate: 27 questions won, 2 lost, net 25 against 1 needed. Verdict: passed.
@@ -173,7 +174,7 @@ A question Plumb answers alone needs no model call, so its cost does not grow wi
 - A small open model (gemma-3-1b-it-Q4_K_M) was right 2.3% (5 of 215) closed book, and 27.0% (58 of 215) when handed the statements Plumb chose.
 <!-- /results -->
 
-A version built by the loop beats the general model alone on the same questions, at lower cost. After a correction, the gate shows that the fix works on wording the adapter has not seen and breaks nothing else in the sample.
+A version built by the loop beats the general model alone on the same questions, at lower cost. After a correction, the reviewer's reworded question joins the sample and counts as one question among the rest. The new version must again win more than it loses across the whole sample.
 
 ## Run it and test it
 

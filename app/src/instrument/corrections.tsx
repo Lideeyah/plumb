@@ -81,7 +81,7 @@ function Review({ correction: c }: { correction: StoredRecord<CorrectionBody> })
       <label className="field wide">The statement people will see<textarea className="input" name="statement" rows={2} defaultValue={c.body.proposed} lang={HTML_LANG[c.body.lang]} /></label>
       <label className="field">What a right answer must contain<input className="input" name="mustContain" /><span className="hint">The amount, number, date or name that makes it right.</span></label>
       <label className="field">Language of the check question<select className="input" name="checkLang" defaultValue={c.body.lang}>{LANGS.map((l) => <option key={l} value={l}>{LANGUAGE[l]}</option>)}</select></label>
-      <label className="field wide">The same question in different words<textarea className="input" name="checkQuestion" rows={2} /><span className="hint">Only the gate sees this. It tests whether the correction works beyond the exact words it came with.</span></label>
+      <label className="field wide">The same question in different words<textarea className="input" name="checkQuestion" rows={2} /><span className="hint">Only the gate sees this. It joins the questions the next version is tested on.</span></label>
       {problem && <div className="wide"><Alert problem={problem} /></div>}
       <div className="controls wide"><button className="button primary">Admit correction</button></div>
       <label className="field">Reason, if you reject it<input className="input" name="reason" /></label>

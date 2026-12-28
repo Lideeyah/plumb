@@ -43,6 +43,7 @@ Answering, withholding, learning, promoting, refusing and stepping back after ba
 | Yoruba | 7.0% (3 of 43) | 27.9% (12 of 43) | 16.7% to 42.7% |
 | Igbo | 0.0% (0 of 43) | 11.6% (5 of 43) | 5.1% to 24.5% |
 | Hausa | 0.0% (0 of 43) | 11.6% (5 of 43) | 5.1% to 24.5% |
+| The four besides English | 8.1% (14 of 172) | 20.3% (35 of 172) | 15.0% to 27.0% |
 | All five | 9.8% (21 of 215) | 21.4% (46 of 215) | 16.4% to 27.4% |
 
 - Gate: 27 questions won, 2 lost, net 25 against 1 needed. Verdict: passed.
@@ -65,7 +66,7 @@ The corpus holds 52 checked statements. [docs/method.md](docs/method.md) covers 
 | Mixed | 5 of 43 | Wrong in English, right in another language |
 | Known | 0 of 43 | Right in all five languages |
 
-Control on school questions, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20).
+Control on school questions, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20). Asked in 1 of the 4 languages this dataset shares with Plumb.
 <!-- /results -->
 
 **What each language pays in tokens:**

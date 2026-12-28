@@ -11,7 +11,7 @@ The ones that mattered, and why.
 ## The loop
 
 - **A person confirms every correction.** Everything the loop learns has a source that someone checked.
-- **One net win is enough to pass.** After a correction, the reviewer's reworded question can supply that win. The gate then shows that the fix works on new wording and breaks nothing else in the sample.
+- **One net win is enough to pass.** The win can come from any question in the sample. After a correction, the reviewer's reworded question joins the sample and counts as one question among the rest.
 
 ## Measurement
 

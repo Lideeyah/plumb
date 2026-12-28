@@ -29,6 +29,8 @@ export const provider = paced(keylessGeneral())
 const backend = new LocalBackend((history as unknown as { records: StoredRecord[] }).records)
 export const store = new Store(backend)
 export const runtime = new Runtime({ store, corpus: CORPUS, items: GROUND_TRUTH, general: generalFile, provider, seed: generalFile.seed })
+/** Everything recorded in this browser comes after this point. */
+export const shippedThrough = history.records.at(-1)!.seq
 
 const listeners = new Set<() => void>()
 let version = 0

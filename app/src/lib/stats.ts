@@ -1,11 +1,11 @@
 import { classify, countEffects, wilson, type ResultFile } from '@plumb/bench'
-import { LANGS, type Lang } from '@plumb/corpus'
-import { GENERAL, evaluate, type EvalRow } from '@plumb/gate'
+import { GROUND_TRUTH, LANGS, type Lang } from '@plumb/corpus'
+import { GENERAL, evaluate, toGateItems, type EvalRow } from '@plumb/gate'
 import type { GateBody, RunBody } from '@plumb/serve'
 import type { StoredRecord } from '@plumb/store'
 import taxFile from '../../../results/token-tax.json'
 import type { Source } from '../ui/figure.tsx'
-import { runtime, store } from './runtime.ts'
+import { runtime, shippedThrough, store } from './runtime.ts'
 
 const files = Object.entries(import.meta.glob<ResultFile>('../../../results/runs/*.json', { eager: true, import: 'default' }))
   .map(([path, file]) => ({ file, src: { id: path.replace(/^.*?results\//, 'results/'), n: file.sampleSize, at: file.finishedAt, kind: 'measured' } as Source }))
@@ -33,6 +33,15 @@ export function serving() {
   if (!gate) return null
   return { id, gate, src: recordSource(gate, gate.body.evaluation.n) }
 }
+/**
+ * The published measurement: the shipped version and the general model alone, on
+ * every held-out question. Corrections and runs in this browser do not move it.
+ */
+export const published = (() => {
+  const gate = gates().findLast((g) => g.seq <= shippedThrough && g.body.verdict === 'passed')!
+  const items = toGateItems(GROUND_TRUTH)
+  return { src: recordSource(gate, gate.body.evaluation.n), adapted: evaluate(runtime.contender(gate.body.candidate.id), items, runtime.general), general: evaluate(GENERAL, items, runtime.general) }
+})()
 let memo: { key: string; rows: { adapted: EvalRow[]; general: EvalRow[] } } | null = null
 /** Replays the held-out questions through what is serving now and through the general model alone. */
 export function heldOut() {

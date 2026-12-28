@@ -10,6 +10,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { openAdapter, PlatformError, selectAdapter, type Candidate } from '@plumb/adapt'
 import { classify, countEffects, grade, SPEND_CEILING_USD, SpendGuard, runBench, summarise, type Provider } from '@plumb/bench'
 import { assertNoHeldOut, CORPUS, GROUND_TRUTH, heldOutIntersection, LANGS, type Corpus, type Lang } from '@plumb/corpus'
+import { evaluate, indexGeneral, toGateItems } from '@plumb/gate'
 import { Runtime, type ServingBody } from '@plumb/serve'
 import { MemoryBackend, Store, type StoredRecord } from '@plumb/store'
 import { getEncoding } from 'js-tiktoken'
@@ -104,7 +105,7 @@ const look = async (page: Page, where: string) => { await settle(page); seen.pus
 // ---------------------------------------------------------------- the walks
 const loop = GROUND_TRUTH.find((i) => i.id === 'legal-aid-line')!
 const CHECK_QUESTION = 'Which phone number do I call for the Legal Aid Council?'
-const walk = { first: '', second: '', gate: '', errors: [] as string[], words: [] as string[], asked: [] as string[], measured: false, failedGate: '', rolledBack: false, split: '', done: false }
+const walk = { first: '', second: '', gate: '', errors: [] as string[], words: [] as string[], asked: [] as string[], measured: false, failedGate: '', rolledBack: false, split: '', examples: 0, headline: '', done: false }
 
 /** The interface strings of the question page, with quoted material kept apart. */
 const strings = (page: Page) => page.evaluate(() => {
@@ -129,9 +130,16 @@ async function drive() {
   await page.goto(BASE); await listen()
   for (const l of LANGS) {
     await page.selectOption('select', l)
-    await page.locator('.example').first().click()
-    await page.locator('article.answer [data-provenance]').waitFor(); await listen()
-    await page.reload()
+    // Every suggested question must get a checked answer, in every language.
+    for (let i = 0; i < await page.locator('.example').count(); i++) {
+      const text = await page.locator('.example').nth(i).innerText()
+      await page.locator('.example').nth(i).click()
+      await page.locator('article.answer [data-provenance]').waitFor(); await listen()
+      const kind = await page.locator('article.answer [data-provenance]').first().getAttribute('data-provenance')
+      must(kind === 'measured', `The suggested question "${text}" came back ${kind}`)
+      walk.examples++
+      await page.reload(); await page.locator('.example').first().waitFor()
+    }
   }
   await page.selectOption('select', 'en')
   await page.fill('textarea', loop.question.en); await page.getByRole('button', { name: 'Ask', exact: true }).click()
@@ -174,6 +182,7 @@ async function drive() {
   await page.locator('.replies li').first().waitFor({ timeout: 60_000 })
   walk.measured = await page.locator('.replies li').count() === civic.data.batchSize
   await look(page, 'baseline, measured live')
+  walk.headline = await page.locator('.pairs').first().innerText()
   await page.getByRole('link', { name: 'Adapt', exact: true }).click()
   const count = await page.locator('.gate').count()
   await page.getByRole('button', { name: 'Run adaptation' }).click()
@@ -417,7 +426,11 @@ await check(15, 'Both surfaces finish their walks on an empty store', () => {
   must(walk.rolledBack, 'The rolled-back run did not stay in the timeline')
   must(/Answered alone.*Escalated/s.test(walk.split), 'The live split was not shown')
   must(!walk.errors.length, `Browser errors: ${walk.errors.join('; ')}`)
-  return `Asked in ${LANGS.length} languages, corrected, reviewed, adapted, refused, rolled back, promoted. Live split: ${walk.split.replace(/\s+/g, ' ')}. Outside replies replayed from ${civic.data.runId}`
+  // The headline figures are the published ones, even after this browser has adapted.
+  const shipped = makeRuntime({}, history)
+  const other = evaluate(shipped.contender(shipped.servingId()), toGateItems(GROUND_TRUTH), indexGeneral(civic.data)).filter((r) => r.lang !== 'en'), headline = `${(summarise(other).accuracy * 100).toFixed(1)}%`
+  must(walk.headline.includes(headline) && readFileSync('README.md', 'utf8').includes(`| ${headline} (${summarise(other).correct} of ${other.length}) |`), `The Baseline page and the README do not both show ${headline}`)
+  return `${walk.examples} suggested questions got checked answers. Baseline still shows the published ${headline} after adapting. Asked in ${LANGS.length} languages, corrected, reviewed, adapted, refused, rolled back, promoted. Live split: ${walk.split.replace(/\s+/g, ' ')}. Outside replies replayed from ${civic.data.runId}`
 })
 await check(16, 'The question page never uses the instrument’s vocabulary', () => {
   const banned = ['model', 'inference', 'token', 'escalation', 'checkpoint', 'baseline', 'eval', 'fine-tune']

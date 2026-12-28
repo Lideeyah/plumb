@@ -5,7 +5,7 @@ import { useState } from 'react'
 import prior from '../../../results/prior-work.json'
 import { HTML_LANG, LANGUAGE } from '../lib/format.ts'
 import { changed, generalFile, provider, runtime, store } from '../lib/runtime.ts'
-import { accuracy, arm, effectsOf, heldOut, inLang, OTHER, range, recordSource, serving } from '../lib/stats.ts'
+import { accuracy, arm, effectsOf, inLang, OTHER, published, range, recordSource } from '../lib/stats.ts'
 import { Figure, Group, Ident, Pair, Tag, Time } from '../ui/figure.tsx'
 import { Alert, type Problem } from '../ui/problem.tsx'
 import { Head, Panel } from './shell.tsx'
@@ -15,6 +15,8 @@ const PER_REQUEST = generalFile.batchSize
 const civic = arm('general-civic')!, control = arm('general-afrimmlu'), bare = arm('small-civic'), fed = arm('small-context'), single = arm('general-single')
 const alone = (arm('reader-civic')?.file.items ?? []).filter((r) => (r as typeof r & { sure: boolean }).sure)
 
+/** AfriMMLU covers every language here except Pidgin. */
+const CONTROL_LANGS = LANGS.filter((l) => l !== 'pcm')
 const asked = LANGS.filter((l) => control && inLang(control.file.items, l).length > 0)
 
 const EFFECTS: { key: Effect; name: string; means: string }[] = [
@@ -25,15 +27,14 @@ const EFFECTS: { key: Effect; name: string; means: string }[] = [
 ]
 
 export function Baseline() {
-  const now = serving()
-  const { adapted, general } = heldOut()
+  const { adapted, general, src } = published
   const { items, counts } = effectsOf(civic.file.items)
   return (
     <>
       <Head title="Baseline">How often the general model is right about Nigerian public services, and what Plumb changes. All questions here were kept away from adaptation.</Head>
       <div className="pairs enter" style={{ '--i': 1 }}>
-        <Pair title="Right answers in English" as="percent" value={accuracy(inLang(adapted, 'en'))} base={now ? accuracy(inLang(general, 'en')) : null} than="for the general model alone" src={now && { ...now.src, n: inLang(adapted, 'en').length }} range={range(inLang(adapted, 'en'))} />
-        <Pair title="Right answers in the other four languages" as="percent" value={accuracy(inLang(adapted, ...OTHER))} base={now ? accuracy(inLang(general, ...OTHER)) : null} than="for the general model alone" src={now && { ...now.src, n: inLang(adapted, ...OTHER).length }} range={range(inLang(adapted, ...OTHER))} />
+        <Pair title="Right answers in English" as="percent" value={accuracy(inLang(adapted, 'en'))} base={accuracy(inLang(general, 'en'))} than="for the general model alone" src={{ ...src, n: inLang(adapted, 'en').length }} range={range(inLang(adapted, 'en'))} />
+        <Pair title="Right answers in the other four languages" as="percent" value={accuracy(inLang(adapted, ...OTHER))} base={accuracy(inLang(general, ...OTHER))} than="for the general model alone" src={{ ...src, n: inLang(adapted, ...OTHER).length }} range={range(inLang(adapted, ...OTHER))} />
         {fed && bare && <Pair title="A small open model, given our statements" as="percent" value={accuracy(fed.file.items)} base={accuracy(bare.file.items)} than="for the same model without them" src={fed.src} range={range(fed.file.items)} />}
       </div>
 
@@ -55,18 +56,18 @@ export function Baseline() {
         {control && (
           <Group src={control.src} className="control">
             <h3>The same model on general school questions</h3>
-            <p>Right answers: {asked.map((l, i) => <span key={l}>{i ? ', ' : ''}<Figure v={accuracy(inLang(control.file.items, l))} as="percent" /> in {LANGUAGE[l]}</span>)}. These are multiple choice, so guessing alone scores a quarter. {control.file.status === 'stopped' && 'The free quota ended before the other languages were asked. '}Pidgin is missing because the dataset does not have it.</p>
+            <p>Right answers: {asked.map((l, i) => <span key={l}>{i ? ', ' : ''}<Figure v={accuracy(inLang(control.file.items, l))} as="percent" /> in {LANGUAGE[l]}</span>)}. Asked in <Figure v={asked.length} as="count" /> of the <Figure v={CONTROL_LANGS.length} as="count" /> languages this dataset shares with Plumb. The questions are multiple choice, so guessing alone scores a quarter.</p>
           </Group>
         )}
       </Panel>
 
       <Panel i={3} title="Right answers by language">
-        <Group src={now ? now.src : civic.src}>
-          <div className="legend"><span><span className="swatch series-baseline" />General model alone</span>{now && <span><span className="swatch series-adapted" />Plumb</span>}</div>
+        <Group src={src}>
+          <div className="legend"><span><span className="swatch series-baseline" />General model alone</span><span><span className="swatch series-adapted" />Plumb</span></div>
           <div className="bars">{LANGS.map((l) => (
             <div className="bar-row" key={l}><h3>{LANGUAGE[l]}</h3>
               <div className="bar"><span className="grow series-baseline" style={{ width: `${accuracy(inLang(general, l)) * 100}%` }} /><Figure v={accuracy(inLang(general, l))} as="percent" /></div>
-              {now && <div className="bar"><span className="grow second series-adapted" style={{ width: `${accuracy(inLang(adapted, l)) * 100}%` }} /><Figure v={accuracy(inLang(adapted, l))} as="percent" /></div>}
+              <div className="bar"><span className="grow second series-adapted" style={{ width: `${accuracy(inLang(adapted, l)) * 100}%` }} /><Figure v={accuracy(inLang(adapted, l))} as="percent" /></div>
             </div>
           ))}</div>
         </Group>
