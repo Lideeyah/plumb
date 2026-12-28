@@ -1,6 +1,6 @@
 # plumb
 
-Plumb measures how often a model is wrong about Nigerian public services, works out whether the cause is missing knowledge or language, fixes the knowledge with checked statements, and lets the fix serve only if it wins on questions it has never seen. Corrections from people who use it go through the same test.
+Plumb answers questions about Nigerian public services, and corrects itself under test. When it is sure, it answers from a checked official statement. When it is not, it withholds its answer and marks what an outside model says as unverified. A correction that a reviewer confirms goes back into the adapter, and the new version serves only if it wins on questions it has never been shown.
 
 - **Ask a question**: https://lideeyah.github.io/plumb/
 - **The instrument**: https://lideeyah.github.io/plumb/instrument/
@@ -16,6 +16,20 @@ pnpm install && pnpm start
 ```
 
 Then open http://localhost:4173.
+
+## The loop
+
+1. **Answer** from a checked statement, with its source.
+2. **Confidence gate**: is it sure enough?
+3. **Withhold** if not, ask a general model, and mark the reply unverified.
+4. **Correct**: someone reports it, and a reviewer confirms the fix against its source.
+5. **Re-adapt** from the checked statements plus the correction.
+6. **Promotion gate**: win on held-out questions, or be refused with the margin on record.
+7. **Changed answer.**
+
+Answering, withholding, learning, promoting, refusing and stepping back after bad reports happen without anyone. Confirming a correction and starting a run are left to a person. The adapter was frozen in a commit before it was scored on any held-out question. [docs/architecture.md](docs/architecture.md) walks through it, with the code for each step.
+
+**Corrections are stored per browser, because the public site is static.** Nobody else sees yours. [Where that store is swapped for a shared one](docs/architecture.md#scale), and what it still needs, is written down.
 
 ## What was measured
 
@@ -98,9 +112,30 @@ To measure a different model, set `PLUMB_GENERAL_URL`, `PLUMB_GENERAL_KEY` and `
 
 ## Read next
 
-- [docs/architecture.md](docs/architecture.md): the parts and how they connect
+- [docs/architecture.md](docs/architecture.md): the loop, the design, integrations, failures and scale
 - [docs/method.md](docs/method.md): what is measured and where it is weak
 - [DECISIONS.md](DECISIONS.md): what was decided and why
 - [docs/verification-run.txt](docs/verification-run.txt): the last full verification run
 
-Fonts are under the SIL Open Font License, with licences beside the files in `app/src/fonts`.
+## Third-party components
+
+The libraries, models, services, datasets and fonts this project uses.
+
+| Part | Used for | Licence |
+| --- | --- | --- |
+| [React](https://react.dev) and React DOM | Both pages | MIT |
+| [Vite](https://vite.dev) and its React plugin | Building | MIT |
+| [TypeScript](https://www.typescriptlang.org) | Types | Apache 2.0 |
+| [Playwright](https://playwright.dev) | Browser checks | Apache 2.0 |
+| [axe-core for Playwright](https://github.com/dequelabs/axe-core-npm) | Accessibility checks | MPL 2.0 |
+| [PostCSS](https://postcss.org) | Reading the built CSS in checks | MIT |
+| [js-tiktoken](https://github.com/dqbd/tiktoken) | Counting tokens | MIT |
+| [Hugging Face Tokenizers](https://github.com/huggingface/tokenizers.js) | Counting tokens | Apache 2.0 |
+| Hanken Grotesk, IBM Plex Mono, Noto Sans | Type | SIL Open Font License, in `app/src/fonts` |
+| Nemotron 3.5 Lightning 30B, by NVIDIA, through [Pollinations](https://pollinations.ai) | The general model, live and measured | Used as a public service |
+| Gemma 3 1B, by Google, run with [llama.cpp](https://github.com/ggml-org/llama.cpp) | The small model, measured only. Its tokeniser is used too | Gemma terms |
+| [AfriMMLU](https://huggingface.co/datasets/masakhane/afrimmlu) | School-question control | Apache 2.0 |
+| [Belebele](https://huggingface.co/datasets/facebook/belebele) | Token counts | CC BY-SA 4.0 |
+| [MAFAND-MT](https://huggingface.co/datasets/masakhane/mafand) | Token counts for Pidgin | CC BY-NC 4.0 |
+
+No dataset is copied into this repository. The facts come from official Nigerian pages, and each one names its page.

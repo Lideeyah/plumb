@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
 import { test } from 'node:test'
 import { ProviderError, SpendGuard, type Provider, type ResultFile } from '@plumb/bench'
 import { CORPUS, GROUND_TRUTH, LANGS } from '@plumb/corpus'
 import { answerKey, PlumbError, Runtime } from '@plumb/serve'
-import { MemoryBackend, Store } from '@plumb/store'
+import { MemoryBackend, Store, type Backend, type StoredRecord } from '@plumb/store'
 
 const wrong = 'It costs 3,000 naira.'
 function provider(text: string | Error): Provider & { calls: number } {
@@ -16,7 +20,7 @@ function provider(text: string | Error): Provider & { calls: number } {
 const general = {
   runId: 'fixture', items: GROUND_TRUTH.filter((i) => i.split !== 'train').flatMap((i) => LANGS.map((lang) => ({ itemId: i.id, lang, answer: '', correct: false, tokensIn: 40, tokensOut: 10, latencyMs: 1, costUsd: 5e-5 }))),
 } as unknown as ResultFile
-const make = (p: Provider, guard?: SpendGuard) => new Runtime({ store: new Store(new MemoryBackend()), corpus: CORPUS, items: GROUND_TRUTH, general, provider: p, seed: 7, ...(guard ? { guard } : {}) })
+const make = (p: Provider, guard?: SpendGuard, backend: Backend = new MemoryBackend()) => new Runtime({ store: new Store(backend), corpus: CORPUS, items: GROUND_TRUTH, general, provider: p, seed: 7, ...(guard ? { guard } : {}) })
 const Q = 'How much is a police character certificate in Lagos?'
 const admitInput = { sourceName: 'Fixture', sourceUrl: 'https://example.org/fee', statement: 'A police character certificate costs ₦5,150.', mustContain: '₦5,150', checkQuestion: 'What is the fee for the police character certificate?' }
 
@@ -65,6 +69,37 @@ test('the loop closes: wrong answer, correction, review, adaptation, gate, chang
   assert.equal(second.body.route, 'adapted')
   assert.match(second.body.answer, /5,150/)
   assert.deepEqual(await r.store.verifyChain(), { ok: true })
+})
+/** The same two methods the browser store has, over a file that several runtimes can open. */
+class SqliteBackend implements Backend {
+  private db: DatabaseSync
+  constructor(path: string) {
+    this.db = new DatabaseSync(path)
+    this.db.exec('CREATE TABLE IF NOT EXISTS records (seq INTEGER PRIMARY KEY, record TEXT NOT NULL)')
+  }
+  load() { return this.db.prepare('SELECT record FROM records ORDER BY seq').all().map((r) => JSON.parse(r.record as string) as StoredRecord) }
+  save(records: StoredRecord[]) {
+    const { last } = this.db.prepare('SELECT COALESCE(MAX(seq), 0) AS last FROM records').get() as { last: number }
+    const added = records.at(-1)!
+    if (added.seq !== last + 1) throw new Error('Another writer added a record first')
+    this.db.prepare('INSERT INTO records (seq, record) VALUES (?, ?)').run(added.seq, JSON.stringify(added))
+  }
+  close() { this.db.close() }
+}
+test('on a shared store, one person’s correction changes the answer another person gets', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'plumb-store-'))
+  const mine = new SqliteBackend(join(dir, 'records.db')), theirs = new SqliteBackend(join(dir, 'records.db'))
+  try {
+    const a = make(provider(wrong), undefined, mine), b = make(provider(wrong), undefined, theirs)
+    await a.adapt()
+    assert.equal((await b.ask({ question: Q, lang: 'en', key: 'before' })).body.answer, wrong)
+    const asked = await a.ask({ question: Q, lang: 'en', key: 'a' })
+    const c = await a.correct({ requestId: asked.id, proposed: 'It costs ₦5,150.' })
+    await b.admit(c.id, admitInput)
+    assert.equal((await a.adapt()).gate.body.verdict, 'passed')
+    assert.match((await b.ask({ question: Q, lang: 'en', key: 'after' })).body.answer, /5,150/)
+    assert.deepEqual(await b.store.verifyChain(), { ok: true })
+  } finally { mine.close(); theirs.close(); rmSync(dir, { recursive: true, force: true }) }
 })
 test('rollback and automatic demotion are recorded with their cause', async () => {
   const r = make(provider(wrong))

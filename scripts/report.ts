@@ -54,7 +54,7 @@ export function report(): Record<string, string> {
   return { main, effect, premium, runs: runsTable, spend }
 }
 
-const DOCS = ['README.md', 'SUBMISSION.md', 'DECISIONS.md', 'docs/method.md']
+const DOCS = ['README.md', 'SUBMISSION.md', 'DECISIONS.md', 'docs/method.md', 'docs/architecture.md']
 /** Returns the documents whose tables no longer match the result files. */
 export function refresh(write: boolean): string[] {
   const blocks = report(), stale: string[] = []
