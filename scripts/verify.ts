@@ -434,8 +434,10 @@ await check(15, 'Both surfaces finish their walks on an empty store', () => {
 })
 await check(16, 'The question page never uses the instrument’s vocabulary', () => {
   const banned = ['model', 'inference', 'token', 'escalation', 'checkpoint', 'baseline', 'eval', 'fine-tune']
-  const ui = [...new Set(walk.words.map((w) => w.trim()).filter(Boolean))]
+  // One exception: the warning on an unchecked answer says it came from a general model.
+  const ui = [...new Set(walk.words.map((w) => w.trim()).filter(Boolean))].map((w) => (w.startsWith('We have not checked this answer.') ? w.replace(/general models?/g, '') : w))
   must(ui.length > 20, 'Too few strings were collected')
+  must(!ui.some((s) => /pollinations/i.test(s)), 'The question page names the provider')
   const hits = ui.flatMap((s) => banned.filter((b) => s.toLowerCase().includes(b)).map((b) => `"${s}" has ${b}`))
   // Quoted answers and statements are other people's words, so only whole words count there.
   hits.push(...[...new Set(walk.asked)].flatMap((s) => banned.filter((b) => new RegExp(`\\b${b}s?\\b`, 'i').test(s)).map((b) => `quoted: "${s}" has ${b}`)))

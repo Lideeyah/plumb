@@ -6,13 +6,12 @@ import { changed, runtime } from '../lib/runtime.ts'
 import { Tag, type Kind } from '../ui/figure.tsx'
 import { Alert, asProblem, type Problem } from '../ui/problem.tsx'
 
-const OUTSIDE = new URL('https://pollinations.ai').hostname
 const kindOf: Record<RequestBody['provenance'], Kind> = { verified: 'measured', stale: 'stale', unverified: 'unverified' }
 
 /** One sentence, before the answer, saying how far to trust it. */
 function trust(b: RequestBody): string {
   if (b.outcome === 'failed') return `${b.error!.message} ${b.error!.nextAction}`
-  if (b.route === 'general') return `We have not checked this. It came from an outside service, ${OUTSIDE}, which is often wrong about Nigeria. Confirm it with the office before you act on it.`
+  if (b.route === 'general') return 'We have not checked this answer. It came from a general model, and in our tests general models are often wrong about Nigeria. Confirm it with the office before you act on it.'
   if (b.provenance === 'stale') return 'Official pages disagree about this one. Confirm it with the office before you pay.'
   return 'We matched your question to this checked statement. Read it to be sure it is what you asked.'
 }
@@ -80,7 +79,7 @@ function Composer({ record, onClose }: { record: StoredRecord<RequestBody>; onCl
       <label className="field">Where can we check it? (optional)
         <input className="input" name="source" autoComplete="off" />
       </label>
-      <p>Someone checks this against an official source before it changes any answer. Until then it waits in a queue kept in this browser.</p>
+      <p>Someone has to confirm this on an official page before it can change any answer. If you leave the source out, they still have to find one first. Until then it waits in a queue kept in this browser.</p>
       {problem && <Alert problem={problem} />}
       <div className="actions"><button className="button primary">Send correction</button><button type="button" className="button" onClick={onClose}>Cancel</button></div>
     </form>

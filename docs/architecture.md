@@ -100,7 +100,7 @@ The packages run unchanged in Node and in a browser. On the public site the whol
 
 | Connected to | How | State |
 | --- | --- | --- |
-| A general model | Any service that speaks the OpenAI chat format, through one `Provider` interface. [`providers.ts`](../packages/bench/src/providers.ts) | Live. Nemotron 3.5 Lightning 30B, on Pollinations' keyless tier. Changed with three environment variables |
+| A general model | Any service that speaks the OpenAI chat format, through one `Provider` interface. [`providers.ts`](../packages/bench/src/providers.ts) | Live. Nemotron 3.5 Lightning 30B, on a free public tier that needs no key. Changed with three environment variables |
 | Adaption platform | Upload, Adaptive Data, AutoScientist, download, behind the same `Adapter` interface as the open one. [`platform.ts`](../packages/adapt/src/platform.ts) | Built to the published reference and tested against a stand-in server. Switched on by `ADAPTION_API_KEY`. The shipped version was made by the open adapter |
 | Official Nigerian pages | `pnpm sources` fetches every cited page and checks that each fact is still on it. [`check-sources.ts`](../scripts/check-sources.ts) | Run on 28 December 2026: 63 of 63 confirmed on 30 pages |
 | A small local model | llama.cpp, through the same `Provider` interface | Used for measurement only |

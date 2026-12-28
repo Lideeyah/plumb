@@ -26,7 +26,7 @@ Seven small packages: `serve` runs the loop, `adapt` learns, `gate` decides, `co
 
 ## Integrations
 
-- **General model**: any service that speaks the OpenAI chat format. Live today with Nemotron 3.5 Lightning 30B on Pollinations' free tier.
+- **General model**: any service that speaks the OpenAI chat format. Live today with Nemotron 3.5 Lightning 30B on a free public tier.
 - **Adaption platform**: a second adapter covers upload, Adaptive Data, AutoScientist and download. It is built to the published reference and tested against a stand-in server, and `ADAPTION_API_KEY` switches it on. The shipped version was made by the open adapter.
 - **Official pages**: `pnpm sources` fetches every cited page and checks that each fact is still there.
 
