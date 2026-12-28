@@ -17,6 +17,7 @@ The ones that mattered, and why.
 
 - **Held-out means the question, and for eleven items the answer too.** With answers present, the test is finding the right one. With answers absent, the test is knowing to pass it on.
 - **The reader was frozen in a commit before any held-out question was scored.** It was not tuned afterwards, so the results are its first attempt.
+- **A stricter threshold was measured and not adopted.** At 0.75 Plumb gives fewer wrong answers where it has no statement, but the gate refused all eleven candidate corrections, so the loop would stop learning. No value in between was tried, because that would mean choosing by held-out results. [docs/method.md](docs/method.md#a-stricter-threshold-measured) has both sets of figures.
 - **Mechanical grading.** A judge model would add cost and its own errors in these languages.
 - **Five questions to a request, with the deciding ones asked again singly.** The free tier allows a hundred replies a day. The askings that decide the gate were put again one at a time, and both results are reported.
 - **Refusal margin of one net win.** The sign test is shown beside every decision.

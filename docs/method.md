@@ -130,6 +130,44 @@ Plumb escalates on **calibrated confidence from retrieval over the checked state
 3. A monotone fit turns the signal into a confidence.
 4. The threshold is the point that does best on training questions when a wrong confident answer costs twice what a missed one does.
 
+### A stricter threshold, measured
+
+The threshold in step 4 is 0.71875. With it, Plumb answered 18 of the 55 held-out askings whose answer is nowhere in the corpus, every one of them wrongly. A stricter rule was written to cut that, and what it does was measured.
+
+**The rule.** The threshold is the lowest confidence step, never below the adapter's own, at which no more than 1 in 20 training askings still get an answer once their own statement has been taken out. Any such answer is wrong, because nothing left in the index is about the question. On the training questions:
+
+<!-- results:steps -->
+| Confidence step | Still answered with the statement taken out | Right with the statement present |
+| --- | --- | --- |
+| 0.71875, serving | 17 of 100 | 67 of 100 |
+| 0.72222 | 9 of 100 | 45 of 100 |
+| 0.75, what the rule gives | 5 of 100 | 33 of 100 |
+| 0.81818 | 1 of 100 | 19 of 100 |
+| 0.92308 | 0 of 100 | 11 of 100 |
+<!-- /results -->
+
+**How it was chosen, and what had been seen.** Held-out questions were not used to choose it. The rule and its 1 in 20 limit were fixed before the held-out run, the code is handed only an artefact, which carries training questions, and the held-out run was made once. The rule was not written blind. The published evaluation is what showed the problem, and the check of the closest-statement floor had already tabulated held-out matches by confidence. So the figures below show what 0.75 does. They are not an independent test of the rule.
+
+<!-- results:tradeoff -->
+|  | 0.71875, serving | 0.75, tried |
+| --- | --- | --- |
+| Answered wrongly, of the 55 askings whose answer is nowhere in the corpus | 32.7% (18 of 55) | 10.9% (6 of 55) |
+| Answers from a checked statement | 22.8% (49 of 215) | 9.3% (20 of 215) |
+| Right when it answers | 57.1% (28 of 49) | 70.0% (14 of 20) |
+| Right, every question counted | 21.4% (46 of 215) | 15.8% (34 of 215) |
+| **Candidate corrections that passed the gate** | **6 of 11** | **0 of 11** |
+<!-- /results -->
+
+A candidate correction supplies the answer to one of the eleven withheld questions. Each is made on its own store, starting from a version built at that threshold. The question is asked in English and the check question is its Pidgin wording. `pnpm threshold-trial` repeats it.
+
+**What it buys.** Fewer wrong answers where there is no statement, and a higher share right among the answers given.
+
+**What it costs.** Plumb answers fewer than half as many questions, and is right less often when every question is counted.
+
+**At 0.75 the gate refused all eleven candidate corrections.** Seven rebuilt versions were no better than the one serving, and four were worse. That demonstrates two things plainly. The gate is capable of refusing. And it refused everything once the configuration stopped making sense: at that threshold no rebuilt version won more questions than it lost. A loop that accepts no correction learns nothing, so 0.71875 kept serving.
+
+The threshold that serves was left where the adapter put it, and that was decided with both results in view. No threshold between the two was tried. Choosing one by what it does to the held-out questions would make them training questions.
+
 Agreement across samples was not used, because it would multiply cost and the reader is deterministic. A fixed threshold was not used, because nothing would justify its value.
 
 ## The gate

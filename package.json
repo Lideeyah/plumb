@@ -16,6 +16,7 @@
     "test": "node --test \"packages/**/*.test.ts\"",
     "sources": "node scripts/check-sources.ts",
     "data": "node scripts/fetch-data.ts",
+    "threshold-trial": "node scripts/threshold-trial.ts",
     "token-tax": "node scripts/token-tax.ts",
     "bench": "node scripts/bench.ts",
     "record": "node scripts/adapt.ts --fresh",

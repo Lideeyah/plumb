@@ -256,7 +256,7 @@ await check(1, 'Every rendered figure traces to a stored result with a sample si
   return `${figures} rendered figures across ${seen.length} page states, ${sources.length} components scanned`
 })
 await check(2, 'No result file holds a figure without a run in the run log', () => {
-  const tracked = [...files.map((f) => f.path), 'results/token-tax.json', 'results/records.json']
+  const tracked = [...files.map((f) => f.path), ...readdirSync('results/trials').map((f) => `results/trials/${f}`), 'results/token-tax.json', 'results/records.json']
   for (const p of tracked) must(log.findLast((l) => l.file === p)?.sha256 === digest(p), `${p} does not match its line in the run log`)
   for (const { path, data } of files) {
     must(data.items.length === data.sampleSize, `${path}: sample size does not match its items`)

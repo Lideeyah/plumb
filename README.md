@@ -128,6 +128,7 @@ Published findings this project builds on.
 | `pnpm sources` | Fetches every source page again and checks each answer is still there |
 | `pnpm data` | Downloads the public datasets |
 | `pnpm bench <arm>` | Runs one measurement, for example `general-civic` |
+| `pnpm threshold-trial` | Repeats the trial of a stricter threshold, one correction at a time |
 | `pnpm token-tax` | Measures the token premium |
 | `pnpm record` | Rebuilds the shipped history from the newest baseline |
 | `pnpm adapt` | Adds a run. Uses the Adaption platform if `ADAPTION_API_KEY` is set |

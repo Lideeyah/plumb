@@ -6,7 +6,9 @@ import { evaluate, GENERAL, indexGeneral, toGateItems } from '@plumb/gate'
 import { LEAD_FLOOR, Runtime, type GateBody, type RunBody } from '@plumb/serve'
 import { MemoryBackend, Store, type StoredRecord } from '@plumb/store'
 import { resultFiles, SEED } from './lib.ts'
+import type { Trial } from './threshold-trial.ts'
 
+type ReaderFile = Omit<ResultFile, 'items'> & { items: (ResultFile['items'][number] & { sure: boolean })[]; threshold: number }
 const NAME = { en: 'English', pcm: 'Pidgin', yo: 'Yoruba', ig: 'Igbo', ha: 'Hausa' }
 const files = resultFiles()
 const latest = (arm: string) => files.filter((f) => f.data.arm === arm && f.data.sampleSize > 0).at(-1)?.data
@@ -45,6 +47,20 @@ export function report(): Record<string, string> {
     `- Cost per thousand questions at list price: ${per(g.candidate.costPerTaskUsd)} against ${per(g.incumbent.costPerTaskUsd)}. Tokens per question: ${g.candidate.tokensPerTask.toFixed(0)} against ${g.incumbent.tokensPerTask.toFixed(0)}.`,
     `- A small open model (${bare.model.id}) was right ${pct(bare.items)} closed book, and ${pct(fed.items)} when handed the statements Plumb chose.`,
   ].join('\n')
+  // The threshold that serves beside the stricter one that was tried, on the same askings and recorded replies.
+  const trial = JSON.parse(readFileSync('results/trials/threshold-corrections.json', 'utf8')) as Trial
+  const tried = [latest('reader-civic') as unknown as ReaderFile, JSON.parse(readFileSync('results/trials/20261228T1907-reader-civic.json', 'utf8')) as ReaderFile]
+  tried.forEach((t, i) => { if (t.threshold !== trial.arms[i]!.threshold || t.model.id !== trial.arms[i]!.artefactId) throw new Error('The trial files describe different versions') })
+  const replies = new Map(civic.items.map((r) => [`${r.itemId}:${r.lang}`, r.correct]))
+  const tradeoff = table(['', `${tried[0]!.threshold}, serving`, `${tried[1]!.threshold}, tried`], [
+    [`Answered wrongly, of the ${outside.length} askings whose answer is nowhere in the corpus`, ...tried.map((t) => count(t.items.filter((r) => split.get(r.itemId) === 'withheld' && r.sure).length, outside.length))],
+    ['Answers from a checked statement', ...tried.map((t) => count(t.items.filter((r) => r.sure).length, t.items.length))],
+    ['Right when it answers', ...tried.map((t) => pct(t.items.filter((r) => r.sure)))],
+    ['Right, every question counted', ...tried.map((t) => pct(t.items.map((r) => ({ correct: r.sure ? r.correct : replies.get(`${r.itemId}:${r.lang}`)! }))))],
+    ['**Candidate corrections that passed the gate**', ...trial.arms.map((a) => `**${a.corrections.filter((c) => c.verdict === 'passed').length} of ${a.corrections.length}**`)],
+  ])
+  const steps = table(['Confidence step', 'Still answered with the statement taken out', 'Right with the statement present'],
+    trial.steps.map((s) => [`${Number(s.threshold.toFixed(5))}${s.threshold === tried[0]!.threshold ? ', serving' : s.threshold === tried[1]!.threshold ? ', what the rule gives' : ''}`, `${s.absentAnswered} of ${s.absentAsked}`, `${s.presentRight} of ${s.presentAsked}`]))
   const effect = [table(['Kind of failure', 'Questions', 'Meaning'], [
     ['Knowledge', `${effects['knowledge-failure']} of ${total}`, 'Wrong in English and in every other language'],
     ['Language', `${effects['language-failure']} of ${total}`, 'Right in English, wrong in at least one other language'],
@@ -61,7 +77,7 @@ export function report(): Record<string, string> {
   const below = passed.filter((x) => x.near.confidence < LEAD_FLOOR), above = passed.filter((x) => x.near.confidence >= LEAD_FLOOR)
   const about = (rows: typeof passed) => `${rows.filter((x) => x.near.document.id === x.id).length} of ${rows.length}`
   const leads = `Plumb passes on ${passed.length} of the held-out askings. Below the floor of ${LEAD_FLOOR}, the closest statement is about the question in ${about(below)}. At or above it, ${about(above)}.`
-  return { leads, rates, main, effect, premium, runs: runsTable, spend }
+  return { leads, tradeoff, steps, rates, main, effect, premium, runs: runsTable, spend }
 }
 
 const DOCS = ['README.md', 'SUBMISSION.md', 'DECISIONS.md', 'docs/method.md', 'docs/architecture.md']

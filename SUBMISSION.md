@@ -92,7 +92,31 @@ Seven small packages: `serve` runs the loop, `adapt` learns, `gate` decides, `co
 
 The general model is Nemotron 3.5 Lightning, a 30B open-weight model. [Data, grading and sample](https://github.com/Lideeyah/plumb/blob/main/docs/method.md)
 
-**Why the general model fails.** Each question is classed on its own, which is what tells Plumb that facts are what to fix:
+### The trade-off we measured: a stricter threshold
+
+At the threshold that serves, Plumb answered 18 of the 55 askings whose answer is nowhere in its corpus, every one of them wrongly. So we measured a stricter one.
+
+**The rule.** Take the lowest confidence step at which no more than 1 in 20 training askings still get an answer once their own statement has been taken out. It reads training questions only, and it gives 0.75. It was fixed before its held-out run, and that run was made once. **It was not written blind**: held-out results, including matches by confidence, had already been seen. So the figures show what 0.75 does. They are not an independent test of the rule.
+
+<!-- results:tradeoff -->
+|  | 0.71875, serving | 0.75, tried |
+| --- | --- | --- |
+| Answered wrongly, of the 55 askings whose answer is nowhere in the corpus | 32.7% (18 of 55) | 10.9% (6 of 55) |
+| Answers from a checked statement | 22.8% (49 of 215) | 9.3% (20 of 215) |
+| Right when it answers | 57.1% (28 of 49) | 70.0% (14 of 20) |
+| Right, every question counted | 21.4% (46 of 215) | 15.8% (34 of 215) |
+| **Candidate corrections that passed the gate** | **6 of 11** | **0 of 11** |
+<!-- /results -->
+
+Each candidate correction supplies the answer to one of the eleven questions the corpus cannot answer, on its own.
+
+**At 0.75 the gate refused all eleven candidate corrections.** Seven rebuilt versions were no better than the one serving, and four were worse. That demonstrates two things plainly. The gate is capable of refusing. And it refused everything once the configuration stopped making sense: at that threshold no rebuilt version won more questions than it lost. A loop that accepts no correction learns nothing, so 0.71875 kept serving.
+
+No threshold between the two was tried. Picking one by what it does to the held-out numbers would turn the test into the training data. [The full account](https://github.com/Lideeyah/plumb/blob/main/docs/method.md#a-stricter-threshold-measured)
+
+### Why the general model fails
+
+Each question is classed on its own, which is what tells Plumb that facts are what to fix:
 
 <!-- results:effect -->
 | Kind of failure | Questions | Meaning |

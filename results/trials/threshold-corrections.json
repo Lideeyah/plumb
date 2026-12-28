@@ -1,0 +1,250 @@
+{
+ "finishedAt": "2026-12-28T19:36:12.189Z",
+ "cap": 0.05,
+ "steps": [
+  {
+   "threshold": 0.71875,
+   "absentAnswered": 17,
+   "absentAsked": 100,
+   "presentRight": 67,
+   "presentAsked": 100
+  },
+  {
+   "threshold": 0.7222222222222222,
+   "absentAnswered": 9,
+   "absentAsked": 100,
+   "presentRight": 45,
+   "presentAsked": 100
+  },
+  {
+   "threshold": 0.75,
+   "absentAnswered": 5,
+   "absentAsked": 100,
+   "presentRight": 33,
+   "presentAsked": 100
+  },
+  {
+   "threshold": 0.8181818181818182,
+   "absentAnswered": 1,
+   "absentAsked": 100,
+   "presentRight": 19,
+   "presentAsked": 100
+  },
+  {
+   "threshold": 0.9230769230769231,
+   "absentAnswered": 0,
+   "absentAsked": 100,
+   "presentRight": 11,
+   "presentAsked": 100
+  }
+ ],
+ "arms": [
+  {
+   "threshold": 0.71875,
+   "artefactId": "reader-78be983b",
+   "corrections": [
+    {
+     "itemId": "nimc-tollfree",
+     "verdict": "passed",
+     "wins": 1,
+     "losses": 0,
+     "reasons": []
+    },
+    {
+     "itemId": "inec-address",
+     "verdict": "passed",
+     "wins": 2,
+     "losses": 0,
+     "reasons": []
+    },
+    {
+     "itemId": "nysc-unclaimed-old",
+     "verdict": "failed",
+     "wins": 0,
+     "losses": 0,
+     "reasons": [
+      "No better than what is serving now"
+     ]
+    },
+    {
+     "itemId": "nysc-southwest-line",
+     "verdict": "failed",
+     "wins": 0,
+     "losses": 0,
+     "reasons": [
+      "No better than what is serving now"
+     ]
+    },
+    {
+     "itemId": "waec-abuja-line",
+     "verdict": "failed",
+     "wins": 4,
+     "losses": 3,
+     "reasons": [
+      "Costs more per question"
+     ]
+    },
+    {
+     "itemId": "nhia-line",
+     "verdict": "failed",
+     "wins": 0,
+     "losses": 0,
+     "reasons": [
+      "No better than what is serving now"
+     ]
+    },
+    {
+     "itemId": "dl-classes",
+     "verdict": "failed",
+     "wins": 2,
+     "losses": 2,
+     "reasons": [
+      "No better than what is serving now",
+      "Costs more per question"
+     ]
+    },
+    {
+     "itemId": "cac-line",
+     "verdict": "passed",
+     "wins": 2,
+     "losses": 0,
+     "reasons": []
+    },
+    {
+     "itemId": "nafdac-directive",
+     "verdict": "passed",
+     "wins": 1,
+     "losses": 0,
+     "reasons": []
+    },
+    {
+     "itemId": "fccpc-line",
+     "verdict": "passed",
+     "wins": 1,
+     "losses": 0,
+     "reasons": []
+    },
+    {
+     "itemId": "legal-aid-line",
+     "verdict": "passed",
+     "wins": 1,
+     "losses": 0,
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "threshold": 0.75,
+   "artefactId": "reader-99b1c3e7",
+   "corrections": [
+    {
+     "itemId": "nimc-tollfree",
+     "verdict": "failed",
+     "wins": 2,
+     "losses": 2,
+     "reasons": [
+      "No better than what is serving now",
+      "Costs more per question"
+     ]
+    },
+    {
+     "itemId": "inec-address",
+     "verdict": "failed",
+     "wins": 0,
+     "losses": 1,
+     "reasons": [
+      "Worse than what is serving now",
+      "Costs more per question"
+     ]
+    },
+    {
+     "itemId": "nysc-unclaimed-old",
+     "verdict": "failed",
+     "wins": 0,
+     "losses": 0,
+     "reasons": [
+      "No better than what is serving now"
+     ]
+    },
+    {
+     "itemId": "nysc-southwest-line",
+     "verdict": "failed",
+     "wins": 0,
+     "losses": 0,
+     "reasons": [
+      "No better than what is serving now"
+     ]
+    },
+    {
+     "itemId": "waec-abuja-line",
+     "verdict": "failed",
+     "wins": 1,
+     "losses": 5,
+     "reasons": [
+      "Worse than what is serving now",
+      "Costs more per question"
+     ]
+    },
+    {
+     "itemId": "nhia-line",
+     "verdict": "failed",
+     "wins": 1,
+     "losses": 1,
+     "reasons": [
+      "No better than what is serving now",
+      "Costs more per question"
+     ]
+    },
+    {
+     "itemId": "dl-classes",
+     "verdict": "failed",
+     "wins": 1,
+     "losses": 4,
+     "reasons": [
+      "Worse than what is serving now",
+      "Costs more per question"
+     ]
+    },
+    {
+     "itemId": "cac-line",
+     "verdict": "failed",
+     "wins": 0,
+     "losses": 0,
+     "reasons": [
+      "No better than what is serving now"
+     ]
+    },
+    {
+     "itemId": "nafdac-directive",
+     "verdict": "failed",
+     "wins": 2,
+     "losses": 2,
+     "reasons": [
+      "No better than what is serving now",
+      "Costs more per question"
+     ]
+    },
+    {
+     "itemId": "fccpc-line",
+     "verdict": "failed",
+     "wins": 1,
+     "losses": 7,
+     "reasons": [
+      "Worse than what is serving now",
+      "Costs more per question"
+     ]
+    },
+    {
+     "itemId": "legal-aid-line",
+     "verdict": "failed",
+     "wins": 1,
+     "losses": 1,
+     "reasons": [
+      "No better than what is serving now",
+      "Costs more per question"
+     ]
+    }
+   ]
+  }
+ ]
+}
