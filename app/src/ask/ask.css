@@ -1,0 +1,22 @@
+.column { max-width: var(--column); margin: 0 auto; padding: var(--s4) var(--s5) var(--s8); }
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s7); }
+.brand { display: inline-flex; align-items: center; gap: var(--s2); }
+.wordmark { font: var(--title); letter-spacing: var(--track-display); }
+main, main form, main [aria-live], .answer, .composer { display: grid; gap: var(--s4); }
+main { gap: var(--s5); }
+main h1 + p { margin-top: calc(var(--s3) * -1); }
+main [aria-live]:empty { display: none; }
+main form .button { justify-self: start; }
+main > form { padding-bottom: var(--s2); }
+main form > .hint { font: var(--label); font-weight: 400; }
+.card { padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.answer { gap: var(--s3); }
+.answer .quiet { justify-self: start; }
+aside.answer { background: var(--ground); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.composer { padding-top: var(--s4); border-top: 1px solid var(--line); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.examples { display: grid; gap: var(--s2); }
+.examples ul { display: grid; }
+.example { width: 100%; min-height: var(--row); padding: var(--s3) 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; cursor: pointer; transition: color var(--fast) var(--ease); }
+.example:hover { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: var(--s1); }

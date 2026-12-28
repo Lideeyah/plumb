@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light;
+  --ground: #F5F4F8; --surface: #FFFFFF; --surface-sunken: #ECEAF2; --line: #DDDAE6; --line-strong: #C4BFD2;
+  --ink: #1A1726; --ink-muted: #5E5872; --ink-faint: #8E88A3;
+  --action: #4A3C8F; --action-hover: #3E3179; --action-press: #332863; --action-ring: rgba(74, 60, 143, 0.26); --on-action: #FFFFFF;
+  --state-pass: #2E6A4F; --state-pass-bg: #E8F0EC; --state-watch: #8A6A24; --state-watch-bg: #F6F1E4;
+  --state-fail: #96463C; --state-fail-bg: #F4EAE8; --state-idle: #5E5872; --state-idle-bg: #ECEAF2;
+  --series-baseline: #9A93AD; --series-adapted: #3F7E8C; --series-escalation: #A8782E; --series-grid: #E4E1EC;
+
+  --font-ui: "Hanken Grotesk", ui-sans-serif, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, monospace;
+  --display: 600 34px/38px var(--font-ui); --title: 600 21px/27px var(--font-ui); --lede: 400 17px/26px var(--font-ui);
+  --body: 400 15px/23px var(--font-ui); --label: 500 13px/18px var(--font-ui); --micro: 500 11px/14px var(--font-ui);
+  --data: 400 13px/20px var(--font-data); --figure: 500 28px/32px var(--font-data);
+  --track-display: -0.02em; --track-title: -0.01em; --track-label: 0.01em; --track-micro: 0.06em;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --r-sm: 4px; --r-md: 8px; --r-lg: 14px;
+  --shadow-pop: 0 2px 8px rgba(26, 23, 38, 0.08); --shadow-modal: 0 16px 48px rgba(26, 23, 38, 0.18);
+  --ease: cubic-bezier(0.2, 0, 0, 1); --fast: 120ms; --base: 200ms; --slow: 320ms;
+
+  --rail: 240px; --content: 1180px; --column: 640px; --control: 40px; --row: 44px; --bar: 2px; --ring: 3px;
+}
+/* Ground and ink trade places and every hue is held. Values the document leaves open are recorded in DECISIONS.md. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #1A1726; --surface: #232032; --surface-sunken: #14111E; --line: #38334B; --line-strong: #575070;
+  --ink: #F5F4F8; --ink-muted: #B6B0C8; --ink-faint: #8E88A3;
+  --action: #8C7BD6; --action-hover: #9C8DDD; --action-press: #AC9FE3; --action-ring: rgba(140, 123, 214, 0.45); --on-action: #1A1726;
+  --state-pass: #86C4A6; --state-pass-bg: #1F3029; --state-watch: #D8B768; --state-watch-bg: #332C1D;
+  --state-fail: #E09C91; --state-fail-bg: #3A2623; --state-idle: #B6B0C8; --state-idle-bg: #2C283D;
+  --series-adapted: #5FA8B8; --series-grid: #322D44;
+}

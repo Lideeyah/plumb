@@ -2,6 +2,7 @@
   "name": "plumb",
   "version": "1.0.0",
   "private": true,
+  "homepage": "https://lideeyah.github.io/plumb/",
   "type": "module",
   "engines": {
     "node": ">=22.18"
@@ -17,8 +18,10 @@
     "data": "node scripts/fetch-data.ts",
     "token-tax": "node scripts/token-tax.ts",
     "bench": "node scripts/bench.ts",
-    "record": "node scripts/record.ts",
+    "record": "node scripts/adapt.ts --fresh",
     "adapt": "node scripts/adapt.ts",
+    "report": "node scripts/report.ts",
+    "deploy": "node scripts/deploy.ts",
     "verify": "node scripts/verify.ts"
   },
   "devDependencies": {
