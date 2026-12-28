@@ -167,6 +167,13 @@ export class Runtime {
     }
   }
 
+  /** The nearest checked statement, offered as a lead when nothing was matched with enough certainty. */
+  closest(question: string, lang: Lang) {
+    const id = this.servingId()
+    const r = (this.reader(id) ?? this.reader(this.store.list<RunBody>('run').at(-1)?.body.artefact.id ?? 'general'))?.read(clean(question), lang)
+    return r?.document ? { text: r.text, lang: r.lang, document: r.document, confidence: r.confidence } : null
+  }
+
   // ------------------------------------------------------------ corrections
   async correct(input: { requestId: string; proposed: string; source?: string }): Promise<StoredRecord<CorrectionBody>> {
     const request = this.store.get<RequestBody>(input.requestId)
