@@ -18,9 +18,11 @@ What Plumb measures, on what data, with what sample sizes, and where the numbers
 | Language | 7 of 43 | Right in English, wrong in at least one other language |
 | Mixed | 5 of 43 | Wrong in English, right in another language |
 | Known | 0 of 43 | Right in all five languages |
+
+Control, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20). The free quota ended before the other languages were asked. Pidgin is not in the dataset.
 <!-- /results -->
 
-The control and the civic questions are not scored alike. The control is multiple choice, so guessing scores a quarter. The civic questions are open. Read the control for whether the model copes with each language at all, not as a like-for-like score.
+The control and the civic questions are not scored alike. The control is multiple choice, so guessing scores a quarter. The civic questions are open. Read the control as a sign that the model can answer school questions, not as a like-for-like score.
 
 **Held-out accuracy, as served.** A contender is scored the way it would serve. Plumb answers what it is sure of, and everything else gets the general model's recorded reply. The general model alone gets the same recorded replies.
 
@@ -38,7 +40,7 @@ The control and the civic questions are not scored alike. The control is multipl
 - Cost per thousand questions at list price: $0.0066 against $0.0095. Tokens per question: 64 against 90.
 - Plumb answered 22.8% of held-out questions alone and passed on the rest.
 - When it answered alone it was right 57.1% (28 of 49). Of the 55 askings whose answer is nowhere in the corpus, it should have passed on all, and wrongly answered 18.
-- **Batching may understate the general model.** It was asked 5 questions to a request. Only the 49 askings Plumb answers alone can move the gate, since both sides get the same reply on the rest. There Plumb was right 57.1% (28 of 49) and the general model 6.1% (3 of 49). It has not yet been re-asked one question at a time. It would have to be right on 28 of them to overturn the result.
+- **Does batching explain it?** The general model was asked 5 questions to a request, which can hurt a model. Only the 49 askings Plumb answers alone can move the gate, since both sides get the same reply on the rest. There Plumb was right 57.1% (28 of 49) and the general model 6.1% (3 of 49). Asked again one at a time, the general model was right 0.0% (0 of 49). It would need 28 right to overturn the result.
 - A small open model (gemma-3-1b-it-Q4_K_M) was right 2.3% (5 of 215) closed book, and 27.0% (58 of 215) when handed the statements Plumb chose.
 <!-- /results -->
 
@@ -78,7 +80,7 @@ Three items carry a conflict, because two official pages publish different fees.
 - **The general model** is Nemotron 3.5 Lightning, a 30B open-weight model behind a keyless public tier. **It is not a frontier model.** No frontier model could be reached without an account or a payment, so no claim about one is made. Any OpenAI-compatible service can be measured instead by setting `PLUMB_GENERAL_URL`, `PLUMB_GENERAL_KEY` and `PLUMB_GENERAL_MODEL`, then running `pnpm bench general-civic` and `pnpm record`.
 - **The small model** is Gemma 3 1B, 4-bit, run locally with llama.cpp. It is evidence that the knowledge is what was missing. It is not what the live site serves.
 
-Questions went to the general model five to a request, because the tier allows a hundred replies a day. **This probably makes it look worse than it is**, most of all in Yoruba, Igbo and Hausa, where many replies repeat the question, trail off or come back empty. So part of the language failure measured here may come from the batching. The main table bounds what this can do to the gate, and `pnpm bench general-single` re-asks the askings that matter one at a time. Tokens, cost and latency are divided evenly across a request.
+Questions went to the general model five to a request, because the tier allows a hundred replies a day. Many replies in Yoruba, Igbo and Hausa repeated the question, trailed off or came back empty, which raised the question of whether batching was to blame. So the askings that can move the gate were put again, one to a request (`pnpm bench general-single`). The replies were more fluent in English and Pidgin, no more accurate, and broke down in the same way in the other three. The result is in the main list above. The askings Plumb passes on were not repeated singly, so their batched score may still be a little low, for both sides alike. Tokens, cost and latency are divided evenly across a request.
 
 <!-- results:runs -->
 | Run | Model | Sample | Batch | Status | Finished | List price |
@@ -88,6 +90,8 @@ Questions went to the general model five to a request, because the tier allows a
 | 20261228T0920-small-civic | gemma-3-1b-it-Q4_K_M.gguf | 215 | 1 | complete | 2026-12-28 09:26 UTC | $0.00000 |
 | 20261228T0926-small-context | gemma-3-1b-it-Q4_K_M.gguf | 215 | 1 | complete | 2026-12-28 09:30 UTC | $0.00000 |
 | 20261228T0951-general-afrimmlu | openai-fast | 0 | 5 | stopped | 2026-12-28 09:51 UTC | $0.00000 |
+| 20261228T0956-general-single | accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b | 49 | 1 | complete | 2026-12-28 10:37 UTC | $0.00167 |
+| 20261228T1038-general-afrimmlu | accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b | 20 | 5 | stopped | 2026-12-28 10:41 UTC | $0.00011 |
 <!-- /results -->
 
 ## Grading

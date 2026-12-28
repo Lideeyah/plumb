@@ -12,7 +12,10 @@ import { Head, Panel } from './shell.tsx'
 
 const HELD = GROUND_TRUTH.filter((i) => i.split !== 'train')
 const PER_REQUEST = generalFile.batchSize
-const civic = arm('general-civic')!, control = arm('general-afrimmlu'), bare = arm('small-civic'), fed = arm('small-context')
+const civic = arm('general-civic')!, control = arm('general-afrimmlu'), bare = arm('small-civic'), fed = arm('small-context'), single = arm('general-single')
+const alone = (arm('reader-civic')?.file.items ?? []).filter((r) => (r as typeof r & { sure: boolean }).sure)
+
+const asked = LANGS.filter((l) => control && inLang(control.file.items, l).length > 0)
 
 const EFFECTS: { key: Effect; name: string; means: string }[] = [
   { key: 'knowledge-failure', name: 'Knowledge failure', means: 'Wrong in English and in every other language. Translation cannot fix it.' },
@@ -34,7 +37,7 @@ export function Baseline() {
         {fed && bare && <Pair title="A small open model, given our statements" as="percent" value={accuracy(fed.file.items)} base={accuracy(bare.file.items)} than="for the same model without them" src={fed.src} range={range(fed.file.items)} />}
       </div>
 
-      <Panel i={2} title="Is it the knowledge or the language?" about="Each question was asked in English and in four other languages, so every failure can be told apart question by question. Several questions shared each request, which can make the general model look worse, most of all outside English.">
+      <Panel i={2} title="Is it the knowledge or the language?" about="Each question was asked in English and in four other languages, so every failure can be told apart question by question. Several questions shared each request, so the ones that matter most were asked again one at a time.">
         <Group src={civic.src}>
           <div className="split-bar" role="img" aria-label="Share of questions by kind of failure">
             {EFFECTS.map((e) => <span key={e.key} className={`grow effect-${e.key}`} style={{ flexGrow: counts[e.key] }} />)}
@@ -43,10 +46,16 @@ export function Baseline() {
             <div key={e.key}><dt><span className={`swatch effect-${e.key}`} />{e.name}</dt><dd><Figure v={counts[e.key]} as="count" className="figure" /> <span className="data">of <Figure v={items.length} as="count" /></span></dd><dd className="muted">{e.means}</dd></div>
           ))}</dl>
         </Group>
+        {single && (
+          <Group src={single.src} className="control">
+            <h3>Asked one question at a time</h3>
+            <p>On the questions Plumb answers alone, the general model is right <Figure v={accuracy(single.file.items)} as="percent" /> of the time when nothing else shares the request. Plumb is right <Figure v={accuracy(alone)} as="percent" />. Only these questions can change what the gate decides.</p>
+          </Group>
+        )}
         {control && (
           <Group src={control.src} className="control">
             <h3>The same model on general school questions</h3>
-            <p>It gets <Figure v={accuracy(inLang(control.file.items, 'en'))} as="percent" /> right in English and <Figure v={accuracy(inLang(control.file.items, 'yo', 'ig', 'ha'))} as="percent" /> in Yoruba, Igbo and Hausa. These are multiple choice, so guessing alone scores a quarter. Pidgin is missing because the dataset does not have it.</p>
+            <p>Right answers: {asked.map((l, i) => <span key={l}>{i > 0 && ', '}<Figure v={accuracy(inLang(control.file.items, l))} as="percent" /> in {LANGUAGE[l]}</span>)}. These are multiple choice, so guessing alone scores a quarter. {control.file.status === 'stopped' && 'The free quota ended before the other languages were asked. '}Pidgin is missing because the dataset does not have it.</p>
           </Group>
         )}
       </Panel>

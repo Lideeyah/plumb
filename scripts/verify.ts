@@ -241,7 +241,7 @@ await check(2, 'No result file holds a figure without a run in the run log', () 
   for (const p of tracked) must(log.findLast((l) => l.file === p)?.sha256 === digest(p), `${p} does not match its line in the run log`)
   for (const { path, data } of files) {
     must(data.items.length === data.sampleSize, `${path}: sample size does not match its items`)
-    if (data.arm.endsWith('-civic') || data.arm === 'small-context') for (const r of data.items) {
+    if (data.arm.endsWith('-civic') || data.arm === 'small-context' || data.arm === 'general-single') for (const r of data.items) {
       const right = grade(r.answer, HELD_OUT.find((i) => i.id === r.itemId)!.key, r.lang)
       must(data.arm === 'reader-civic' ? !r.correct || right : right === r.correct, `${path}: ${r.itemId} ${r.lang} does not regrade to its stored result`)
     }

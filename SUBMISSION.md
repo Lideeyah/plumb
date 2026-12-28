@@ -21,7 +21,7 @@
 - Cost per thousand questions at list price: $0.0066 against $0.0095. Tokens per question: 64 against 90.
 - Plumb answered 22.8% of held-out questions alone and passed on the rest.
 - When it answered alone it was right 57.1% (28 of 49). Of the 55 askings whose answer is nowhere in the corpus, it should have passed on all, and wrongly answered 18.
-- **Batching may understate the general model.** It was asked 5 questions to a request. Only the 49 askings Plumb answers alone can move the gate, since both sides get the same reply on the rest. There Plumb was right 57.1% (28 of 49) and the general model 6.1% (3 of 49). It has not yet been re-asked one question at a time. It would have to be right on 28 of them to overturn the result.
+- **Does batching explain it?** The general model was asked 5 questions to a request, which can hurt a model. Only the 49 askings Plumb answers alone can move the gate, since both sides get the same reply on the rest. There Plumb was right 57.1% (28 of 49) and the general model 6.1% (3 of 49). Asked again one at a time, the general model was right 0.0% (0 of 49). It would need 28 right to overturn the result.
 - A small open model (gemma-3-1b-it-Q4_K_M) was right 2.3% (5 of 215) closed book, and 27.0% (58 of 215) when handed the statements Plumb chose.
 <!-- /results -->
 
@@ -32,6 +32,8 @@
 | Language | 7 of 43 | Right in English, wrong in at least one other language |
 | Mixed | 5 of 43 | Wrong in English, right in another language |
 | Known | 0 of 43 | Right in all five languages |
+
+Control, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20). The free quota ended before the other languages were asked. Pidgin is not in the dataset.
 <!-- /results -->
 
 The general model is a 30B open-weight model on a free tier, not a frontier model. The sample is 43 questions in five languages. Limits are in [docs/method.md](docs/method.md).
@@ -39,7 +41,7 @@ The general model is a 30B open-weight model on a free tier, not a frontier mode
 ## Five minutes
 
 1. **Ask something checked.** Open the first address, choose a language and tap an example. The answer names the official page and the day it was checked.
-2. **Ask something it does not know.** Try "I cannot afford a lawyer. What number reaches the Legal Aid Council?" It goes to an outside service, comes back marked UNVERIFIED, and the closest checked statement sits beside it. The free outside service can take a minute.
+2. **Ask something it does not know.** Try "I cannot afford a lawyer. What number reaches the Legal Aid Council?" It goes to an outside service, comes back marked UNVERIFIED, and the closest checked statement sits beside it. The free outside service can take a minute. If it does not answer, the page says so, and "I know the answer" opens the same correction form.
 3. **Correct it.** Tap "This is wrong". Enter `The Legal Aid Council can be called on +234 7031915990.` and the source `https://legalaidcouncil.gov.ng`. Send it and follow the link to the queue.
 4. **Review it.** Choose Review. A right answer must contain `7031915990`. Ask it another way: "Which phone number do I call for the Legal Aid Council?" Admit it.
 5. **Adapt.** Open Adapt and run. The gate card shows the wins, the losses and the margin. Ask the first question again: the answer has changed.

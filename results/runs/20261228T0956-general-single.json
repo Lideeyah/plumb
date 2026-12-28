@@ -1,0 +1,522 @@
+{
+ "schema": 1,
+ "runId": "20261228T0956-general-single",
+ "arm": "general-single",
+ "seed": 7,
+ "title": "General model asked one question at a time, where the adapted artefact answers alone",
+ "dataset": {
+  "id": "plumb-civic",
+  "version": "civic-2026-12-28-d52-q100",
+  "split": "heldout+withheld"
+ },
+ "model": {
+  "id": "openai-fast",
+  "provider": "pollinations",
+  "reported": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+ },
+ "sampleSize": 49,
+ "batchSize": 1,
+ "startedAt": "2026-12-28T09:56:47.650Z",
+ "finishedAt": "2026-12-28T10:37:55.189Z",
+ "status": "complete",
+ "stopReason": null,
+ "price": {
+  "inputPerM": 0.06,
+  "outputPerM": 0.16,
+  "source": "ai-gateway.vercel.sh/v1/models, nvidia/nemotron-3.5-lightning, 2026-12-28"
+ },
+ "billedUsd": 0,
+ "listPriceUsd": 0.00166666,
+ "items": [
+  {
+   "itemId": "nysc-lost-cert",
+   "lang": "en",
+   "answer": "NYSC charges ₦2,000 to replace a burnt service certificate.",
+   "correct": false,
+   "tokensIn": 73,
+   "tokensOut": 18,
+   "latencyMs": 4539,
+   "costUsd": 0.00000726
+  },
+  {
+   "itemId": "fccpc-time",
+   "lang": "en",
+   "answer": "The longest you should expect to wait is 90 days.",
+   "correct": false,
+   "tokensIn": 77,
+   "tokensOut": 14,
+   "latencyMs": 3845,
+   "costUsd": 0.00000686
+  },
+  {
+   "itemId": "nhia-dialysis",
+   "lang": "en",
+   "answer": "NHIA covers dialysis up to 3 times per week, which is approximately 156 times per year.",
+   "correct": false,
+   "tokensIn": 72,
+   "tokensOut": 24,
+   "latencyMs": 3086,
+   "costUsd": 0.00000816
+  },
+  {
+   "itemId": "waec-review",
+   "lang": "en",
+   "answer": "The school has 30 days to complain.",
+   "correct": false,
+   "tokensIn": 75,
+   "tokensOut": 11,
+   "latencyMs": 2993,
+   "costUsd": 0.00000626
+  },
+  {
+   "itemId": "waec-abuja-line",
+   "lang": "en",
+   "answer": "+234-9-461-1000",
+   "correct": false,
+   "tokensIn": 66,
+   "tokensOut": 16,
+   "latencyMs": 3686,
+   "costUsd": 0.000006519999999999999
+  },
+  {
+   "itemId": "fccpc-line",
+   "lang": "en",
+   "answer": "+234-9-463-0000",
+   "correct": false,
+   "tokensIn": 70,
+   "tokensOut": 16,
+   "latencyMs": 3956,
+   "costUsd": 0.00000676
+  },
+  {
+   "itemId": "fccpc-time",
+   "lang": "pcm",
+   "answer": "The longest time you will wait is 6 months.",
+   "correct": false,
+   "tokensIn": 77,
+   "tokensOut": 12,
+   "latencyMs": 3431,
+   "costUsd": 0.00000654
+  },
+  {
+   "itemId": "nhia-dialysis",
+   "lang": "pcm",
+   "answer": "NHIA go pay for dialysis three times per week, which be 156 times per year.",
+   "correct": false,
+   "tokensIn": 75,
+   "tokensOut": 22,
+   "latencyMs": 6447,
+   "costUsd": 0.00000802
+  },
+  {
+   "itemId": "dl-renew",
+   "lang": "pcm",
+   "answer": "You can renew your driver's licence up to 60 days before it expires.",
+   "correct": false,
+   "tokensIn": 71,
+   "tokensOut": 18,
+   "latencyMs": 3691,
+   "costUsd": 0.000007139999999999999
+  },
+  {
+   "itemId": "waec-review",
+   "lang": "pcm",
+   "answer": "You have 14 days after the release of results to lodge a complaint.",
+   "correct": false,
+   "tokensIn": 74,
+   "tokensOut": 17,
+   "latencyMs": 4117,
+   "costUsd": 0.00000716
+  },
+  {
+   "itemId": "nysc-unclaimed-old",
+   "lang": "pcm",
+   "answer": "The fee for collecting a delayed NYSC certificate is N2,500.",
+   "correct": false,
+   "tokensIn": 77,
+   "tokensOut": 18,
+   "latencyMs": 5359,
+   "costUsd": 0.0000075
+  },
+  {
+   "itemId": "waec-abuja-line",
+   "lang": "pcm",
+   "answer": "+234-9-523-9050",
+   "correct": false,
+   "tokensIn": 68,
+   "tokensOut": 16,
+   "latencyMs": 6275,
+   "costUsd": 0.000006640000000000001
+  },
+  {
+   "itemId": "fccpc-line",
+   "lang": "pcm",
+   "answer": "08057123456",
+   "correct": false,
+   "tokensIn": 68,
+   "tokensOut": 12,
+   "latencyMs": 2731,
+   "costUsd": 0.000006
+  },
+  {
+   "itemId": "nin-adult-age",
+   "lang": "pcm",
+   "answer": "18",
+   "correct": false,
+   "tokensIn": 77,
+   "tokensOut": 3,
+   "latencyMs": 3994,
+   "costUsd": 0.0000050999999999999995
+  },
+  {
+   "itemId": "nin-dob-fee",
+   "lang": "yo",
+   "answer": "Ọjọ́ ìbí tó wà lórí NIN mi kò tọ̀nà, ó ní àtúnṣe rẹ̀.",
+   "correct": false,
+   "tokensIn": 97,
+   "tokensOut": 43,
+   "latencyMs": 4736,
+   "costUsd": 0.000012699999999999999
+  },
+  {
+   "itemId": "nysc-lost-cert",
+   "lang": "yo",
+   "answer": "NYSC máa gbà láti fún mi ní òmíràn.",
+   "correct": false,
+   "tokensIn": 117,
+   "tokensOut": 19,
+   "latencyMs": 2973,
+   "costUsd": 0.000010059999999999999
+  },
+  {
+   "itemId": "cac-line",
+   "lang": "yo",
+   "answer": "You can contact the Corporate Affairs Commission (CAC) of Nigeria via their customer service line: 01-271-1785.",
+   "correct": false,
+   "tokensIn": 100,
+   "tokensOut": 33,
+   "latencyMs": 2448,
+   "costUsd": 0.00001128
+  },
+  {
+   "itemId": "fccpc-time",
+   "lang": "yo",
+   "answer": "Ọjọ́ melòó ló pọ̀ jù tí mo máa dúró: 0800 970 000 1.",
+   "correct": false,
+   "tokensIn": 117,
+   "tokensOut": 41,
+   "latencyMs": 3499,
+   "costUsd": 0.00001358
+  },
+  {
+   "itemId": "nafdac-complaint",
+   "lang": "yo",
+   "answer": "NAFDAC gba ẹ̀sùn ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀rọ̀",
+   "correct": false,
+   "tokensIn": 97,
+   "tokensOut": 1500,
+   "latencyMs": 6739,
+   "costUsd": 0.00024582
+  },
+  {
+   "itemId": "nin-wait-minor",
+   "lang": "yo",
+   "answer": "Ọjọ́ iṣẹ́ melòó ni kí n tó padà lọ gbà á: 15-02-2024.",
+   "correct": false,
+   "tokensIn": 108,
+   "tokensOut": 43,
+   "latencyMs": 4459,
+   "costUsd": 0.000013359999999999999
+  },
+  {
+   "itemId": "nhia-dialysis",
+   "lang": "yo",
+   "answer": "NHIA is the National Health Insurance Authority.",
+   "correct": false,
+   "tokensIn": 103,
+   "tokensOut": 10,
+   "latencyMs": 4453,
+   "costUsd": 0.00000778
+  },
+  {
+   "itemId": "cac-register",
+   "lang": "yo",
+   "answer": "CAC nílò ránṣẹ́ fún iṣẹ́ kékeré mi 2023. Wákàtí mélòó ni kó tó di fíforúkọsílẹ̀ 2024.",
+   "correct": false,
+   "tokensIn": 113,
+   "tokensOut": 61,
+   "latencyMs": 4213,
+   "costUsd": 0.000016539999999999997
+  },
+  {
+   "itemId": "dl-unpaid",
+   "lang": "yo",
+   "answer": "Oṣù melòó ní wọ́n máa fi tọ́jú fọ́ọ̀mù mi lè ṣe ọ̀rọ̀ àṣẹ ìwé àṣẹ ìwakọ̀ lórí ayélujára ṣùgbọ́n n kò tíì ní owó.",
+   "correct": false,
+   "tokensIn": 136,
+   "tokensOut": 87,
+   "latencyMs": 2688,
+   "costUsd": 0.00002208
+  },
+  {
+   "itemId": "cac-name-search",
+   "lang": "yo",
+   "answer": "CAC 0805 300 3498.",
+   "correct": false,
+   "tokensIn": 106,
+   "tokensOut": 18,
+   "latencyMs": 4436,
+   "costUsd": 0.000009239999999999998
+  },
+  {
+   "itemId": "dl-renew",
+   "lang": "yo",
+   "answer": "Ìwé àṣẹ ìwakọ̀ mi máa tó parí. Ọjọ́ mélòó ṣáájú ni wọ́n máa gbà mí láàyè láti tún un ṣe?",
+   "correct": false,
+   "tokensIn": 114,
+   "tokensOut": 61,
+   "latencyMs": 3493,
+   "costUsd": 0.0000166
+  },
+  {
+   "itemId": "nhia-line",
+   "lang": "yo",
+   "answer": "Nọ́ńbà NHIA wo ni kí n pè: Ìṣedúró ìlera ìbẹ̀rẹ̀.",
+   "correct": false,
+   "tokensIn": 91,
+   "tokensOut": 38,
+   "latencyMs": 3136,
+   "costUsd": 0.00001154
+  },
+  {
+   "itemId": "waec-review",
+   "lang": "yo",
+   "answer": "WAEC kó gbọ́dọ́ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ̀ ọ̀rọ̀ ọ̀pọ",
+   "correct": false,
+   "tokensIn": 115,
+   "tokensOut": 1500,
+   "latencyMs": 4686,
+   "costUsd": 0.0002469
+  },
+  {
+   "itemId": "nysc-unclaimed-old",
+   "lang": "yo",
+   "answer": "Èló ní ọdún méje tí n kò lọ gba ìwé ẹ̀rí NYSC.",
+   "correct": false,
+   "tokensIn": 98,
+   "tokensOut": 30,
+   "latencyMs": 3785,
+   "costUsd": 0.00001068
+  },
+  {
+   "itemId": "waec-abuja-line",
+   "lang": "yo",
+   "answer": "Iyawo àgbáyé, ọ́fíìsì WAEC ní Àbújá kó 2024/2025.",
+   "correct": false,
+   "tokensIn": 91,
+   "tokensOut": 39,
+   "latencyMs": 7102,
+   "costUsd": 0.0000117
+  },
+  {
+   "itemId": "fccpc-line",
+   "lang": "yo",
+   "answer": "FCCPC fóònù 0817 600 0000.",
+   "correct": false,
+   "tokensIn": 92,
+   "tokensOut": 23,
+   "latencyMs": 3526,
+   "costUsd": 0.0000092
+  },
+  {
+   "itemId": "fccpc-time",
+   "lang": "ig",
+   "answer": "Ọ bụrụ ụlọ ahịa jụrụ inyeghachi m ego, agwala m FCCPC. Ụbọchị ole kacha ogologo ka m ga-eche? Ọ bụrụ ụlọ ahịa jụrụ inyeghachi m ego, agwala m FCCPC. Ụbọchị ole kacha ogologo ka m ga-eche?",
+   "correct": false,
+   "tokensIn": 97,
+   "tokensOut": 95,
+   "latencyMs": 4337,
+   "costUsd": 0.00002102
+  },
+  {
+   "itemId": "nafdac-complaint",
+   "lang": "ig",
+   "answer": "NAFDAC na-anara 010.",
+   "correct": false,
+   "tokensIn": 88,
+   "tokensOut": 12,
+   "latencyMs": 5797,
+   "costUsd": 0.0000072
+  },
+  {
+   "itemId": "nhia-dialysis",
+   "lang": "ig",
+   "answer": "Ugboro ole n'afọ ka NHIA ga-akwụ ọdịnaya ọrụ 10,000 naira.",
+   "correct": false,
+   "tokensIn": 90,
+   "tokensOut": 37,
+   "latencyMs": 3357,
+   "costUsd": 0.00001132
+  },
+  {
+   "itemId": "cac-register",
+   "lang": "ig",
+   "answer": "Ihe mere n'akwụkwọ CAC na ọrụ 1990, na ọrụ 1990. Awa ole tupu e debanye ya.",
+   "correct": false,
+   "tokensIn": 85,
+   "tokensOut": 45,
+   "latencyMs": 3437,
+   "costUsd": 0.0000123
+  },
+  {
+   "itemId": "nhia-line",
+   "lang": "ig",
+   "answer": "NHIA ga-akpọ 15000.",
+   "correct": false,
+   "tokensIn": 90,
+   "tokensOut": 15,
+   "latencyMs": 3053,
+   "costUsd": 0.000007799999999999998
+  },
+  {
+   "itemId": "waec-review",
+   "lang": "ig",
+   "answer": "Ọ bụrụ ọma, ụbọchị ole ka ụlọ akwụkwọ nwere iji mee mkpesa.",
+   "correct": false,
+   "tokensIn": 103,
+   "tokensOut": 37,
+   "latencyMs": 2979,
+   "costUsd": 0.0000121
+  },
+  {
+   "itemId": "nysc-unclaimed-old",
+   "lang": "ig",
+   "answer": "Ego ole ka ọ bụ ugbu a? 100,000 Naira.",
+   "correct": false,
+   "tokensIn": 86,
+   "tokensOut": 24,
+   "latencyMs": 3840,
+   "costUsd": 0.000009
+  },
+  {
+   "itemId": "waec-abuja-line",
+   "lang": "ig",
+   "answer": "091206000",
+   "correct": false,
+   "tokensIn": 89,
+   "tokensOut": 10,
+   "latencyMs": 3343,
+   "costUsd": 0.00000694
+  },
+  {
+   "itemId": "fccpc-line",
+   "lang": "ig",
+   "answer": "No, I am a language model trained by researchers from NVIDIA.",
+   "correct": false,
+   "tokensIn": 84,
+   "tokensOut": 16,
+   "latencyMs": 2212,
+   "costUsd": 0.000007599999999999999
+  },
+  {
+   "itemId": "nysc-lost-cert",
+   "lang": "ha",
+   "answer": "NYSC ke karɓa don ba ni wata da ƙasa ta ƙone tare da sauran takarduna.",
+   "correct": false,
+   "tokensIn": 93,
+   "tokensOut": 31,
+   "latencyMs": 3261,
+   "costUsd": 0.000010539999999999999
+  },
+  {
+   "itemId": "fccpc-time",
+   "lang": "ha",
+   "answer": "FCCPC na ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka ƙara da aka",
+   "correct": false,
+   "tokensIn": 97,
+   "tokensOut": 1500,
+   "latencyMs": 7058,
+   "costUsd": 0.00024582
+  },
+  {
+   "itemId": "nhia-dialysis",
+   "lang": "ha",
+   "answer": "Nawa a shekara NHIA na 15,000 naira.",
+   "correct": false,
+   "tokensIn": 89,
+   "tokensOut": 20,
+   "latencyMs": 3360,
+   "costUsd": 0.00000854
+  },
+  {
+   "itemId": "dl-renew",
+   "lang": "ha",
+   "answer": "Kwannan nawa kafin haka za a bar ni in sabunta, kuma ba da ƙarfafa da aka ƙara da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da ƙasa da",
+   "correct": false,
+   "tokensIn": 87,
+   "tokensOut": 1500,
+   "latencyMs": 7055,
+   "costUsd": 0.00024522
+  },
+  {
+   "itemId": "nhia-line",
+   "lang": "ha",
+   "answer": "NHIA kira da 15,000 naira.",
+   "correct": false,
+   "tokensIn": 80,
+   "tokensOut": 16,
+   "latencyMs": 4744,
+   "costUsd": 0.00000736
+  },
+  {
+   "itemId": "waec-review",
+   "lang": "ha",
+   "answer": "Ɗana yana ganin WAEC ba ta gyara takardarsa daidai ba. Kwanaki nawa makaranta take da su don yin ƙorafi? ƙara dawo 0805 391 5290.",
+   "correct": false,
+   "tokensIn": 94,
+   "tokensOut": 62,
+   "latencyMs": 4108,
+   "costUsd": 0.00001556
+  },
+  {
+   "itemId": "nysc-unclaimed-old",
+   "lang": "ha",
+   "answer": "Shekarar bakwai da NYSC ba da aka gaba da 774 local government areas, 36 state capitals, Federal Capital Territory, Abuja, and 1 year of service.",
+   "correct": false,
+   "tokensIn": 88,
+   "tokensOut": 45,
+   "latencyMs": 2523,
+   "costUsd": 0.00001248
+  },
+  {
+   "itemId": "waec-abuja-line",
+   "lang": "ha",
+   "answer": "Wannan ofishin WAEC na Abuja, wanda ke samu 100,000 naira.",
+   "correct": false,
+   "tokensIn": 75,
+   "tokensOut": 29,
+   "latencyMs": 4720,
+   "costUsd": 0.00000914
+  },
+  {
+   "itemId": "fccpc-line",
+   "lang": "ha",
+   "answer": "FCCPC is the Federal Competition and Consumer Protection Commission.",
+   "correct": false,
+   "tokensIn": 74,
+   "tokensOut": 13,
+   "latencyMs": 2350,
+   "costUsd": 0.000006519999999999999
+  },
+  {
+   "itemId": "nin-adult-age",
+   "lang": "ha",
+   "answer": "NIN na 11-dan gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka",
+   "correct": false,
+   "tokensIn": 87,
+   "tokensOut": 1500,
+   "latencyMs": 6857,
+   "costUsd": 0.00024522
+  }
+ ]
+}

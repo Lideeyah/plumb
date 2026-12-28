@@ -13,7 +13,7 @@ The ones that mattered, and why.
 - **Held-out means the question, and for eleven items the answer too.** With answers present, the test is finding the right one. With answers absent, the test is knowing to pass it on.
 - **The reader was frozen in a commit before any held-out question was scored.** Its weaknesses there, mainly being too sure about questions it has no answer for, are reported and not tuned away.
 - **Mechanical grading.** A judge model would add cost and its own errors in these languages.
-- **Five questions to a request, and what that costs.** The free tier allows a hundred replies a day. Reading the raw replies showed that batching probably hurts the general model outside English. The results state this beside the figures, give the score it would need to overturn the gate, and there is an arm that re-asks those questions singly.
+- **Five questions to a request, and what that costs.** The free tier allows a hundred replies a day. Reading the raw replies raised a doubt: batching might be hurting the general model and flattering Plumb. The askings that decide the gate were put again one at a time. The result did not move in the general model's favour, and it is reported beside the main figures.
 - **Refusal margin of one net win.** The sample is too small to demand significance. The sign test is shown so a reader can judge.
 
 ## Spend
@@ -21,7 +21,7 @@ The ones that mattered, and why.
 The ceiling is five US dollars, counted at list price so the stop works even when calls are free. A call is refused before it is made if its worst case would pass the ceiling.
 
 <!-- results:spend -->
-List price across every recorded run: $0.0021. Billed: $0.00.
+List price across every recorded run: $0.0038. Billed: $0.00.
 <!-- /results -->
 
 ## Hosting

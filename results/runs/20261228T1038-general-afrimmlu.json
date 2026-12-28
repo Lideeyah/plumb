@@ -1,0 +1,232 @@
+{
+ "schema": 1,
+ "runId": "20261228T1038-general-afrimmlu",
+ "arm": "general-afrimmlu",
+ "seed": 7,
+ "title": "General model on AfriMMLU, the general-knowledge control",
+ "dataset": {
+  "id": "masakhane/afrimmlu",
+  "version": "96f247619673906ae4c321a3232afc67b98ea57e",
+  "split": "test, mathematics excluded"
+ },
+ "model": {
+  "id": "openai-fast",
+  "provider": "pollinations",
+  "reported": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+ },
+ "sampleSize": 20,
+ "batchSize": 5,
+ "startedAt": "2026-12-28T10:38:41.444Z",
+ "finishedAt": "2026-12-28T10:41:58.264Z",
+ "status": "stopped",
+ "stopReason": "QUOTA_USED: The general model has no free replies left today.",
+ "price": {
+  "inputPerM": 0.06,
+  "outputPerM": 0.16,
+  "source": "ai-gateway.vercel.sh/v1/models, nvidia/nemotron-3.5-lightning, 2026-12-28"
+ },
+ "billedUsd": 0,
+ "listPriceUsd": 0.00011196,
+ "items": [
+  {
+   "itemId": "afrimmlu-201",
+   "lang": "en",
+   "answer": "C",
+   "correct": true,
+   "tokensIn": 86.2,
+   "tokensOut": 4.8,
+   "latencyMs": 517.6,
+   "costUsd": 0.00000594
+  },
+  {
+   "itemId": "afrimmlu-334",
+   "lang": "en",
+   "answer": "19",
+   "correct": false,
+   "tokensIn": 86.2,
+   "tokensOut": 4.8,
+   "latencyMs": 517.6,
+   "costUsd": 0.00000594
+  },
+  {
+   "itemId": "afrimmlu-399",
+   "lang": "en",
+   "answer": "57",
+   "correct": false,
+   "tokensIn": 86.2,
+   "tokensOut": 4.8,
+   "latencyMs": 517.6,
+   "costUsd": 0.00000594
+  },
+  {
+   "itemId": "afrimmlu-358",
+   "lang": "en",
+   "answer": "D",
+   "correct": false,
+   "tokensIn": 86.2,
+   "tokensOut": 4.8,
+   "latencyMs": 517.6,
+   "costUsd": 0.00000594
+  },
+  {
+   "itemId": "afrimmlu-454",
+   "lang": "en",
+   "answer": "D",
+   "correct": true,
+   "tokensIn": 86.2,
+   "tokensOut": 4.8,
+   "latencyMs": 517.6,
+   "costUsd": 0.00000594
+  },
+  {
+   "itemId": "afrimmlu-448",
+   "lang": "en",
+   "answer": "A",
+   "correct": true,
+   "tokensIn": 101.8,
+   "tokensOut": 4,
+   "latencyMs": 593,
+   "costUsd": 0.000006748
+  },
+  {
+   "itemId": "afrimmlu-371",
+   "lang": "en",
+   "answer": "B",
+   "correct": false,
+   "tokensIn": 101.8,
+   "tokensOut": 4,
+   "latencyMs": 593,
+   "costUsd": 0.000006748
+  },
+  {
+   "itemId": "afrimmlu-222",
+   "lang": "en",
+   "answer": "B",
+   "correct": true,
+   "tokensIn": 101.8,
+   "tokensOut": 4,
+   "latencyMs": 593,
+   "costUsd": 0.000006748
+  },
+  {
+   "itemId": "afrimmlu-312",
+   "lang": "en",
+   "answer": "A",
+   "correct": false,
+   "tokensIn": 101.8,
+   "tokensOut": 4,
+   "latencyMs": 593,
+   "costUsd": 0.000006748
+  },
+  {
+   "itemId": "afrimmlu-430",
+   "lang": "en",
+   "answer": "C",
+   "correct": false,
+   "tokensIn": 101.8,
+   "tokensOut": 4,
+   "latencyMs": 593,
+   "costUsd": 0.000006748
+  },
+  {
+   "itemId": "afrimmlu-318",
+   "lang": "en",
+   "answer": "B",
+   "correct": false,
+   "tokensIn": 64.8,
+   "tokensOut": 4,
+   "latencyMs": 672.4,
+   "costUsd": 0.000004528
+  },
+  {
+   "itemId": "afrimmlu-403",
+   "lang": "en",
+   "answer": "D",
+   "correct": true,
+   "tokensIn": 64.8,
+   "tokensOut": 4,
+   "latencyMs": 672.4,
+   "costUsd": 0.000004528
+  },
+  {
+   "itemId": "afrimmlu-395",
+   "lang": "en",
+   "answer": "B",
+   "correct": true,
+   "tokensIn": 64.8,
+   "tokensOut": 4,
+   "latencyMs": 672.4,
+   "costUsd": 0.000004528
+  },
+  {
+   "itemId": "afrimmlu-177",
+   "lang": "en",
+   "answer": "D",
+   "correct": true,
+   "tokensIn": 64.8,
+   "tokensOut": 4,
+   "latencyMs": 672.4,
+   "costUsd": 0.000004528
+  },
+  {
+   "itemId": "afrimmlu-317",
+   "lang": "en",
+   "answer": "C",
+   "correct": true,
+   "tokensIn": 64.8,
+   "tokensOut": 4,
+   "latencyMs": 672.4,
+   "costUsd": 0.000004528
+  },
+  {
+   "itemId": "afrimmlu-491",
+   "lang": "en",
+   "answer": "B",
+   "correct": true,
+   "tokensIn": 75.6,
+   "tokensOut": 4,
+   "latencyMs": 595.6,
+   "costUsd": 0.000005176
+  },
+  {
+   "itemId": "afrimmlu-362",
+   "lang": "en",
+   "answer": "C",
+   "correct": false,
+   "tokensIn": 75.6,
+   "tokensOut": 4,
+   "latencyMs": 595.6,
+   "costUsd": 0.000005176
+  },
+  {
+   "itemId": "afrimmlu-124",
+   "lang": "en",
+   "answer": "B",
+   "correct": true,
+   "tokensIn": 75.6,
+   "tokensOut": 4,
+   "latencyMs": 595.6,
+   "costUsd": 0.000005176
+  },
+  {
+   "itemId": "afrimmlu-285",
+   "lang": "en",
+   "answer": "B",
+   "correct": true,
+   "tokensIn": 75.6,
+   "tokensOut": 4,
+   "latencyMs": 595.6,
+   "costUsd": 0.000005176
+  },
+  {
+   "itemId": "afrimmlu-152",
+   "lang": "en",
+   "answer": "B",
+   "correct": true,
+   "tokensIn": 75.6,
+   "tokensOut": 4,
+   "latencyMs": 595.6,
+   "costUsd": 0.000005176
+  }
+ ]
+}
