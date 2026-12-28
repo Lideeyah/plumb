@@ -2,7 +2,7 @@ import { CORPUS, LANGS, type Lang } from '@plumb/corpus'
 import type { RequestBody } from '@plumb/serve'
 import type { StoredRecord } from '@plumb/store'
 import { useRef, useState, type FormEvent } from 'react'
-import { HTML_LANG, LANGUAGE } from '../lib/format.ts'
+import { HTML_LANG, LANGUAGE, path } from '../lib/format.ts'
 import { changed, runtime } from '../lib/runtime.ts'
 import { Mark } from '../ui/mark.tsx'
 import { Alert, asProblem, type Problem } from '../ui/problem.tsx'
@@ -47,7 +47,7 @@ export function Ask() {
       </header>
       <main>
         <h1 className="enter" style={{ '--i': 1 }}>Ask how to get it done in Nigeria</h1>
-        <p className="muted enter" style={{ '--i': 2 }}>NIN, voting, NYSC, JAMB, driver’s licence, business names and more. Every answer says whether we checked it, and where.</p>
+        <p className="muted enter" style={{ '--i': 2 }}>NIN, voting, NYSC, JAMB, driver’s licence, business names and more. Every answer says whether we checked it, and where. <a href={path('instrument/')}>See how often we are right, and how we fix mistakes.</a></p>
         <form className="enter" style={{ '--i': 3 }} onSubmit={submit}>
           <label className="field">Your question
             <textarea ref={box} className="input" rows={2} maxLength={500} lang={HTML_LANG[lang]} value={question} onChange={(e) => setQuestion(e.target.value)}
