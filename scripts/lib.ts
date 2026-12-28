@@ -35,17 +35,33 @@ export function civicTasks(langs: readonly Lang[] = LANGS, n = HELD_OUT.length):
   })))
 }
 
+/** Reads a printed list of strings. A quote only closes when a comma or the bracket follows it. */
+export function parseOptions(printed: string): string[] {
+  const body = printed.trim().replace(/^\[/, '').replace(/\]$/, '')
+  const out: string[] = []
+  let i = 0
+  while (i < body.length) {
+    const quote = body[i]
+    if (quote !== "'" && quote !== '"') { i++; continue }
+    let j = i + 1
+    while (j < body.length && !(body[j] === quote && /^\s*(,|$)/.test(body.slice(j + 1)))) j++
+    out.push(body.slice(i + 1, j).replace(/\\u200c|\u200c/g, '').replace(/\\'/g, "'"))
+    i = j + 1
+  }
+  return out
+}
+
 const AFRI: Partial<Record<Lang, string>> = { en: 'eng', yo: 'yor', ig: 'ibo', ha: 'hau' }
 export function afriMmluTasks(n: number): Task[] {
   const rows = Object.fromEntries(Object.entries(AFRI).map(([lang, code]) => [lang,
     readFileSync(`.data/afrimmlu-${code}.tsv`, 'utf8').trimEnd().split('\n').slice(1).map((l) => l.split('\t'))]))
   // Arithmetic is left out: this arm is a control for knowledge, not calculation.
   const usable = rows.en!.map((r, i) => ({ r, i })).filter(({ r }) => !/mathematics/.test(r[3] ?? '')).map(({ i }) => i)
-    .filter((i) => Object.values(rows).every((list) => list[i]?.[2] === rows.en![i]![2]))
+    .filter((i) => Object.values(rows).every((list) => list[i]?.[2] === rows.en![i]![2] && parseOptions(list[i]?.[1] ?? '').length === 4))
   const chosen = sample(usable, n, SEED)
   return (Object.keys(AFRI) as Lang[]).flatMap((lang) => chosen.map((i): Task => {
     const [question, choices, answer] = rows[lang]![i]!
-    const options = [...choices!.matchAll(/'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1] ?? m[2])
+    const options = parseOptions(choices!)
     return {
       itemId: `afrimmlu-${i}`, lang,
       prompt: `${question} ${options.map((o, k) => `(${'ABCD'[k]}) ${o}`).join(' ')}`,

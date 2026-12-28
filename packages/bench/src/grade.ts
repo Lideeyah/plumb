@@ -15,7 +15,7 @@ import { fold } from './text.ts'
  * They are kept apart because folding makes some collide: the Yoruba word for
  * work and the Igbo word for five both fold to "ise".
  */
-const NUMBER_WORDS: Record<Lang, Record<string, string[]>> = {
+export const NUMBER_WORDS: Record<Lang, Record<string, string[]>> = {
   en: { '0': ['zero'], '2': ['two'], '3': ['three'], '4': ['four'], '5': ['five'], '6': ['six'], '7': ['seven'], '14': ['fourteen'], '15': ['fifteen'], '16': ['sixteen'], '18': ['eighteen'], '20': ['twenty'], '24': ['twenty four', 'twenty-four'], '30': ['thirty'], '45': ['forty five', 'forty-five'], '60': ['sixty'], '90': ['ninety'] },
   pcm: { '2': ['tu'], '3': ['tiri'], '4': ['foh'], '5': ['faif'] },
   yo: { '1': ['eekan', 'okan'], '2': ['meji', 'eemeji'], '3': ['meta', 'eemeta'], '4': ['merin', 'eemerin'], '5': ['marun', 'eemarun'], '6': ['mefa', 'eemefa'], '7': ['meje'], '14': ['merinla'], '15': ['meedogun'], '16': ['merindinlogun'], '18': ['mejidinlogun'], '20': ['ogun'], '24': ['merinlelogun'], '30': ['ogbon'], '45': ['marundinlaadota'], '60': ['ogota'], '90': ['aadorun'] },
