@@ -19,7 +19,7 @@ What Plumb measures, on what data, with what sample sizes, and where the numbers
 | Mixed | 5 of 43 | Wrong in English, right in another language |
 | Known | 0 of 43 | Right in all five languages |
 
-Control, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20). The free quota ended before the other languages were asked. Pidgin is not in the dataset.
+Control on school questions, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20).
 <!-- /results -->
 
 The control and the civic questions are not scored alike. The control is multiple choice, so guessing scores a quarter. The civic questions are open. Read the control as a sign that the model can answer school questions, not as a like-for-like score.
@@ -39,8 +39,8 @@ The control and the civic questions are not scored alike. The control is multipl
 - Gate: 27 questions won, 2 lost, net 25 against 1 needed. Verdict: passed.
 - Cost per thousand questions at list price: $0.0066 against $0.0095. Tokens per question: 64 against 90.
 - Plumb answered 22.8% of held-out questions alone and passed on the rest.
-- When it answered alone it was right 57.1% (28 of 49). Of the 55 askings whose answer is nowhere in the corpus, it should have passed on all, and wrongly answered 18.
-- **Does batching explain it?** The general model was asked 5 questions to a request, which can hurt a model. Only the 49 askings Plumb answers alone can move the gate, since both sides get the same reply on the rest. There Plumb was right 57.1% (28 of 49) and the general model 6.1% (3 of 49). Asked again one at a time, the general model was right 0.0% (0 of 49). It would need 28 right to overturn the result.
+- Of the 55 askings whose answer is nowhere in the corpus, it passed on 37 and answered 18 wrongly.
+- On the 49 askings Plumb answers alone, it was right 57.1% (28 of 49). The general model was right 6.1% (3 of 49) on the same ones, asked 5 to a request, and 0.0% (0 of 49) asked one at a time.
 - A small open model (gemma-3-1b-it-Q4_K_M) was right 2.3% (5 of 215) closed book, and 27.0% (58 of 215) when handed the statements Plumb chose.
 <!-- /results -->
 

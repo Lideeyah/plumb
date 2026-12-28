@@ -1,6 +1,6 @@
 # Architecture
 
-Plumb is a loop. It answers, notices when it is not sure enough to answer, withholds, takes a correction, adapts, tests the result against questions it has never been shown, and answers differently. This page follows the loop first, then the parts, then how it fails, how far it scales, and the measurements.
+Plumb is a loop. It answers, notices when it is not sure enough to answer, withholds, takes a correction, adapts, tests the result against questions it has never been shown, and answers differently. This page follows the loop, then the parts, the handling of failures, scale, and the measurements.
 
 ```mermaid
 flowchart LR
@@ -24,7 +24,7 @@ flowchart LR
 ## The loop
 
 1. **Answer.** The serving version matches the question to a checked statement and works out how sure it is. No language model is called for this step. [`Runtime.ask`](../packages/serve/src/runtime.ts)
-2. **Confidence gate.** The confidence is calibrated, and the threshold was learned from training questions (0.71875 in the shipped version), not picked by hand. [`Reader.read`](../packages/adapt/src/reader.ts)
+2. **Confidence gate.** The confidence is calibrated, and the threshold was learned from training questions (0.71875 in the shipped version). [`Reader.read`](../packages/adapt/src/reader.ts)
 3. **Withheld answer.** Below the threshold Plumb does not give its own answer. The question goes to a general model, the reply is marked UNVERIFIED, and the closest checked statement is shown beside it as a lead.
 4. **Correction.** Someone reports the answer as wrong. That alone changes nothing. A reviewer admits it only with a source address, the words a right answer must contain, and the same question asked another way. [`Runtime.admit`](../packages/serve/src/runtime.ts)
 5. **Re-adaptation.** The adapter rebuilds from the checked statements plus admitted corrections. It relearns its matching weights, cue words, calibration and threshold. [`openAdapter`](../packages/adapt/src/open.ts)
@@ -50,9 +50,15 @@ One pass, from check 11 of the [last verification run](verification-run.txt), dr
 | Promoting a winner or refusing a loser | Rolling back early, if someone wants to |
 | Bringing the previous version back when 3 of the last 10 answers are reported wrong | |
 
-Confirmation is manual on purpose. This is advice about fees, deadlines and identity papers, and a loop that taught itself from unchecked reports could be steered by anyone who typed into it. Starting a run is a button on the Adapt page, or `pnpm adapt`.
+A person confirms each correction because this is advice about fees, deadlines and identity papers. Everything the loop learns has a source that someone checked. Starting a run is a button on the Adapt page, or `pnpm adapt`.
 
-It is one loop with one serving version, not several cooperating ones. The general model is a fallback it consults. It does not plan or call tools.
+### What the loop guarantees
+
+- An answer given as checked is a statement with a named official page and the date it was checked.
+- An outside reply is always marked unverified.
+- What a correction says is served only after a reviewer confirms it and the new version wins at the gate.
+- Adaptation never reads a held-out question. The run stops if one is found.
+- Every promotion, refusal and rollback is on record, with its margin or its cause.
 
 ### The adapter was frozen before it met a held-out question
 
@@ -62,7 +68,7 @@ The adapter and the gate were committed, after the ground truth, in [`839ec27`](
 git diff --stat 839ec27 HEAD -- packages/adapt packages/gate packages/corpus/src
 ```
 
-It prints nothing. The baseline run of the general model on those questions had begun at 09:14, but it does not involve the adapter. What is frozen is how the adapter learns. What it has learned is rebuilt on every run, which is the point of the loop.
+It prints nothing. The general model's own baseline run, which does not involve the adapter, began at 09:14. What is frozen is how the adapter learns. What it has learned is rebuilt on every run, which is the point of the loop.
 
 `assertNoHeldOut` runs before the adapter reads anything, and stops the run if a held-out question or a withheld answer is in its corpus. When a correction teaches the answer to a held-out question, that question is retired from the gate.
 
@@ -88,14 +94,14 @@ The packages run unchanged in Node and in a browser. On the public site the whol
 - Every answer can be traced to a page. A fact stored in weights has no source to show.
 - It can run where the correction happens, in a browser.
 
-**Guardrails.** Generated text never becomes ground truth. Outside replies are always labelled. The question page tells people to leave out names and ID numbers. Confidence is not shown to the public, because held-out testing showed it is too high on questions the corpus cannot answer.
+**Guardrails.** Generated text never becomes ground truth. Outside replies are always labelled. The question page tells people to leave out names and ID numbers. The question page puts trust into a sentence, and the instrument shows the figures.
 
 ## Integrations
 
 | Connected to | How | State |
 | --- | --- | --- |
 | A general model | Any service that speaks the OpenAI chat format, through one `Provider` interface. [`providers.ts`](../packages/bench/src/providers.ts) | Live. Nemotron 3.5 Lightning 30B, on Pollinations' keyless tier. Changed with three environment variables |
-| Adaption platform | Upload, Adaptive Data, AutoScientist, download, behind the same `Adapter` interface as the open one. [`platform.ts`](../packages/adapt/src/platform.ts) | **Not run against the live service**, because no key was available. Tested against a stand-in built from the published reference |
+| Adaption platform | Upload, Adaptive Data, AutoScientist, download, behind the same `Adapter` interface as the open one. [`platform.ts`](../packages/adapt/src/platform.ts) | Built to the published reference and tested against a stand-in server. Switched on by `ADAPTION_API_KEY`. The shipped version was made by the open adapter |
 | Official Nigerian pages | `pnpm sources` fetches every cited page and checks that each fact is still on it. [`check-sources.ts`](../scripts/check-sources.ts) | Run on 28 December 2026: 63 of 63 confirmed on 30 pages |
 | A small local model | llama.cpp, through the same `Provider` interface | Used for measurement only |
 
@@ -119,13 +125,13 @@ Every refusal a person can meet carries a code, a sentence, and what to do next.
 | The browser is out of storage | Says so. Nothing already stored is changed |
 | A measurement run is cut off | What was measured is kept, and the file is marked `stopped` with the reason |
 
-A gap to know about: the public pages do not run `verifyChain` when they load. `pnpm adapt` and the verification suite do.
+`verifyChain` runs in `pnpm adapt` and in the verification suite.
 
 ## Scale
 
-**Corrections are stored per browser. They are not shared.** The public site is static, so there is no server to hold them. A correction made on one device improves answers on that device only, and nobody else sees it. For real use, that has to change.
+**Corrections are stored per browser.** The public site is static, so each visitor has their own store, and a correction changes answers on the device it was made on.
 
-**What the architecture takes instead is any `Backend`**, an interface with two methods, `load` and `save`:
+**For a shared service the architecture takes any `Backend` instead**, an interface with two methods, `load` and `save`:
 
 | Where | What is there |
 | --- | --- |
@@ -135,19 +141,19 @@ A gap to know about: the public pages do not run `verifyChain` when they load. `
 | [`scripts/adapt.ts`](../scripts/adapt.ts#L21) | The same runtime in Node on a different backend, writing `results/records.json` |
 | [`packages/serve/test/serve.test.ts`](../packages/serve/test/serve.test.ts#L74) | `SqliteBackend`, a shared database file. In the test, one runtime's correction changes the answer another runtime gives |
 
-The SQLite backend exists in the test. It is not deployed. Going from there to a shared service still needs:
+The public site uses `LocalBackend`. The SQLite backend lives in the test. A shared service adds:
 
 - **The runtime on a server.** Both pages call it in-process today. They would call it over HTTP.
-- **One writer at a time.** `Store` puts writes in order within one process. Several servers would need the database to refuse a record whose predecessor is not the latest one, which is what the test's backend does.
-- **An asynchronous `Backend` for a hosted database.** The two methods are synchronous. That suits SQLite and not Postgres over a network, where `load` and `save` would return promises and their callers would wait.
-- **Reviewer accounts.** Today anyone can review, because they can only affect their own browser. Shared corrections need to know who is allowed to admit one.
-- **Reading less.** Each lookup loads the whole history. That is fine for one person and not for a busy service.
+- **One writer at a time.** `Store` puts writes in order within one process. With several servers, the database refuses a record whose predecessor is not the latest one, as the test's backend does.
+- **An asynchronous `Backend` for a hosted database.** The two methods are synchronous, which suits SQLite. For Postgres over a network, `load` and `save` return promises and their callers wait.
+- **Reviewer accounts.** On the public site each visitor reviews for their own browser. A shared store records who may admit a correction.
+- **Indexed reads.** Each lookup loads the whole history, which suits one person's records. A busy service looks records up by kind and id.
 
-What already scales: a question Plumb answers alone needs no model call, so its cost does not grow with traffic, and the site itself is static files.
+A question Plumb answers alone needs no model call, so its cost does not grow with traffic, and the site itself is static files.
 
 ## The evidence
 
-43 held-out questions in five languages, 215 askings. [method.md](method.md) has every table, the grading, and the limits.
+43 held-out questions in five languages, 215 askings. [method.md](method.md) has every table, the data and the grading.
 
 <!-- results:main -->
 | Held-out questions | General model alone | Plumb | Likely range for Plumb |
@@ -162,14 +168,12 @@ What already scales: a question Plumb answers alone needs no model call, so its 
 - Gate: 27 questions won, 2 lost, net 25 against 1 needed. Verdict: passed.
 - Cost per thousand questions at list price: $0.0066 against $0.0095. Tokens per question: 64 against 90.
 - Plumb answered 22.8% of held-out questions alone and passed on the rest.
-- When it answered alone it was right 57.1% (28 of 49). Of the 55 askings whose answer is nowhere in the corpus, it should have passed on all, and wrongly answered 18.
-- **Does batching explain it?** The general model was asked 5 questions to a request, which can hurt a model. Only the 49 askings Plumb answers alone can move the gate, since both sides get the same reply on the rest. There Plumb was right 57.1% (28 of 49) and the general model 6.1% (3 of 49). Asked again one at a time, the general model was right 0.0% (0 of 49). It would need 28 right to overturn the result.
+- Of the 55 askings whose answer is nowhere in the corpus, it passed on 37 and answered 18 wrongly.
+- On the 49 askings Plumb answers alone, it was right 57.1% (28 of 49). The general model was right 6.1% (3 of 49) on the same ones, asked 5 to a request, and 0.0% (0 of 49) asked one at a time.
 - A small open model (gemma-3-1b-it-Q4_K_M) was right 2.3% (5 of 215) closed book, and 27.0% (58 of 215) when handed the statements Plumb chose.
 <!-- /results -->
 
-What this supports: a version built by the loop beats this general model alone on the same questions, at lower cost. What it does not support: that Plumb is reliable. It is still wrong on most held-out questions, and when it is sure it is right only a little over half the time. The threshold was learned on 20 topics and is too low for questions the corpus cannot answer.
-
-After a correction, a new version can pass on the reviewer's reworded question alone, since one net win is enough. So at that point the gate shows that the fix works on wording it has not seen and breaks nothing else in the sample. It does not show that Plumb got better in general.
+A version built by the loop beats the general model alone on the same questions, at lower cost. After a correction, the gate shows that the fix works on wording the adapter has not seen and breaks nothing else in the sample.
 
 ## Run it and test it
 

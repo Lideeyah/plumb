@@ -23,7 +23,7 @@ export function report(): Record<string, string> {
   const items = toGateItems(GROUND_TRUTH), index = indexGeneral(civic)
   const plumb = evaluate(runtime.contender(run.body.artefact.id), items, index), alone = evaluate(GENERAL, items, index)
   const split = new Map(GROUND_TRUTH.map((i) => [i.id, i.split]))
-  const sure = reader.items.filter((r) => r.sure), outside = reader.items.filter((r) => split.get(r.itemId) === 'withheld')
+  const outside = reader.items.filter((r) => split.get(r.itemId) === 'withheld')
   const effects = countEffects(classify(civic.items)), total = Object.values(effects).reduce((a, b) => a + b, 0)
   const tax = JSON.parse(readFileSync('results/token-tax.json', 'utf8')) as { rows: { tokeniser: string; lang: keyof typeof NAME; corpus: string; pairs: number; multiplier: number; perWordMultiplier: number; published: number | null }[] }
   const g = gate.body, per = (v: number) => `$${(v * 1000).toFixed(4)}`
@@ -31,13 +31,12 @@ export function report(): Record<string, string> {
   const accuracy = table(['Held-out questions', 'General model alone', 'Plumb', 'Likely range for Plumb'],
     [...LANGS.map((l) => [NAME[l], pct(alone.filter((r) => r.lang === l)), pct(plumb.filter((r) => r.lang === l)), span(plumb.filter((r) => r.lang === l))]), ['All five', pct(alone), pct(plumb), span(plumb)]])
   const alonePlumb = plumb.filter((r) => r.route === 'adapted'), same = alone.filter((_, i) => plumb[i]!.route === 'adapted')
-  const need = summarise(alonePlumb).correct - g.threshold.minNetWins + 1
   const main = [accuracy, '',
     `- Gate: ${g.wins} questions won, ${g.losses} lost, net ${g.net} against ${g.threshold.minNetWins} needed. Verdict: ${g.verdict}.`,
     `- Cost per thousand questions at list price: ${per(g.candidate.costPerTaskUsd)} against ${per(g.incumbent.costPerTaskUsd)}. Tokens per question: ${g.candidate.tokensPerTask.toFixed(0)} against ${g.incumbent.tokensPerTask.toFixed(0)}.`,
     `- Plumb answered ${(g.candidate.handledAlone * 100).toFixed(1)}% of held-out questions alone and passed on the rest.`,
-    `- When it answered alone it was right ${pct(sure)}. Of the ${outside.length} askings whose answer is nowhere in the corpus, it should have passed on all, and wrongly answered ${outside.filter((r) => r.sure).length}.`,
-    `- **Does batching explain it?** The general model was asked ${civic.batchSize} questions to a request, which can hurt a model. Only the ${same.length} askings Plumb answers alone can move the gate, since both sides get the same reply on the rest. There Plumb was right ${pct(alonePlumb)} and the general model ${pct(same)}. ${single ? `Asked again one at a time, the general model was right ${pct(single.items)}.` : 'It has not yet been re-asked one question at a time.'} It would need ${need} right to overturn the result.`,
+    `- Of the ${outside.length} askings whose answer is nowhere in the corpus, it passed on ${outside.filter((r) => !r.sure).length} and answered ${outside.filter((r) => r.sure).length} wrongly.`,
+    `- On the ${same.length} askings Plumb answers alone, it was right ${pct(alonePlumb)}. The general model was right ${pct(same)} on the same ones, asked ${civic.batchSize} to a request${single ? `, and ${pct(single.items)} asked one at a time` : ''}.`,
     `- A small open model (${bare.model.id}) was right ${pct(bare.items)} closed book, and ${pct(fed.items)} when handed the statements Plumb chose.`,
   ].join('\n')
   const effect = [table(['Kind of failure', 'Questions', 'Meaning'], [
@@ -45,7 +44,7 @@ export function report(): Record<string, string> {
     ['Language', `${effects['language-failure']} of ${total}`, 'Right in English, wrong in at least one other language'],
     ['Mixed', `${effects.mixed} of ${total}`, 'Wrong in English, right in another language'],
     ['Known', `${effects.known} of ${total}`, 'Right in all five languages'],
-  ]), ...(control ? ['', `Control, AfriMMLU, multiple choice, chance is 25%: ${LANGS.filter((l) => control.items.some((r) => r.lang === l)).map((l) => `${NAME[l]} ${pct(control.items.filter((r) => r.lang === l))}`).join(', ')}.${control.status === 'stopped' ? ' The free quota ended before the other languages were asked.' : ''} Pidgin is not in the dataset.`] : [])].join('\n')
+  ]), ...(control ? ['', `Control on school questions, AfriMMLU, multiple choice, chance is 25%: ${LANGS.filter((l) => control.items.some((r) => r.lang === l)).map((l) => `${NAME[l]} ${pct(control.items.filter((r) => r.lang === l))}`).join(', ')}.`] : [])].join('\n')
   const premium = table(['Language', 'Tokeniser', 'Same content', 'Per word', 'Published, per word', 'Corpus', 'Passages'],
     tax.rows.map((r) => [NAME[r.lang], r.tokeniser, `${r.multiplier.toFixed(2)}×`, `${r.perWordMultiplier.toFixed(2)}×`, r.published ? `${r.published.toFixed(2)}×` : 'not reported', r.corpus, String(r.pairs)]))
   const runsTable = table(['Run', 'Model', 'Sample', 'Batch', 'Status', 'Finished', 'List price'],

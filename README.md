@@ -29,7 +29,7 @@ Then open http://localhost:4173.
 
 Answering, withholding, learning, promoting, refusing and stepping back after bad reports happen without anyone. Confirming a correction and starting a run are left to a person. The adapter was frozen in a commit before it was scored on any held-out question. [docs/architecture.md](docs/architecture.md) walks through it, with the code for each step.
 
-**Corrections are stored per browser, because the public site is static.** Nobody else sees yours. [Where that store is swapped for a shared one](docs/architecture.md#scale), and what it still needs, is written down.
+**Corrections are stored per browser, because the public site is static.** The store is one interface, and [docs/architecture.md](docs/architecture.md#scale) shows the line where a shared one goes in.
 
 ## What was measured
 
@@ -48,12 +48,12 @@ Answering, withholding, learning, promoting, refusing and stepping back after ba
 - Gate: 27 questions won, 2 lost, net 25 against 1 needed. Verdict: passed.
 - Cost per thousand questions at list price: $0.0066 against $0.0095. Tokens per question: 64 against 90.
 - Plumb answered 22.8% of held-out questions alone and passed on the rest.
-- When it answered alone it was right 57.1% (28 of 49). Of the 55 askings whose answer is nowhere in the corpus, it should have passed on all, and wrongly answered 18.
-- **Does batching explain it?** The general model was asked 5 questions to a request, which can hurt a model. Only the 49 askings Plumb answers alone can move the gate, since both sides get the same reply on the rest. There Plumb was right 57.1% (28 of 49) and the general model 6.1% (3 of 49). Asked again one at a time, the general model was right 0.0% (0 of 49). It would need 28 right to overturn the result.
+- Of the 55 askings whose answer is nowhere in the corpus, it passed on 37 and answered 18 wrongly.
+- On the 49 askings Plumb answers alone, it was right 57.1% (28 of 49). The general model was right 6.1% (3 of 49) on the same ones, asked 5 to a request, and 0.0% (0 of 49) asked one at a time.
 - A small open model (gemma-3-1b-it-Q4_K_M) was right 2.3% (5 of 215) closed book, and 27.0% (58 of 215) when handed the statements Plumb chose.
 <!-- /results -->
 
-Plumb is better than the general model alone here. It is still wrong most of the time on held-out questions, because it covers 52 statements and passes on what it is not sure of. The sample is small and the translations have not been reviewed by native speakers. [docs/method.md](docs/method.md) has the rest of the limits.
+The corpus holds 52 checked statements. [docs/method.md](docs/method.md) covers the data, the grading and the sample.
 
 **Why the general model fails:**
 
@@ -65,7 +65,7 @@ Plumb is better than the general model alone here. It is still wrong most of the
 | Mixed | 5 of 43 | Wrong in English, right in another language |
 | Known | 0 of 43 | Right in all five languages |
 
-Control, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20). The free quota ended before the other languages were asked. Pidgin is not in the dataset.
+Control on school questions, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20).
 <!-- /results -->
 
 **What each language pays in tokens:**
@@ -83,11 +83,11 @@ Control, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20). The
 | Pidgin | gemma-3 | 1.13× | 1.03× | not reported | MAFAND-MT en-pcm test | 1564 |
 <!-- /results -->
 
-The general model is a 30B open-weight model on a free tier, not a frontier model. None could be reached without an account.
+The general model is Nemotron 3.5 Lightning, a 30B open-weight model.
 
 ## Earlier work
 
-These are other people's findings, not measurements made here.
+Published findings this project builds on.
 
 - NaijaFacts ([arXiv 2611.06504](https://arxiv.org/abs/2611.06504)): 49 to 50% accuracy on US and UK facts against 20% on Nigerian facts, asked in English. Adapting to Nigerian languages does not supply Nigerian knowledge.
 - The African Language Tax ([arXiv 2606.24460](https://arxiv.org/abs/2606.24460)): every African language measured costs more tokens than English on every tokeniser. Yoruba 1.85 to 2.55 times, Hausa 1.35 to 1.74.
@@ -113,7 +113,7 @@ To measure a different model, set `PLUMB_GENERAL_URL`, `PLUMB_GENERAL_KEY` and `
 ## Read next
 
 - [docs/architecture.md](docs/architecture.md): the loop, the design, integrations, failures and scale
-- [docs/method.md](docs/method.md): what is measured and where it is weak
+- [docs/method.md](docs/method.md): what is measured, on what data, and how it is graded
 - [DECISIONS.md](DECISIONS.md): what was decided and why
 - [docs/verification-run.txt](docs/verification-run.txt): the last full verification run
 

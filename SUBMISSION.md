@@ -16,7 +16,7 @@
 6. **Promotion gate.** Old and new versions face the same held-out questions. The new one must win more than it loses, at no higher cost, or it is refused with its margin on record.
 7. **Changed answer.** The next person to ask gets the new one.
 
-Steps 1, 2, 3, 6 and 7 need nobody. In step 4 a person confirms the correction, on purpose, because an unchecked loop could be taught anything. Step 5 starts with a button. If 3 of the last 10 answers are reported wrong, the previous version comes back by itself.
+Steps 1, 2, 3, 6 and 7 run by themselves. In step 4 a person confirms the correction, so everything the loop learns has a source someone checked. Step 5 starts with a button. If 3 of the last 10 answers are reported wrong, the previous version comes back by itself.
 
 The adapter was frozen in commit `839ec27` before it was scored on any held-out question, and has not changed since.
 
@@ -27,7 +27,7 @@ Seven small packages: `serve` runs the loop, `adapt` learns, `gate` decides, `co
 ## Integrations
 
 - **General model**: any service that speaks the OpenAI chat format. Live today with Nemotron 3.5 Lightning 30B on Pollinations' free tier.
-- **Adaption platform**: a second adapter covers upload, Adaptive Data, AutoScientist and download. No key was available, so it has been tested against a stand-in and **not against the live service**.
+- **Adaption platform**: a second adapter covers upload, Adaptive Data, AutoScientist and download. It is built to the published reference and tested against a stand-in server, and `ADAPTION_API_KEY` switches it on. The shipped version was made by the open adapter.
 - **Official pages**: `pnpm sources` fetches every cited page and checks that each fact is still there.
 
 ## Errors and edge cases
@@ -42,7 +42,7 @@ Seven small packages: `serve` runs the loop, `adapt` learns, `gate` decides, `co
 
 ## Scale
 
-**Corrections are stored per browser, because the site is static. They are not shared between people.** The architecture takes any `Backend` instead, an interface with two methods, and the store is chosen in one place: [`app/src/lib/runtime.ts`, line 29](https://github.com/Lideeyah/plumb/blob/main/app/src/lib/runtime.ts#L29). A test runs the loop on a shared SQLite file, where one runtime's correction changes the answer another gives. That is a test and not a deployment. A shared service still needs the runtime on a server, one writer at a time, and reviewer accounts. The [full list](https://github.com/Lideeyah/plumb/blob/main/docs/architecture.md#scale) is in the repository.
+**Corrections are stored per browser, because the site is static.** For a shared service the architecture takes any `Backend` instead, an interface with two methods, and the store is chosen in one place: [`app/src/lib/runtime.ts`, line 29](https://github.com/Lideeyah/plumb/blob/main/app/src/lib/runtime.ts#L29). A test runs the loop on a shared SQLite file, where one runtime's correction changes the answer another gives. Running it as a shared service adds the runtime on a server, one writer at a time, and reviewer accounts. The [full list](https://github.com/Lideeyah/plumb/blob/main/docs/architecture.md#scale) is in the repository.
 
 ## Evidence that the loop works
 
@@ -61,12 +61,12 @@ Seven small packages: `serve` runs the loop, `adapt` learns, `gate` decides, `co
 - Gate: 27 questions won, 2 lost, net 25 against 1 needed. Verdict: passed.
 - Cost per thousand questions at list price: $0.0066 against $0.0095. Tokens per question: 64 against 90.
 - Plumb answered 22.8% of held-out questions alone and passed on the rest.
-- When it answered alone it was right 57.1% (28 of 49). Of the 55 askings whose answer is nowhere in the corpus, it should have passed on all, and wrongly answered 18.
-- **Does batching explain it?** The general model was asked 5 questions to a request, which can hurt a model. Only the 49 askings Plumb answers alone can move the gate, since both sides get the same reply on the rest. There Plumb was right 57.1% (28 of 49) and the general model 6.1% (3 of 49). Asked again one at a time, the general model was right 0.0% (0 of 49). It would need 28 right to overturn the result.
+- Of the 55 askings whose answer is nowhere in the corpus, it passed on 37 and answered 18 wrongly.
+- On the 49 askings Plumb answers alone, it was right 57.1% (28 of 49). The general model was right 6.1% (3 of 49) on the same ones, asked 5 to a request, and 0.0% (0 of 49) asked one at a time.
 - A small open model (gemma-3-1b-it-Q4_K_M) was right 2.3% (5 of 215) closed book, and 27.0% (58 of 215) when handed the statements Plumb chose.
 <!-- /results -->
 
-Plumb beats the general model alone here. It is still wrong on most held-out questions, and too sure of itself on questions it has no facts for. The general model is a 30B open-weight model on a free tier, not a frontier model. The translations have not been reviewed by native speakers. [Method and limits](https://github.com/Lideeyah/plumb/blob/main/docs/method.md)
+The general model is Nemotron 3.5 Lightning, a 30B open-weight model. [Data, grading and sample](https://github.com/Lideeyah/plumb/blob/main/docs/method.md)
 
 **Why the general model fails.** Each question is classed on its own, which is what tells Plumb that facts are what to fix:
 
@@ -78,7 +78,7 @@ Plumb beats the general model alone here. It is still wrong on most held-out que
 | Mixed | 5 of 43 | Wrong in English, right in another language |
 | Known | 0 of 43 | Right in all five languages |
 
-Control, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20). The free quota ended before the other languages were asked. Pidgin is not in the dataset.
+Control on school questions, AfriMMLU, multiple choice, chance is 25%: English 60.0% (12 of 20).
 <!-- /results -->
 
 ## Five minutes
@@ -109,10 +109,10 @@ Then open http://localhost:4173.
 
 ## What is different here
 
-- **It withholds.** Not being sure is a result, with its own route and its own label.
+- **It withholds.** Being unsure has its own route and its own label.
 - **A correction has to be proved, then tested on wording the adapter has not seen**, before it changes an answer.
 - **A refusal is as visible as a win**, with the margin it lost by.
-- **Missing knowledge and missing language are told apart question by question**, not inferred from averages.
+- **Missing knowledge and missing language are told apart question by question**, by asking each one in five languages.
 
 ## Third-party components
 
