@@ -47,7 +47,9 @@ function Item({ correction: c }: { correction: StoredRecord<CorrectionBody> }) {
   const state = runtime.correctionState(c.id)
   const decided = store.list<CorrectionStatusBody>('correction-status').find((s) => s.body.correctionId === c.id)
   const [open, setOpen] = useState(false)
-  const tried = store.list<RunBody>('run').some((r) => r.body.correctionIds.includes(c.id))
+  const { job } = useJob()
+  // Until the gate has decided, the run is still going.
+  const tried = !job && store.list<RunBody>('run').some((r) => r.body.correctionIds.includes(c.id))
   return (
     <li className="correction">
       <p className="tags"><span className={`tag state-${STATE[state].tone}`}>{STATE[state].word}</span><span className="tag tag-plain">{LANGUAGE[c.body.lang]}</span><Time at={c.at} className="muted" /><span className="muted"><Ident>{c.id.replace('correction-', '').slice(0, 6)}</Ident></span></p>
