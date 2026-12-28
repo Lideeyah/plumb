@@ -1,0 +1,509 @@
+{
+ "checkedAt": "2026-12-28T09:13:48.501Z",
+ "checks": [
+  {
+   "id": "nin-cost",
+   "url": "https://nimc.gov.ng/nin/nin-issuance",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nin-adult-age",
+   "url": "https://nimc.gov.ng/nin/nin-issuance",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nin-wait-adult",
+   "url": "https://nimc.gov.ng/nin/nin-issuance",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nin-wait-minor",
+   "url": "https://nimc.gov.ng/nin/nin-issuance",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nin-modify-fee",
+   "url": "https://nimc.gov.ng/fees",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": true
+  },
+  {
+   "id": "nin-dob-fee",
+   "url": "https://nimc.gov.ng/fees",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": true
+  },
+  {
+   "id": "nin-slip-reissue",
+   "url": "https://nimc.gov.ng/fees",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": true
+  },
+  {
+   "id": "nin-ussd",
+   "url": "https://nimc.gov.ng/sms-services",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nin-ussd-fee",
+   "url": "https://nimc.gov.ng/sms-services",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nin-modify-wait",
+   "url": "https://nimc.gov.ng/nin/nin-modifications-adults",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nimc-tollfree",
+   "url": "https://nimc.gov.ng/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "vote-open",
+   "url": "https://inecnigeria.org/voters/education",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "vote-close",
+   "url": "https://inecnigeria.org/voters/education",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "vote-pvc",
+   "url": "https://inecnigeria.org/voters/education",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "inec-hotline",
+   "url": "https://inecnigeria.org/contact",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "inec-email",
+   "url": "https://inecnigeria.org/contact",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "vote-president-date",
+   "url": "https://inecnigeria.org/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "vote-governor-date",
+   "url": "https://inecnigeria.org/elections/calendar",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "vote-distance",
+   "url": "https://inecnigeria.org/voters/education",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "inec-address",
+   "url": "https://inecnigeria.org/contact",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nysc-distress",
+   "url": "https://www.nysc.gov.ng/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nysc-camp",
+   "url": "https://www.nysc.gov.ng/serviceyear.html",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nysc-callup-fee",
+   "url": "https://www.nysc.gov.ng/mobreg.html",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nysc-lost-cert",
+   "url": "https://www.nysc.gov.ng/certpricecharges.html",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nysc-unclaimed-recent",
+   "url": "https://www.nysc.gov.ng/certpricecharges.html",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nysc-unclaimed-old",
+   "url": "https://www.nysc.gov.ng/certpricecharges.html",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nysc-southwest-line",
+   "url": "https://www.nysc.gov.ng/mobreg.html",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nysc-email",
+   "url": "https://www.nysc.gov.ng/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "jamb-code",
+   "url": "https://www.jamb.gov.ng/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "jamb-deadline",
+   "url": "https://www.jamb.gov.ng/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "jamb-prereg",
+   "url": "https://www.jamb.gov.ng/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "waec-review",
+   "url": "https://www.waecnigeria.org/faq",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "waec-abuja-line",
+   "url": "https://www.waecnigeria.org/zonal-offices",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nhia-children",
+   "url": "https://www.nhia.gov.ng/faq/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nhia-dialysis",
+   "url": "https://www.nhia.gov.ng/faq/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nhia-child-age",
+   "url": "https://www.nhia.gov.ng/faq/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nhia-line",
+   "url": "https://www.nhia.gov.ng/faq/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "dl-age",
+   "url": "https://nigeriadriverslicence.org/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "dl-validity",
+   "url": "https://nigeriadriverslicence.org/faq",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "dl-fee-3",
+   "url": "https://nigeriadriverslicence.org/faq",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "dl-fee-5",
+   "url": "https://nigeriadriverslicence.org/faq",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "dl-renew",
+   "url": "https://nigeriadriverslicence.org/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "road-emergency",
+   "url": "https://nigeriadriverslicence.org/faq",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "dl-unpaid",
+   "url": "https://nigeriadriverslicence.org/faq",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "dl-classes",
+   "url": "https://nigeriadriverslicence.org/faq",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "cac-name-search",
+   "url": "https://www.cac.gov.ng/services/service-timelines",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "cac-register",
+   "url": "https://www.cac.gov.ng/services/service-timelines",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "cac-good-standing",
+   "url": "https://www.cac.gov.ng/services/service-timelines",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "cac-name-substitution",
+   "url": "https://www.cac.gov.ng/services/service-timelines",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "cac-line",
+   "url": "https://www.cac.gov.ng/services/business-name",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "bvn-age",
+   "url": "https://www.cbn.gov.ng/PaymentsSystem/BVN.html",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "bvn-phone",
+   "url": "https://www.cbn.gov.ng/PaymentsSystem/BVN.html",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "bvn-confirm",
+   "url": "https://www.cbn.gov.ng/PaymentsSystem/BVN.html",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "naptip-line",
+   "url": "https://naptip.gov.ng",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nafdac-complaint",
+   "url": "https://nafdac.gov.ng",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nafdac-enquiry",
+   "url": "https://nafdac.gov.ng",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nafdac-food",
+   "url": "https://nafdac.gov.ng/our-services/product-registrationevaluation/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nafdac-drug",
+   "url": "https://nafdac.gov.ng/our-services/product-registrationevaluation/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "nafdac-directive",
+   "url": "https://nafdac.gov.ng/our-services/product-registrationevaluation/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "fccpc-time",
+   "url": "https://fccpc.gov.ng/consumers/complaint-handling/",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "fccpc-line",
+   "url": "https://fccpc.gov.ng",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "ncc-line",
+   "url": "https://consumer.ncc.gov.ng/consumer-complaints/procedure-to-file-a-complaint",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  },
+  {
+   "id": "legal-aid-line",
+   "url": "https://legalaidcouncil.gov.ng",
+   "httpStatus": 200,
+   "evidenceFound": true,
+   "keyFound": true,
+   "conflictFound": null
+  }
+ ]
+}

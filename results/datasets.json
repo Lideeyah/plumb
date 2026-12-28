@@ -1,0 +1,109 @@
+{
+ "checkedAt": "2026-12-28T09:13:56.441Z",
+ "used": [
+  {
+   "dataset": "masakhane/afrimmlu",
+   "version": "96f247619673906ae4c321a3232afc67b98ea57e",
+   "file": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/data/eng/test.tsv",
+   "status": 200,
+   "rows": 501,
+   "use": "general-knowledge control"
+  },
+  {
+   "dataset": "facebook/belebele",
+   "version": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+   "file": "https://huggingface.co/datasets/facebook/belebele/resolve/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data/eng_Latn.jsonl",
+   "status": 200,
+   "rows": 900,
+   "use": "token tax"
+  },
+  {
+   "dataset": "masakhane/afrimmlu",
+   "version": "96f247619673906ae4c321a3232afc67b98ea57e",
+   "file": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/data/yor/test.tsv",
+   "status": 200,
+   "rows": 501,
+   "use": "general-knowledge control"
+  },
+  {
+   "dataset": "facebook/belebele",
+   "version": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+   "file": "https://huggingface.co/datasets/facebook/belebele/resolve/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data/yor_Latn.jsonl",
+   "status": 200,
+   "rows": 900,
+   "use": "token tax"
+  },
+  {
+   "dataset": "masakhane/afrimmlu",
+   "version": "96f247619673906ae4c321a3232afc67b98ea57e",
+   "file": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/data/ibo/test.tsv",
+   "status": 200,
+   "rows": 501,
+   "use": "general-knowledge control"
+  },
+  {
+   "dataset": "facebook/belebele",
+   "version": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+   "file": "https://huggingface.co/datasets/facebook/belebele/resolve/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data/ibo_Latn.jsonl",
+   "status": 200,
+   "rows": 900,
+   "use": "token tax"
+  },
+  {
+   "dataset": "masakhane/afrimmlu",
+   "version": "96f247619673906ae4c321a3232afc67b98ea57e",
+   "file": "https://huggingface.co/datasets/masakhane/afrimmlu/resolve/96f247619673906ae4c321a3232afc67b98ea57e/data/hau/test.tsv",
+   "status": 200,
+   "rows": 501,
+   "use": "general-knowledge control"
+  },
+  {
+   "dataset": "facebook/belebele",
+   "version": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+   "file": "https://huggingface.co/datasets/facebook/belebele/resolve/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data/hau_Latn.jsonl",
+   "status": 200,
+   "rows": 900,
+   "use": "token tax"
+  },
+  {
+   "dataset": "masakhane/mafand (lafand-mt repository)",
+   "version": "main",
+   "file": "https://raw.githubusercontent.com/masakhane-io/lafand-mt/main/data/json_files/en-pcm/test.json",
+   "status": 200,
+   "rows": 1564,
+   "use": "token tax, Nigerian Pidgin"
+  }
+ ],
+ "unused": [
+  {
+   "dataset": "masakhane/afrixnli",
+   "reason": "Reachable. Not used: it measures inference between sentences, not factual knowledge.",
+   "pidgin": false
+  },
+  {
+   "dataset": "masakhane/afrimgsm",
+   "reason": "Reachable. Not used: it measures arithmetic, not factual knowledge.",
+   "pidgin": false
+  },
+  {
+   "dataset": "masakhane/masakhanews",
+   "reason": "Reachable. Not used: topic classification, and the articles are not parallel across languages.",
+   "pidgin": true
+  },
+  {
+   "dataset": "masakhane/afrisenti",
+   "reason": "Reachable. Not used: sentiment, not parallel across languages.",
+   "pidgin": true
+  },
+  {
+   "dataset": "masakhane/masakhaner2",
+   "reason": "Reachable. Not used: entity tagging, not parallel across languages.",
+   "pidgin": true
+  },
+  {
+   "dataset": "openlanguagedata/flores_plus",
+   "reason": "Not obtained: access is gated behind an account. Belebele passages are drawn from the same source and are open.",
+   "pidgin": false
+  }
+ ]
+}

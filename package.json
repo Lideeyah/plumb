@@ -1,0 +1,47 @@
+{
+  "name": "plumb",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "start": "vite build app && vite preview app --port 4173 --strictPort",
+    "dev": "vite app --port 5173",
+    "build": "tsc --noEmit && vite build app",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"packages/**/*.test.ts\"",
+    "sources": "node scripts/check-sources.ts",
+    "data": "node scripts/fetch-data.ts",
+    "token-tax": "node scripts/token-tax.ts",
+    "bench": "node scripts/bench.ts",
+    "record": "node scripts/record.ts",
+    "adapt": "node scripts/adapt.ts",
+    "verify": "node scripts/verify.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@huggingface/tokenizers": "^0.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "js-tiktoken": "^1.0.21",
+    "playwright": "^1.66.1",
+    "postcss": "^8.5.35",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@plumb/adapt": "workspace:*",
+    "@plumb/bench": "workspace:*",
+    "@plumb/corpus": "workspace:*",
+    "@plumb/gate": "workspace:*",
+    "@plumb/serve": "workspace:*",
+    "@plumb/store": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
