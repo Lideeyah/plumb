@@ -105,7 +105,7 @@ const look = async (page: Page, where: string) => { await settle(page); seen.pus
 // ---------------------------------------------------------------- the walks
 const loop = GROUND_TRUTH.find((i) => i.id === 'legal-aid-line')!
 const CHECK_QUESTION = 'Which phone number do I call for the Legal Aid Council?'
-const walk = { first: '', second: '', gate: '', errors: [] as string[], words: [] as string[], asked: [] as string[], measured: false, failedGate: '', rolledBack: false, split: '', examples: 0, headline: '', done: false }
+const walk = { trigger: '', first: '', second: '', gate: '', errors: [] as string[], words: [] as string[], asked: [] as string[], measured: false, failedGate: '', rolledBack: false, split: '', rates: '', examples: 0, headline: '', done: false }
 
 /** The interface strings of the question page, with quoted material kept apart. */
 const strings = (page: Page) => page.evaluate(() => {
@@ -165,13 +165,14 @@ async function drive() {
   await page.getByRole('alert').waitFor() // refused until the question is asked another way
   await page.getByLabel('The same question in different words').fill(CHECK_QUESTION)
   await page.getByRole('button', { name: 'Admit correction' }).click()
-  await page.getByText('Admitted, not in use yet').waitFor()
+  // Nothing else is pressed. The admission starts the run, and the gate decides.
+  await page.getByText('In use', { exact: true }).waitFor({ timeout: 60_000 })
   await look(page, 'corrections, admitted')
 
   await page.getByRole('link', { name: 'Adapt', exact: true }).click()
-  await page.getByRole('button', { name: 'Run adaptation' }).click()
   await page.locator('.gate').nth(1).waitFor({ timeout: 60_000 })
   walk.gate = (await page.locator('.gate').first().locator('.verdict').innerText()).trim()
+  walk.trigger = await page.locator('.timeline tbody tr').first().locator('td').nth(3).innerText()
   await look(page, 'adapt, after a run')
   await page.goto(BASE); await page.fill('textarea', loop.question.en); await page.getByRole('button', { name: 'Ask', exact: true }).click()
   await page.locator('article.answer .lede').waitFor()
@@ -183,7 +184,7 @@ async function drive() {
   await page.locator('.replies li').first().waitFor({ timeout: 60_000 })
   walk.measured = await page.locator('.replies li').count() === civic.data.batchSize
   await look(page, 'baseline, measured live')
-  walk.headline = await page.locator('.pairs').first().innerText()
+  walk.rates = await page.locator('.pairs').first().innerText(); walk.headline = await page.locator('.pairs').nth(1).innerText()
   await page.getByRole('link', { name: 'Adapt', exact: true }).click()
   const count = await page.locator('.gate').count()
   await page.getByRole('button', { name: 'Run adaptation' }).click()
@@ -368,9 +369,10 @@ console.log('\nThe loop')
 await check(11, 'Wrong answer, correction, review, adaptation, gate, changed answer', () => {
   if (walkError && !walk.second) throw walkError
   must(!grade(walk.first, loop.key, 'en'), `The first answer was already right: ${walk.first}`)
+  must(walk.trigger === 'Admitted correction', `The run was started by: ${walk.trigger}`)
   must(walk.gate === 'PASSED', `The gate said ${walk.gate}`)
   must(walk.second !== walk.first && grade(walk.second, loop.key, 'en'), `The second answer is "${walk.second}"`)
-  return `"${loop.question.en}"\n         before: ${walk.first}\n         after:  ${walk.second}`
+  return `"${loop.question.en}" The admission started the run.\n         before: ${walk.first}\n         after:  ${walk.second}`
 })
 
 console.log('\nCompleteness')
@@ -431,6 +433,8 @@ await check(15, 'Both surfaces finish their walks on an empty store', () => {
   const shipped = makeRuntime({}, history)
   const other = evaluate(shipped.contender(shipped.servingId()), toGateItems(GROUND_TRUTH), indexGeneral(civic.data)).filter((r) => r.lang !== 'en'), headline = `${(summarise(other).accuracy * 100).toFixed(1)}%`
   must(walk.headline.includes(headline) && readFileSync('README.md', 'utf8').includes(`| ${headline} (${summarise(other).correct} of ${other.length}) |`), `The Baseline page and the README do not both show ${headline}`)
+  const rows = evaluate(shipped.contender(shipped.servingId()), toGateItems(GROUND_TRUTH), indexGeneral(civic.data)), own = rows.filter((r) => r.route === 'adapted')
+  for (const v of [own.length / rows.length, summarise(own).accuracy, 1 - own.length / rows.length]) must(walk.rates.includes(`${(v * 100).toFixed(1)}%`), `The Baseline page does not lead with ${(v * 100).toFixed(1)}%`)
   return `${walk.examples} suggested questions got checked answers. Baseline still shows the published ${headline} after adapting. Asked in ${LANGS.length} languages, corrected, reviewed, adapted, refused, rolled back, promoted. Live split: ${walk.split.replace(/\s+/g, ' ')}. Outside replies replayed from ${civic.data.runId}`
 })
 await check(16, 'The question page never uses the instrument’s vocabulary', () => {

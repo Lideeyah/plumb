@@ -93,6 +93,21 @@ class SqliteBackend implements Backend {
   }
   close() { this.db.close() }
 }
+test('an admitted correction sets off one run, and nothing else does', async () => {
+  const r = make(provider(wrong)); await r.adapt()
+  const asked = await r.ask({ question: Q, lang: 'en', key: '1' })
+  const c = await r.correct({ requestId: asked.id, proposed: 'It costs ₦5,150.' })
+  assert.deepEqual(r.pending(), [])
+  assert.equal(await r.adaptPending(), null, 'a report alone must not start a run')
+  await r.admit(c.id, admitInput)
+  assert.deepEqual(r.pending(), [c.id])
+  const made = (await r.adaptPending())!
+  assert.equal(made.run.body.trigger, 'correction')
+  assert.equal(made.gate.body.verdict, 'passed')
+  assert.equal(r.correctionState(c.id), 'in use')
+  assert.equal(await r.adaptPending(), null, 'one correction gets one run')
+  assert.equal((await r.adapt()).run.body.trigger, 'by hand')
+})
 test('on a shared store, one person’s correction changes the answer another person gets', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'plumb-store-'))
   const mine = new SqliteBackend(join(dir, 'records.db')), theirs = new SqliteBackend(join(dir, 'records.db'))

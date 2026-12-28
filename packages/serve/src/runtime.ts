@@ -16,7 +16,10 @@ export const LEAD_FLOOR = 0.5
 
 export type SlimArtefact = Omit<Artefact, 'documents' | 'examples'> & { documentIds: string[]; correctionDocuments: CorpusDocument[]; examples: Artefact['examples'] }
 
+/** What started a run: an admitted correction, or someone pressing the button. */
+export type Trigger = 'correction' | 'by hand'
 export interface RunBody {
+  trigger?: Trigger
   adapter: 'open' | 'platform'
   fallback: Candidate['fallback']
   artefact: SlimArtefact
@@ -288,8 +291,18 @@ export class Runtime {
     return [...toGateItems(this.cfg.items).filter((i) => !retired.has(i.id)), ...checks]
   }
 
+  /** Admitted corrections that no run has included yet. */
+  pending(): string[] {
+    const tried = new Set(this.store.list<RunBody>('run').flatMap((r) => r.body.correctionIds))
+    return this.currentCorpus().correctionIds.filter((id) => !tried.has(id))
+  }
+  /** The run an admission sets off. It does nothing when every admitted correction has already had its run. */
+  async adaptPending(onStep?: (step: string) => void | Promise<void>) {
+    return this.pending().length ? this.adapt(onStep, 'correction') : null
+  }
+
   /** Adapt, then let the gate decide. A refused candidate is recorded like any other. */
-  async adapt(onStep?: (step: string) => void | Promise<void>) {
+  async adapt(onStep?: (step: string) => void | Promise<void>, trigger: Trigger = 'by hand') {
     const started = performance.now()
     const { corpus, correctionIds } = this.currentCorpus()
     const retired = new Set(this.store.list<RetirementBody>('retirement').map((r) => r.body.itemId))
@@ -297,6 +310,7 @@ export class Runtime {
     const adapter = this.cfg.adapter ?? selectAdapter(this.cfg.credentials ?? {})
     const candidate = await adapter.propose(corpus, evalSet, { correctionIds, ...(onStep ? { onStep } : {}) })
     const run = await this.store.append<RunBody>('run', {
+      trigger,
       adapter: candidate.fallback ? 'open' : adapter.name, fallback: candidate.fallback, artefact: this.slim(candidate.artefact),
       corpusVersion: corpus.version, correctionIds, log: candidate.log, durationMs: Math.round(performance.now() - started),
     })

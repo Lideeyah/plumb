@@ -24,7 +24,20 @@ Control on school questions, AfriMMLU, multiple choice, chance is 25%: English 6
 
 The control and the civic questions are not scored alike. The control is multiple choice, so guessing scores a quarter. The civic questions are open. Read the control as a sign that the model can answer school questions, not as a like-for-like score.
 
-**Held-out accuracy, as served.** A contender is scored the way it would serve. Plumb answers what it is sure of, and everything else gets the general model's recorded reply. The general model alone gets the same recorded replies.
+**What Plumb does with a question.** It answers from a checked statement when it is sure, and withholds when it is not. These are the figures to read first.
+
+<!-- results:rates -->
+| On 215 held-out askings | Plumb |
+| --- | --- |
+| Answers from a checked statement | 22.8% (49 of 215) |
+| Right when it answers | 57.1% (28 of 49) |
+| Withholds, and passes the question on | 77.2% (166 of 215) |
+
+- On the 49 askings Plumb answers alone, the general model was right 6.1% (3 of 49), asked 5 to a request, and 0.0% (0 of 49) asked one at a time.
+- Of the 55 askings whose answer is nowhere in the corpus, it passed on 37 and answered 18 wrongly.
+<!-- /results -->
+
+**Held-out accuracy, as served.** Every question counted. A contender is scored the way it would serve. Plumb answers what it is sure of, and everything else gets the general model's recorded reply. The general model alone gets the same recorded replies.
 
 <!-- results:main -->
 | Held-out questions | General model alone | Plumb | Likely range for Plumb |
@@ -39,9 +52,6 @@ The control and the civic questions are not scored alike. The control is multipl
 
 - Gate: 27 questions won, 2 lost, net 25 against 1 needed. Verdict: passed.
 - Cost per thousand questions at list price: $0.0066 against $0.0095. Tokens per question: 64 against 90.
-- Plumb answered 22.8% of held-out questions alone and passed on the rest.
-- Of the 55 askings whose answer is nowhere in the corpus, it passed on 37 and answered 18 wrongly.
-- On the 49 askings Plumb answers alone, it was right 57.1% (28 of 49). The general model was right 6.1% (3 of 49) on the same ones, asked 5 to a request, and 0.0% (0 of 49) asked one at a time.
 - A small open model (gemma-3-1b-it-Q4_K_M) was right 2.3% (5 of 215) closed book, and 27.0% (58 of 215) when handed the statements Plumb chose.
 <!-- /results -->
 

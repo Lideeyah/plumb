@@ -12,7 +12,7 @@ flowchart LR
   W --> V{Reviewer confirms with a source}
   V -- no --> R[Rejected, kept on record]
   V -- yes --> C[Corpus]
-  C --> D[Adapter]
+  C -- admission starts a run --> D[Adapter]
   D --> K{Gate: wins on held-out questions?}
   H[Held-out questions] --> K
   V -- check question --> K
@@ -26,8 +26,8 @@ flowchart LR
 1. **Answer.** The serving version matches the question to a checked statement and works out how sure it is. No language model is called for this step. [`Runtime.ask`](../packages/serve/src/runtime.ts)
 2. **Confidence gate.** The confidence is calibrated, and the threshold was learned from training questions (0.71875 in the shipped version). [`Reader.read`](../packages/adapt/src/reader.ts)
 3. **Withheld answer.** Below the threshold Plumb does not give its own answer. The question goes to a general model, the reply is marked UNVERIFIED, and the closest checked statement is shown beside it as a lead when the match is above a measured floor.
-4. **Correction.** Someone reports the answer as wrong. That alone changes nothing. A reviewer admits it only with a source address, the words a right answer must contain, and the same question asked another way. [`Runtime.admit`](../packages/serve/src/runtime.ts)
-5. **Re-adaptation.** The adapter rebuilds from the checked statements plus admitted corrections. It relearns its matching weights, cue words, calibration and threshold. [`openAdapter`](../packages/adapt/src/open.ts)
+4. **Correction and review.** Someone reports the answer as wrong. That alone changes nothing. A reviewer admits it only with a source address, the words a right answer must contain, and the same question asked another way. [`Runtime.admit`](../packages/serve/src/runtime.ts)
+5. **Re-adaptation.** The admission starts a run by itself. [`Runtime.adaptPending`](../packages/serve/src/runtime.ts) The adapter rebuilds from the checked statements plus admitted corrections. It relearns its matching weights, cue words, calibration and threshold. [`openAdapter`](../packages/adapt/src/open.ts)
 6. **Promotion gate.** The new version and the serving one answer the same held-out questions, with the same recorded general-model replies. The new one must win more than it loses, at no higher cost. The reviewer's reworded question is in the test, and adaptation is never shown it. [`decide`](../packages/gate/src/index.ts)
 7. **Changed answer.** If it wins, it serves the next question. If it loses, nothing changes, and the refusal is stored with its margin.
 
@@ -37,20 +37,27 @@ One pass, from check 11 of the [last verification run](verification-run.txt), dr
 | --- | --- |
 | Question | I cannot afford a lawyer. What number reaches the Legal Aid Council? |
 | Before, from outside, unverified | 0800-LEGAL-AID (0800-5342524) |
-| Correction admitted, adaptation run | Gate: passed |
+| Correction admitted, which started a run | Gate: passed |
 | After, from a checked statement | The Legal Aid Council can be called on +234 7031915990. |
 
-### What runs by itself, and what waits for a person
+### What runs by itself, and what sets it off
 
-| By itself | Waits for a person |
-| --- | --- |
-| Answering or withholding | Reporting a wrong answer |
-| Passing a question on, and marking the reply | Confirming a correction against its source |
-| Learning, calibrating and choosing the threshold | Starting an adaptation run |
-| Promoting a winner or refusing a loser | Rolling back early, if someone wants to |
-| Bringing the previous version back when 3 of the last 10 answers are reported wrong | |
+| Step | Runs with nobody present | What sets it off |
+| --- | --- | --- |
+| 1. Answer | Yes | A question arrives |
+| 2. Confidence gate | Yes | Every question, before anything is shown |
+| 3. Withheld answer | Yes | Confidence below the learned threshold |
+| 4. Correction and review | **No** | A person reports an answer, and a reviewer confirms the fix against its source |
+| 5. Re-adaptation | Yes | The reviewer admits the correction |
+| 6. Promotion gate | Yes | The new version is built |
+| 7. Changed answer | Yes | The new version wins. If it loses, nothing changes |
+| Stepping back | Yes | 3 of the last 10 answers are reported wrong |
 
-A person confirms each correction because this is advice about fees, deadlines and identity papers. Everything the loop learns has a source that someone checked. Starting a run is a button on the Adapt page, or `pnpm adapt`.
+**The review is the single authorisation point, and it is deliberate.** It is what stops the system learning from anyone who feels like editing it. A report alone teaches Plumb nothing. Once a reviewer admits a correction, no further approval is asked for: the run starts, the gate decides, and the answer changes or the version is refused. This is advice about fees, deadlines and identity papers, so everything the loop learns has a source that someone checked.
+
+**How the trigger works.** An admitted correction that no run has included yet is pending. Pending is worked out from the records, like everything else, so nothing has to be remembered. The page starts a run on admission. On the public site the loop runs in the browser that holds the records, so it runs while a page is open. A run that was cut off starts again when a page is next opened. One run goes at a time, whichever tab starts it, and a correction admitted during a run gets a run of its own. A refused version is not retried by itself. Each run records what started it. [`job.ts`](../app/src/lib/job.ts)
+
+**By hand.** Someone may also start a run from the button on the Adapt page or with `pnpm adapt`, and may roll back early. The gate decides either way.
 
 ### What the loop guarantees
 
@@ -123,6 +130,7 @@ Every refusal a person can meet carries a code, a sentence, and what to do next.
 | A version that passed turns out badly | Three wrong reports in its last ten answers bring the previous version back. Reports a reviewer rejected do not count |
 | A correction has no source, no key words, or repeats the question | It is not admitted, and the form says what is missing |
 | The browser is out of storage | Says so. Nothing already stored is changed |
+| The page closes during a run | The correction is still pending, so the run starts again when a page is next opened |
 | A measurement run is cut off | What was measured is kept, and the file is marked `stopped` with the reason |
 
 `verifyChain` runs in `pnpm adapt` and in the verification suite.
@@ -139,7 +147,7 @@ Every refusal a person can meet carries a code, a sentence, and what to do next.
 | [`app/src/lib/runtime.ts`](../app/src/lib/runtime.ts#L29) | **The swap point.** `const backend = new LocalBackend(...)` decides where records are kept. The listener at the end of the file, which notices other tabs, belongs to the browser store and goes with it |
 | [`app/src/lib/backend.ts`](../app/src/lib/backend.ts) | `LocalBackend`, what the site uses today |
 | [`scripts/adapt.ts`](../scripts/adapt.ts#L21) | The same runtime in Node on a different backend, writing `results/records.json` |
-| [`packages/serve/test/serve.test.ts`](../packages/serve/test/serve.test.ts#L74) | `SqliteBackend`, a shared database file. In the test, one runtime's correction changes the answer another runtime gives |
+| [`packages/serve/test/serve.test.ts`](../packages/serve/test/serve.test.ts#L81) | `SqliteBackend`, a shared database file. In the test, one runtime's correction changes the answer another runtime gives |
 
 The public site uses `LocalBackend`. The SQLite backend lives in the test. A shared service adds:
 
@@ -155,6 +163,19 @@ A question Plumb answers alone needs no model call, so its cost does not grow wi
 
 43 held-out questions in five languages, 215 askings. [method.md](method.md) has every table, the data and the grading.
 
+<!-- results:rates -->
+| On 215 held-out askings | Plumb |
+| --- | --- |
+| Answers from a checked statement | 22.8% (49 of 215) |
+| Right when it answers | 57.1% (28 of 49) |
+| Withholds, and passes the question on | 77.2% (166 of 215) |
+
+- On the 49 askings Plumb answers alone, the general model was right 6.1% (3 of 49), asked 5 to a request, and 0.0% (0 of 49) asked one at a time.
+- Of the 55 askings whose answer is nowhere in the corpus, it passed on 37 and answered 18 wrongly.
+<!-- /results -->
+
+**Every question counted.** Here a withheld question is scored on the general model's reply, so withholding earns nothing by itself.
+
 <!-- results:main -->
 | Held-out questions | General model alone | Plumb | Likely range for Plumb |
 | --- | --- | --- | --- |
@@ -168,9 +189,6 @@ A question Plumb answers alone needs no model call, so its cost does not grow wi
 
 - Gate: 27 questions won, 2 lost, net 25 against 1 needed. Verdict: passed.
 - Cost per thousand questions at list price: $0.0066 against $0.0095. Tokens per question: 64 against 90.
-- Plumb answered 22.8% of held-out questions alone and passed on the rest.
-- Of the 55 askings whose answer is nowhere in the corpus, it passed on 37 and answered 18 wrongly.
-- On the 49 askings Plumb answers alone, it was right 57.1% (28 of 49). The general model was right 6.1% (3 of 49) on the same ones, asked 5 to a request, and 0.0% (0 of 49) asked one at a time.
 - A small open model (gemma-3-1b-it-Q4_K_M) was right 2.3% (5 of 215) closed book, and 27.0% (58 of 215) when handed the statements Plumb chose.
 <!-- /results -->
 

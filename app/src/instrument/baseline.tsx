@@ -6,11 +6,12 @@ import prior from '../../../results/prior-work.json'
 import { HTML_LANG, LANGUAGE } from '../lib/format.ts'
 import { changed, generalFile, provider, runtime, store } from '../lib/runtime.ts'
 import { accuracy, arm, effectsOf, inLang, OTHER, published, range, recordSource } from '../lib/stats.ts'
-import { Figure, Group, Ident, Pair, Tag, Time } from '../ui/figure.tsx'
+import { Figure, Group, Ident, Pair, Share, Tag, Time } from '../ui/figure.tsx'
 import { Alert, type Problem } from '../ui/problem.tsx'
 import { Head, Panel } from './shell.tsx'
 
 const HELD = GROUND_TRUTH.filter((i) => i.split !== 'train')
+const ABSENT = new Set(HELD.filter((i) => i.split === 'withheld').map((i) => i.id))
 const PER_REQUEST = generalFile.batchSize
 const civic = arm('general-civic')!, control = arm('general-afrimmlu'), bare = arm('small-civic'), fed = arm('small-context'), single = arm('general-single')
 const alone = (arm('reader-civic')?.file.items ?? []).filter((r) => (r as typeof r & { sure: boolean }).sure)
@@ -29,14 +30,24 @@ const EFFECTS: { key: Effect; name: string; means: string }[] = [
 export function Baseline() {
   const { adapted, general, src } = published
   const { items, counts } = effectsOf(civic.file.items)
+  const own = adapted.filter((r) => r.route === 'adapted'), same = general.filter((_, i) => adapted[i]!.route === 'adapted')
+  const unknown = adapted.filter((r) => ABSENT.has(r.itemId)), held = unknown.filter((r) => r.route === 'general')
   return (
     <>
-      <Head title="Baseline">How often the general model is right about Nigerian public services, and what Plumb changes. All questions here were kept away from adaptation.</Head>
+      <Head title="Baseline">How often Plumb answers, how often it is right when it does, and how often it withholds. All questions here were kept away from adaptation.</Head>
       <div className="pairs enter" style={{ '--i': 1 }}>
-        <Pair title="Right answers in English" as="percent" value={accuracy(inLang(adapted, 'en'))} base={accuracy(inLang(general, 'en'))} than="for the general model alone" src={{ ...src, n: inLang(adapted, 'en').length }} range={range(inLang(adapted, 'en'))} />
-        <Pair title="Right answers in the other four languages" as="percent" value={accuracy(inLang(adapted, ...OTHER))} base={accuracy(inLang(general, ...OTHER))} than="for the general model alone" src={{ ...src, n: inLang(adapted, ...OTHER).length }} range={range(inLang(adapted, ...OTHER))} />
-        {fed && bare && <Pair title="A small open model, given our statements" as="percent" value={accuracy(fed.file.items)} base={accuracy(bare.file.items)} than="for the same model without them" src={fed.src} range={range(fed.file.items)} />}
+        <Share title="Plumb answers" part={own.length} src={src}>From a checked statement, with its source.</Share>
+        <Share title="Right when it answers" part={own.filter((r) => r.correct).length} src={{ ...src, n: own.length }} range={range(own)}>The general model alone is right <Figure v={accuracy(same)} as="percent" /> of the time on the same questions.</Share>
+        <Share title="Plumb withholds" part={adapted.length - own.length} src={src}>It passes the question on and marks the reply unverified. Where the answer was never in its statements, it withheld <Figure v={held.length} as="count" /> of <Figure v={unknown.length} as="count" />.</Share>
       </div>
+
+      <Panel i={2} title="Every question counted" about="Here a withheld question is scored on the general model’s reply, so withholding earns nothing by itself.">
+        <div className="pairs">
+          <Pair title="Right answers in English" as="percent" value={accuracy(inLang(adapted, 'en'))} base={accuracy(inLang(general, 'en'))} than="for the general model alone" src={{ ...src, n: inLang(adapted, 'en').length }} range={range(inLang(adapted, 'en'))} />
+          <Pair title="Right answers in the other four languages" as="percent" value={accuracy(inLang(adapted, ...OTHER))} base={accuracy(inLang(general, ...OTHER))} than="for the general model alone" src={{ ...src, n: inLang(adapted, ...OTHER).length }} range={range(inLang(adapted, ...OTHER))} />
+          {fed && bare && <Pair title="A small open model, given our statements" as="percent" value={accuracy(fed.file.items)} base={accuracy(bare.file.items)} than="for the same model without them" src={fed.src} range={range(fed.file.items)} />}
+        </div>
+      </Panel>
 
       <Panel i={2} title="Is it the knowledge or the language?" about="Each question was asked in English and in four other languages, so every failure can be told apart question by question. Several questions shared each request, so the ones that matter most were asked again one at a time.">
         <Group src={civic.src}>

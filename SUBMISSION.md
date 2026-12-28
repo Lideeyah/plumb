@@ -11,12 +11,25 @@
 1. **Answer.** Plumb matches a question, in English, Pidgin, Yoruba, Igbo or Hausa, to a statement checked against an official page.
 2. **Confidence gate.** It compares how sure it is with a threshold it learned.
 3. **Withheld answer.** Below the threshold it does not give its own answer. It asks a general model, marks the reply UNVERIFIED, and shows the closest checked statement beside it only when the match is above a measured floor.
-4. **Correction.** Someone reports the answer. A reviewer confirms the fix with a source and asks the question another way, and that wording joins the gate's questions.
-5. **Re-adaptation.** The adapter rebuilds itself from the checked statements plus the correction.
+4. **Correction and review.** Someone reports the answer. A reviewer confirms the fix with a source and asks the question another way, and that wording joins the gate's questions.
+5. **Re-adaptation.** Admitting the correction starts a run. The adapter rebuilds itself from the checked statements plus the correction.
 6. **Promotion gate.** Old and new versions face the same held-out questions. The new one must win more than it loses, at no higher cost, or it is refused with its margin on record.
 7. **Changed answer.** The next person to ask gets the new one.
 
-Steps 1, 2, 3, 6 and 7 run by themselves. In step 4 a person confirms the correction, so everything the loop learns has a source someone checked. Step 5 starts with a button. If 3 of the last 10 answers are reported wrong, the previous version comes back by itself.
+| Step | Runs with nobody present | What sets it off |
+| --- | --- | --- |
+| 1. Answer | Yes | A question arrives |
+| 2. Confidence gate | Yes | Every question, before anything is shown |
+| 3. Withheld answer | Yes | Confidence below the learned threshold |
+| 4. Correction and review | **No** | A person reports an answer, and a reviewer confirms the fix against its source |
+| 5. Re-adaptation | Yes | The reviewer admits the correction |
+| 6. Promotion gate | Yes | The new version is built |
+| 7. Changed answer | Yes | The new version wins. If it loses, nothing changes |
+| Stepping back | Yes | 3 of the last 10 answers are reported wrong |
+
+**The review is the single authorisation point, and it is deliberate.** It is what stops the system learning from anyone who feels like editing it. A report alone teaches Plumb nothing. Once a reviewer admits a correction, no further approval is asked for: the run starts, the gate decides, and the answer changes or the version is refused. 
+
+On the public site the loop runs in the browser that holds the records, so it runs while a page is open. A run that was cut off starts again when a page is next opened. The Adapt page also has a button that starts a run by hand.
 
 The adapter was frozen in commit `839ec27` before it was scored on any held-out question, and has not changed since.
 
@@ -48,6 +61,19 @@ Seven small packages: `serve` runs the loop, `adapt` learns, `gate` decides, `co
 
 43 held-out questions, each asked in five languages.
 
+<!-- results:rates -->
+| On 215 held-out askings | Plumb |
+| --- | --- |
+| Answers from a checked statement | 22.8% (49 of 215) |
+| Right when it answers | 57.1% (28 of 49) |
+| Withholds, and passes the question on | 77.2% (166 of 215) |
+
+- On the 49 askings Plumb answers alone, the general model was right 6.1% (3 of 49), asked 5 to a request, and 0.0% (0 of 49) asked one at a time.
+- Of the 55 askings whose answer is nowhere in the corpus, it passed on 37 and answered 18 wrongly.
+<!-- /results -->
+
+**Every question counted.** Here a withheld question is scored on the general model's reply, so withholding earns nothing by itself.
+
 <!-- results:main -->
 | Held-out questions | General model alone | Plumb | Likely range for Plumb |
 | --- | --- | --- | --- |
@@ -61,9 +87,6 @@ Seven small packages: `serve` runs the loop, `adapt` learns, `gate` decides, `co
 
 - Gate: 27 questions won, 2 lost, net 25 against 1 needed. Verdict: passed.
 - Cost per thousand questions at list price: $0.0066 against $0.0095. Tokens per question: 64 against 90.
-- Plumb answered 22.8% of held-out questions alone and passed on the rest.
-- Of the 55 askings whose answer is nowhere in the corpus, it passed on 37 and answered 18 wrongly.
-- On the 49 askings Plumb answers alone, it was right 57.1% (28 of 49). The general model was right 6.1% (3 of 49) on the same ones, asked 5 to a request, and 0.0% (0 of 49) asked one at a time.
 - A small open model (gemma-3-1b-it-Q4_K_M) was right 2.3% (5 of 215) closed book, and 27.0% (58 of 215) when handed the statements Plumb chose.
 <!-- /results -->
 
@@ -87,9 +110,9 @@ Control on school questions, AfriMMLU, multiple choice, chance is 25%: English 6
 1. **Ask something checked.** Open the first address, choose a language and tap an example. The answer names the official page and the day it was checked.
 2. **Ask something it does not know.** Try "I cannot afford a lawyer. What number reaches the Legal Aid Council?" It goes to an outside service, and comes back marked UNVERIFIED. Nothing checked is close enough to be about it, so nothing else is shown. The free outside service can take a minute. If it does not answer, the page says so, and "I know the answer" opens the same correction form.
 3. **Correct it.** Tap "This is wrong". Enter `The Legal Aid Council can be called on +234 7031915990.` and the source `https://legalaidcouncil.gov.ng`. Send it and follow the link to the queue.
-4. **Review it.** Choose Review. A right answer must contain `7031915990`. Ask it another way: "Which phone number do I call for the Legal Aid Council?" Admit it.
-5. **Adapt.** Open Adapt and run. The gate card shows the wins, the losses and the margin. Ask the first question again: the answer has changed.
-6. **See a refusal.** Run adaptation again with nothing new. The gate refuses it and says why. Then roll back, and look at the timeline.
+4. **Review it.** Choose Review. A right answer must contain `7031915990`. Ask it another way: "Which phone number do I call for the Legal Aid Council?" Admit it. The run starts by itself.
+5. **See the gate.** Open Adapt. The gate card shows the wins, the losses and the margin. Ask the first question again: the answer has changed.
+6. **See a refusal.** Start a run by hand, with nothing new to learn. The gate refuses it and says why. Then roll back, and look at the timeline.
 7. **Look at the evidence.** Baseline has every question and the split between knowledge and language. Serve has the live split, the cost by language and the token premium.
 
 Everything you add stays in your browser.

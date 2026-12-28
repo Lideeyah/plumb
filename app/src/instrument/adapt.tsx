@@ -1,46 +1,32 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
 import type { GateBody, RunBody, ServingBody } from '@plumb/serve'
 import type { StoredRecord } from '@plumb/store'
+import { start, useJob, type Job } from '../lib/job.ts'
 import { changed, runtime, store } from '../lib/runtime.ts'
 import { gates, recordSource, runs } from '../lib/stats.ts'
 import { Figure, Group, Ident, Pair, Time } from '../ui/figure.tsx'
 import { Alert, asProblem, type Problem } from '../ui/problem.tsx'
 import { Go, Head, Panel } from './shell.tsx'
 
-/** Kept outside the page, so changing route does not lose sight of a run. */
-let job: { step: string; began: number } | null = null
-let failed: Problem | null = null
-const watchers = new Set<() => void>()
-const tell = () => { for (const w of watchers) w() }
-async function start() {
-  if (job) return
-  failed = null; job = { step: 'Starting', began: Date.now() }; tell()
-  try {
-    await runtime.adapt(async (step) => { job = { ...job!, step }; tell(); await new Promise((r) => setTimeout(r, 30)) })
-  } catch (e) { failed = asProblem(e) }
-  job = null; changed(); tell()
-}
-const useJob = () => useSyncExternalStore((w) => { watchers.add(w); return () => watchers.delete(w) }, () => job)
-
 const Name = ({ id }: { id: string }) => (id === 'general' ? 'the general model alone' : <Ident>{id}</Ident>)
 
 export function Adapt() {
-  const running = useJob()
+  const { job: running, failed } = useJob()
   const [problem, setProblem] = useState<Problem | null>(null)
   const history = gates(), latest = history.at(-1), run = runs().at(-1)
-  const waiting = store.list('correction').filter((c) => runtime.correctionState(c.id) === 'admitted').length
+  const waiting = runtime.pending().length
   const previous = runtime.previousId()
   const rollBack = async () => {
     try { await runtime.rollBack('Rolled back by hand from the instrument'); setProblem(null); changed() } catch (e) { setProblem(asProblem(e)) }
   }
   return (
     <>
-      <Head title="Adapt" action={<button type="button" className="button primary" disabled={running !== null} onClick={() => void start()}>{running ? 'Adapting' : 'Run adaptation'}</button>}>
-        Builds a new version from checked statements and admitted corrections, then makes it win its place.
+      <Head title="Adapt" action={<button type="button" className="button primary" disabled={running !== null} onClick={() => void start('by hand')}>{running ? 'Adapting' : 'Run adaptation'}</button>}>
+        Builds a new version from checked statements and admitted corrections, then makes it win its place. A run starts by itself when a correction is admitted. The button starts one by hand.
       </Head>
       {running && <Progress job={running} />}
       {(failed ?? problem) && <Alert problem={(failed ?? problem)!} />}
-      {waiting > 0 && !running && <p className="notice enter"><Count n={waiting} /> ready for the next run.</p>}
+      {waiting > 0 && !running && <p className="notice enter"><Count n={waiting} /> waiting for a run.</p>}
       <div className="pairs enter" style={{ '--i': 1 }}>
         <Pair title="Newest candidate, right answers" as="percent" value={latest?.body.candidate.accuracy ?? 0} base={latest?.body.incumbent.accuracy ?? null} than={latest?.body.incumbent.id === 'general' ? 'for the general model alone' : 'for the version serving then'} src={latest ? recordSource(latest, latest.body.evaluation.n) : null} />
         <Pair title="Newest candidate, cost per thousand" as="perThousand" value={latest?.body.candidate.costPerTaskUsd ?? 0} base={latest?.body.incumbent.costPerTaskUsd ?? null} than={latest?.body.incumbent.id === 'general' ? 'for the general model alone' : 'for the version serving then'} src={latest ? recordSource(latest, latest.body.evaluation.n) : null} />
@@ -65,7 +51,7 @@ function Count({ n }: { n: number }) {
   return <Group quiet src={{ id: at.id, n, at: at.at, kind: 'measured' }}><p><Figure v={n} as="count" /> admitted {n === 1 ? 'correction is' : 'corrections are'}</p></Group>
 }
 
-function Progress({ job: j }: { job: { step: string; began: number } }) {
+export function Progress({ job: j }: { job: Job }) {
   const [now, setNow] = useState(Date.now())
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 100); return () => clearInterval(t) }, [])
   return <div className="panel loading fade" role="status"><p>{j.step}</p><p className="data muted">Elapsed <time>{((now - j.began) / 1000).toFixed(1)} s</time></p></div>
@@ -100,17 +86,18 @@ function Timeline() {
   const undone = (id: string, seq: number) => store.list<ServingBody>('serving').some((s) => s.seq > seq && s.body.action !== 'promoted' && s.body.from === id) && serving !== id
   return (
     <div className="scroll" tabIndex={0} role="region" aria-label="Runs">
-      <table className="timeline"><thead><tr><th scope="col">When</th><th scope="col">Version</th><th scope="col">Corpus</th><th scope="col">Adapter</th><th scope="col">Corrections in it</th><th scope="col">Outcome</th></tr></thead>
+      <table className="timeline"><thead><tr><th scope="col">When</th><th scope="col">Version</th><th scope="col">Corpus</th><th scope="col">Started by</th><th scope="col">Adapter</th><th scope="col">Corrections in it</th><th scope="col">Outcome</th></tr></thead>
         <tbody>{events.map((e) => {
           if (e.kind === 'serving') {
             const s = e.body as ServingBody
-            return <tr key={e.id}><td><Time at={e.at} /></td><td><Ident>{s.from}</Ident></td><td colSpan={3} data-quoted="">{s.cause}</td><td className="wrong">{s.action === 'demoted' ? 'Demoted' : 'Rolled back'} to <Name id={s.to} /></td></tr>
+            return <tr key={e.id}><td><Time at={e.at} /></td><td><Ident>{s.from}</Ident></td><td colSpan={4} data-quoted="">{s.cause}</td><td className="wrong">{s.action === 'demoted' ? 'Demoted' : 'Rolled back'} to <Name id={s.to} /></td></tr>
           }
           const r = e as StoredRecord<RunBody>, id = r.body.artefact.id
           const gate = gates().find((g) => g.body.runId === r.id)
           const gone = undone(id, r.seq)
           return (
             <tr key={r.id} className={gone ? 'undone' : undefined}><td><Time at={r.at} /></td><td><Ident>{id}</Ident></td><td><Ident>{r.body.corpusVersion}</Ident></td>
+              <td>{r.body.trigger === 'correction' ? 'Admitted correction' : 'By hand'}</td>
               <td data-adapter={r.body.adapter}>{r.body.adapter === 'platform' ? 'Adaption platform' : 'Open'}{r.body.fallback && <span className="muted" data-quoted="">, after the platform did not finish: {r.body.fallback.reason}</span>}</td>
               <td>{r.body.correctionIds.length ? r.body.correctionIds.map((c) => <Go key={c} to="instrument/corrections/"><Ident>{c.replace('correction-', '').slice(0, 6)}</Ident> </Go>) : 'None'}</td>
               <td className={gate?.body.verdict === 'passed' ? 'right' : 'wrong'}>{gate?.body.verdict === 'passed' ? (serving === id ? 'Passed, serving' : gone ? 'Passed, rolled back' : 'Passed, replaced') : 'Failed the gate'}</td></tr>

@@ -31,12 +31,18 @@ export function report(): Record<string, string> {
   const accuracy = table(['Held-out questions', 'General model alone', 'Plumb', 'Likely range for Plumb'],
     [...LANGS.map((l) => [NAME[l], pct(alone.filter((r) => r.lang === l)), pct(plumb.filter((r) => r.lang === l)), span(plumb.filter((r) => r.lang === l))]), ['The four besides English', ...[alone, plumb].map((s) => pct(s.filter((r) => r.lang !== 'en'))), span(plumb.filter((r) => r.lang !== 'en'))], ['All five', pct(alone), pct(plumb), span(plumb)]])
   const alonePlumb = plumb.filter((r) => r.route === 'adapted'), same = alone.filter((_, i) => plumb[i]!.route === 'adapted')
+  const count = (a: number, b: number) => `${((a / b) * 100).toFixed(1)}% (${a} of ${b})`
+  const rates = [table([`On ${plumb.length} held-out askings`, 'Plumb'], [
+    ['Answers from a checked statement', count(alonePlumb.length, plumb.length)],
+    ['Right when it answers', pct(alonePlumb)],
+    ['Withholds, and passes the question on', count(plumb.length - alonePlumb.length, plumb.length)],
+  ]), '',
+    `- On the ${same.length} askings Plumb answers alone, the general model was right ${pct(same)}, asked ${civic.batchSize} to a request${single ? `, and ${pct(single.items)} asked one at a time` : ''}.`,
+    `- Of the ${outside.length} askings whose answer is nowhere in the corpus, it passed on ${outside.filter((r) => !r.sure).length} and answered ${outside.filter((r) => r.sure).length} wrongly.`,
+  ].join('\n')
   const main = [accuracy, '',
     `- Gate: ${g.wins} questions won, ${g.losses} lost, net ${g.net} against ${g.threshold.minNetWins} needed. Verdict: ${g.verdict}.`,
     `- Cost per thousand questions at list price: ${per(g.candidate.costPerTaskUsd)} against ${per(g.incumbent.costPerTaskUsd)}. Tokens per question: ${g.candidate.tokensPerTask.toFixed(0)} against ${g.incumbent.tokensPerTask.toFixed(0)}.`,
-    `- Plumb answered ${(g.candidate.handledAlone * 100).toFixed(1)}% of held-out questions alone and passed on the rest.`,
-    `- Of the ${outside.length} askings whose answer is nowhere in the corpus, it passed on ${outside.filter((r) => !r.sure).length} and answered ${outside.filter((r) => r.sure).length} wrongly.`,
-    `- On the ${same.length} askings Plumb answers alone, it was right ${pct(alonePlumb)}. The general model was right ${pct(same)} on the same ones, asked ${civic.batchSize} to a request${single ? `, and ${pct(single.items)} asked one at a time` : ''}.`,
     `- A small open model (${bare.model.id}) was right ${pct(bare.items)} closed book, and ${pct(fed.items)} when handed the statements Plumb chose.`,
   ].join('\n')
   const effect = [table(['Kind of failure', 'Questions', 'Meaning'], [
@@ -55,7 +61,7 @@ export function report(): Record<string, string> {
   const below = passed.filter((x) => x.near.confidence < LEAD_FLOOR), above = passed.filter((x) => x.near.confidence >= LEAD_FLOOR)
   const about = (rows: typeof passed) => `${rows.filter((x) => x.near.document.id === x.id).length} of ${rows.length}`
   const leads = `Plumb passes on ${passed.length} of the held-out askings. Below the floor of ${LEAD_FLOOR}, the closest statement is about the question in ${about(below)}. At or above it, ${about(above)}.`
-  return { leads, main, effect, premium, runs: runsTable, spend }
+  return { leads, rates, main, effect, premium, runs: runsTable, spend }
 }
 
 const DOCS = ['README.md', 'SUBMISSION.md', 'DECISIONS.md', 'docs/method.md', 'docs/architecture.md']

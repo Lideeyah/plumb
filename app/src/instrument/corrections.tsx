@@ -1,11 +1,13 @@
 import { LANGS, type Lang } from '@plumb/corpus'
-import type { CorrectionBody, CorrectionState, CorrectionStatusBody, RetirementBody } from '@plumb/serve'
+import type { CorrectionBody, CorrectionState, CorrectionStatusBody, RetirementBody, RunBody } from '@plumb/serve'
 import type { StoredRecord } from '@plumb/store'
 import { useState, type FormEvent } from 'react'
 import { HTML_LANG, LANGUAGE, path } from '../lib/format.ts'
+import { startPending, useJob } from '../lib/job.ts'
 import { changed, runtime, store } from '../lib/runtime.ts'
 import { Figure, Group, Ident, Time } from '../ui/figure.tsx'
 import { Alert, asProblem, type Problem } from '../ui/problem.tsx'
+import { Progress } from './adapt.tsx'
 import { Go, Head, Panel } from './shell.tsx'
 
 const STATE: Record<CorrectionState, { word: string; tone: string }> = {
@@ -18,9 +20,12 @@ export function Corrections() {
   const waiting = queue.filter((c) => runtime.correctionState(c.id) === 'waiting').length
   const retired = store.list<RetirementBody>('retirement')
   const last = queue[0]
+  const { job, failed } = useJob()
   return (
     <>
-      <Head title="Corrections">People mark answers wrong. Nothing they send changes an answer until it is confirmed here against a source, and then wins at the gate.</Head>
+      <Head title="Corrections">People mark answers wrong. Nothing they send changes an answer until it is confirmed here against a source. Admitting it starts an adaptation run by itself, and the gate decides whether the new version serves.</Head>
+      {job && <Progress job={job} />}
+      {failed && <Alert problem={failed} />}
       <Panel i={1} title="Queue" about="Kept in this browser only.">
         {last ? (
           <>
@@ -42,6 +47,7 @@ function Item({ correction: c }: { correction: StoredRecord<CorrectionBody> }) {
   const state = runtime.correctionState(c.id)
   const decided = store.list<CorrectionStatusBody>('correction-status').find((s) => s.body.correctionId === c.id)
   const [open, setOpen] = useState(false)
+  const tried = store.list<RunBody>('run').some((r) => r.body.correctionIds.includes(c.id))
   return (
     <li className="correction">
       <p className="tags"><span className={`tag state-${STATE[state].tone}`}>{STATE[state].word}</span><span className="tag tag-plain">{LANGUAGE[c.body.lang]}</span><Time at={c.at} className="muted" /><span className="muted"><Ident>{c.id.replace('correction-', '').slice(0, 6)}</Ident></span></p>
@@ -54,7 +60,8 @@ function Item({ correction: c }: { correction: StoredRecord<CorrectionBody> }) {
       </dl>
       {state === 'waiting' && !open && <button type="button" className="button" onClick={() => setOpen(true)}>Review</button>}
       {state === 'waiting' && open && <Review correction={c} />}
-      {state === 'admitted' && <p>It goes into the next run. <Go to="instrument/adapt/">Go to Adapt</Go></p>}
+      {state === 'admitted' && <p>{tried ? 'A version with it was built and is not serving. The reason is in the record.' : 'A new version with it is being built and tested.'} <Go to="instrument/adapt/">See the gate</Go></p>}
+      {state === 'in use' && <p>The version with it won at the gate and is serving. <Go to="instrument/adapt/">See the gate</Go></p>}
     </li>
   )
 }
@@ -67,7 +74,7 @@ function Review({ correction: c }: { correction: StoredRecord<CorrectionBody> })
     const f = new FormData(e.currentTarget), get = (k: string) => String(f.get(k) ?? '')
     try {
       await runtime.admit(c.id, { sourceName: get('sourceName'), sourceUrl: get('sourceUrl'), statement: get('statement'), mustContain: get('mustContain'), checkQuestion: get('checkQuestion'), checkLang: get('checkLang') as Lang })
-      changed()
+      changed(); startPending()
     } catch (err) { setProblem(asProblem(err)) }
   }
   async function reject(e: React.MouseEvent<HTMLButtonElement>) {

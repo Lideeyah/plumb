@@ -10,7 +10,7 @@ The ones that mattered, and why.
 
 ## The loop
 
-- **A person confirms every correction.** Everything the loop learns has a source that someone checked.
+- **A person confirms every correction, and that is the only approval in the loop.** It is what stops the system learning from anyone who feels like editing it. Admitting a correction starts the run, and the gate decides promotion.
 - **One net win is enough to pass.** The win can come from any question in the sample. After a correction, the reviewer's reworded question joins the sample and counts as one question among the rest.
 
 ## Measurement

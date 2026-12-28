@@ -67,6 +67,19 @@ export function Figure({ v, as, src, from, className }: { v: number; as: Format;
   return <span className={className} data-figure={as} data-value={v} data-source={s.id} data-n={s.n} data-at={s.at}>{formats[as](shown)}</span>
 }
 
+/** A share of a known number of askings, with the count it comes from. */
+export function Share({ title, part, src, range, children }: { title: string; part: number; src: Source; range?: [number, number]; children: ReactNode }) {
+  return (
+    <Group src={src} className="pair">
+      <h3 className="muted">{title}</h3>
+      <p><Figure v={part / src.n} as="percent" className="figure" /></p>
+      <p className="data"><Figure v={part} as="count" /> of <Figure v={src.n} as="count" /></p>
+      {range && <p className="data muted">Likely range <Figure v={range[0]} as="percent" /> to <Figure v={range[1]} as="percent" /></p>}
+      <p className="muted">{children}</p>
+    </Group>
+  )
+}
+
 interface PairProps { title: string; value: number; as: Format; than: string; base: number | null; src: Source | null; range?: [number, number]; empty?: ReactNode }
 /** A result beside what it is compared with. Without a comparison there is no result to show. */
 export function Pair({ title, value, as, than, base, src, range, empty }: PairProps) {

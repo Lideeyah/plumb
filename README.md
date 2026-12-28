@@ -22,18 +22,46 @@ Then open http://localhost:4173.
 1. **Answer** from a checked statement, with its source.
 2. **Confidence gate**: is it sure enough?
 3. **Withhold** if not, ask a general model, and mark the reply unverified.
-4. **Correct**: someone reports it, and a reviewer confirms the fix against its source.
+4. **Correct and review**: someone reports it, and a reviewer confirms the fix against its source.
 5. **Re-adapt** from the checked statements plus the correction.
 6. **Promotion gate**: win on held-out questions, or be refused with the margin on record.
 7. **Changed answer.**
 
-Answering, withholding, learning, promoting, refusing and stepping back after bad reports happen without anyone. Confirming a correction and starting a run are left to a person. The adapter was frozen in a commit before it was scored on any held-out question. [docs/architecture.md](docs/architecture.md) walks through it, with the code for each step.
+| Step | Runs with nobody present | What sets it off |
+| --- | --- | --- |
+| 1. Answer | Yes | A question arrives |
+| 2. Confidence gate | Yes | Every question, before anything is shown |
+| 3. Withheld answer | Yes | Confidence below the learned threshold |
+| 4. Correction and review | **No** | A person reports an answer, and a reviewer confirms the fix against its source |
+| 5. Re-adaptation | Yes | The reviewer admits the correction |
+| 6. Promotion gate | Yes | The new version is built |
+| 7. Changed answer | Yes | The new version wins. If it loses, nothing changes |
+| Stepping back | Yes | 3 of the last 10 answers are reported wrong |
+
+**The review is the single authorisation point, and it is deliberate.** It is what stops the system learning from anyone who feels like editing it. A report alone teaches Plumb nothing. Once a reviewer admits a correction, no further approval is asked for: the run starts, the gate decides, and the answer changes or the version is refused. 
+
+On the public site the loop runs in the browser that holds the records, so it runs while a page is open. A run that was cut off starts again when a page is next opened. `pnpm adapt` and a button on the Adapt page start a run by hand.
+
+The adapter was frozen in a commit before it was scored on any held-out question. [docs/architecture.md](docs/architecture.md) walks through it, with the code for each step.
 
 **Corrections are stored per browser, because the public site is static.** The store is one interface, and [docs/architecture.md](docs/architecture.md#scale) shows the line where a shared one goes in.
 
 ## What was measured
 
 43 held-out questions in five languages. Every table is generated from the files in `results/`.
+
+<!-- results:rates -->
+| On 215 held-out askings | Plumb |
+| --- | --- |
+| Answers from a checked statement | 22.8% (49 of 215) |
+| Right when it answers | 57.1% (28 of 49) |
+| Withholds, and passes the question on | 77.2% (166 of 215) |
+
+- On the 49 askings Plumb answers alone, the general model was right 6.1% (3 of 49), asked 5 to a request, and 0.0% (0 of 49) asked one at a time.
+- Of the 55 askings whose answer is nowhere in the corpus, it passed on 37 and answered 18 wrongly.
+<!-- /results -->
+
+**Every question counted.** Here a withheld question is scored on the general model's reply, so withholding earns nothing by itself.
 
 <!-- results:main -->
 | Held-out questions | General model alone | Plumb | Likely range for Plumb |
@@ -48,9 +76,6 @@ Answering, withholding, learning, promoting, refusing and stepping back after ba
 
 - Gate: 27 questions won, 2 lost, net 25 against 1 needed. Verdict: passed.
 - Cost per thousand questions at list price: $0.0066 against $0.0095. Tokens per question: 64 against 90.
-- Plumb answered 22.8% of held-out questions alone and passed on the rest.
-- Of the 55 askings whose answer is nowhere in the corpus, it passed on 37 and answered 18 wrongly.
-- On the 49 askings Plumb answers alone, it was right 57.1% (28 of 49). The general model was right 6.1% (3 of 49) on the same ones, asked 5 to a request, and 0.0% (0 of 49) asked one at a time.
 - A small open model (gemma-3-1b-it-Q4_K_M) was right 2.3% (5 of 215) closed book, and 27.0% (58 of 215) when handed the statements Plumb chose.
 <!-- /results -->
 
