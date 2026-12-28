@@ -72,7 +72,15 @@ async function context(opts: Parameters<Browser['newContext']>[0] = {}, theme: '
   return c
 }
 const watch = (page: Page, errors: string[]) => { page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()) }) }
-const settle = (page: Page) => page.waitForTimeout(700)
+/** Waits until every entry animation has really finished, however slow the machine. */
+async function settle(page: Page) {
+  await page.waitForTimeout(400)
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await Promise.allSettled(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished))
+  })
+  await page.waitForTimeout(300)
+}
 
 interface Seen { figures: { value: number; text: string; source: string; n: number; at: string; tagged: boolean; as: string }[]; loose: string[]; records: { id: string }[] }
 /** Reads every figure in the page, and every digit that is not inside something that explains it. */

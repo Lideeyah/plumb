@@ -55,7 +55,7 @@ export function Baseline() {
         {control && (
           <Group src={control.src} className="control">
             <h3>The same model on general school questions</h3>
-            <p>Right answers: {asked.map((l, i) => <span key={l}>{i > 0 && ', '}<Figure v={accuracy(inLang(control.file.items, l))} as="percent" /> in {LANGUAGE[l]}</span>)}. These are multiple choice, so guessing alone scores a quarter. {control.file.status === 'stopped' && 'The free quota ended before the other languages were asked. '}Pidgin is missing because the dataset does not have it.</p>
+            <p>Right answers: {asked.map((l, i) => <span key={l}>{i ? ', ' : ''}<Figure v={accuracy(inLang(control.file.items, l))} as="percent" /> in {LANGUAGE[l]}</span>)}. These are multiple choice, so guessing alone scores a quarter. {control.file.status === 'stopped' && 'The free quota ended before the other languages were asked. '}Pidgin is missing because the dataset does not have it.</p>
           </Group>
         )}
       </Panel>
