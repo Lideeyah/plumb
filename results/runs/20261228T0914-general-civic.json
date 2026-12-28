@@ -1,0 +1,2182 @@
+{
+ "schema": 1,
+ "runId": "20261228T0914-general-civic",
+ "arm": "general-civic",
+ "seed": 7,
+ "title": "General model, closed book, on Nigerian civic procedure",
+ "dataset": {
+  "id": "plumb-civic",
+  "version": "civic-2026-12-28-d52-q100",
+  "split": "heldout+withheld"
+ },
+ "model": {
+  "id": "openai-fast",
+  "provider": "pollinations",
+  "reported": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b"
+ },
+ "sampleSize": 215,
+ "batchSize": 5,
+ "startedAt": "2026-12-28T09:14:23.571Z",
+ "finishedAt": "2026-12-28T09:51:48.025Z",
+ "status": "complete",
+ "stopReason": null,
+ "price": {
+  "inputPerM": 0.06,
+  "outputPerM": 0.16,
+  "source": "ai-gateway.vercel.sh/v1/models, nvidia/nemotron-3.5-lightning, 2026-12-28"
+ },
+ "billedUsd": 0,
+ "listPriceUsd": 0.0020507,
+ "items": [
+  {
+   "itemId": "jamb-deadline",
+   "lang": "en",
+   "answer": "31st March 2025.",
+   "correct": false,
+   "tokensIn": 34.2,
+   "tokensOut": 10.4,
+   "latencyMs": 851.4,
+   "costUsd": 0.0000037159999999999997
+  },
+  {
+   "itemId": "nafdac-directive",
+   "lang": "en",
+   "answer": "7 working days.",
+   "correct": true,
+   "tokensIn": 34.2,
+   "tokensOut": 10.4,
+   "latencyMs": 851.4,
+   "costUsd": 0.0000037159999999999997
+  },
+  {
+   "itemId": "nin-dob-fee",
+   "lang": "en",
+   "answer": "5,000 Naira.",
+   "correct": false,
+   "tokensIn": 34.2,
+   "tokensOut": 10.4,
+   "latencyMs": 851.4,
+   "costUsd": 0.0000037159999999999997
+  },
+  {
+   "itemId": "nysc-lost-cert",
+   "lang": "en",
+   "answer": "2,000 Naira.",
+   "correct": false,
+   "tokensIn": 34.2,
+   "tokensOut": 10.4,
+   "latencyMs": 851.4,
+   "costUsd": 0.0000037159999999999997
+  },
+  {
+   "itemId": "vote-open",
+   "lang": "en",
+   "answer": "7:00 AM.",
+   "correct": false,
+   "tokensIn": 34.2,
+   "tokensOut": 10.4,
+   "latencyMs": 851.4,
+   "costUsd": 0.0000037159999999999997
+  },
+  {
+   "itemId": "legal-aid-line",
+   "lang": "en",
+   "answer": "0800-LEGAL-AID (0800-5342524)",
+   "correct": false,
+   "tokensIn": 35.4,
+   "tokensOut": 16.8,
+   "latencyMs": 799,
+   "costUsd": 0.000004812
+  },
+  {
+   "itemId": "cac-line",
+   "lang": "en",
+   "answer": "0817-077-0000",
+   "correct": false,
+   "tokensIn": 35.4,
+   "tokensOut": 16.8,
+   "latencyMs": 799,
+   "costUsd": 0.000004812
+  },
+  {
+   "itemId": "fccpc-time",
+   "lang": "en",
+   "answer": "3 months",
+   "correct": false,
+   "tokensIn": 35.4,
+   "tokensOut": 16.8,
+   "latencyMs": 799,
+   "costUsd": 0.000004812
+  },
+  {
+   "itemId": "nafdac-complaint",
+   "lang": "en",
+   "answer": "0800-700-0001",
+   "correct": false,
+   "tokensIn": 35.4,
+   "tokensOut": 16.8,
+   "latencyMs": 799,
+   "costUsd": 0.000004812
+  },
+  {
+   "itemId": "nysc-southwest-line",
+   "lang": "en",
+   "answer": "0800-225-5425",
+   "correct": false,
+   "tokensIn": 35.4,
+   "tokensOut": 16.8,
+   "latencyMs": 799,
+   "costUsd": 0.000004812
+  },
+  {
+   "itemId": "inec-address",
+   "lang": "en",
+   "answer": "Plot 411, Cadastral Zone B01, Central Business District, Abuja.",
+   "correct": false,
+   "tokensIn": 34.2,
+   "tokensOut": 12,
+   "latencyMs": 954,
+   "costUsd": 0.000003972
+  },
+  {
+   "itemId": "dl-fee-3",
+   "lang": "en",
+   "answer": "10,000.",
+   "correct": false,
+   "tokensIn": 34.2,
+   "tokensOut": 12,
+   "latencyMs": 954,
+   "costUsd": 0.000003972
+  },
+  {
+   "itemId": "bvn-age",
+   "lang": "en",
+   "answer": "16.",
+   "correct": false,
+   "tokensIn": 34.2,
+   "tokensOut": 12,
+   "latencyMs": 954,
+   "costUsd": 0.000003972
+  },
+  {
+   "itemId": "dl-classes",
+   "lang": "en",
+   "answer": "Yes, maximum of 3 classes.",
+   "correct": false,
+   "tokensIn": 34.2,
+   "tokensOut": 12,
+   "latencyMs": 954,
+   "costUsd": 0.000003972
+  },
+  {
+   "itemId": "nin-wait-minor",
+   "lang": "en",
+   "answer": "7 to 14 days.",
+   "correct": false,
+   "tokensIn": 34.2,
+   "tokensOut": 12,
+   "latencyMs": 954,
+   "costUsd": 0.000003972
+  },
+  {
+   "itemId": "nysc-distress",
+   "lang": "en",
+   "answer": "191.",
+   "correct": false,
+   "tokensIn": 34.8,
+   "tokensOut": 7.6,
+   "latencyMs": 633.2,
+   "costUsd": 0.000003304
+  },
+  {
+   "itemId": "vote-president-date",
+   "lang": "en",
+   "answer": "25 February 2027.",
+   "correct": false,
+   "tokensIn": 34.8,
+   "tokensOut": 7.6,
+   "latencyMs": 633.2,
+   "costUsd": 0.000003304
+  },
+  {
+   "itemId": "nhia-dialysis",
+   "lang": "en",
+   "answer": "3 times.",
+   "correct": false,
+   "tokensIn": 34.8,
+   "tokensOut": 7.6,
+   "latencyMs": 633.2,
+   "costUsd": 0.000003304
+  },
+  {
+   "itemId": "nhia-children",
+   "lang": "en",
+   "answer": "5 children.",
+   "correct": false,
+   "tokensIn": 34.8,
+   "tokensOut": 7.6,
+   "latencyMs": 633.2,
+   "costUsd": 0.000003304
+  },
+  {
+   "itemId": "ncc-line",
+   "lang": "en",
+   "answer": "62.",
+   "correct": false,
+   "tokensIn": 34.8,
+   "tokensOut": 7.6,
+   "latencyMs": 633.2,
+   "costUsd": 0.000003304
+  },
+  {
+   "itemId": "cac-register",
+   "lang": "en",
+   "answer": "14 days.",
+   "correct": false,
+   "tokensIn": 37,
+   "tokensOut": 7,
+   "latencyMs": 414,
+   "costUsd": 0.0000033399999999999998
+  },
+  {
+   "itemId": "bvn-phone",
+   "lang": "en",
+   "answer": "5 times.",
+   "correct": false,
+   "tokensIn": 37,
+   "tokensOut": 7,
+   "latencyMs": 414,
+   "costUsd": 0.0000033399999999999998
+  },
+  {
+   "itemId": "dl-unpaid",
+   "lang": "en",
+   "answer": "30 days.",
+   "correct": false,
+   "tokensIn": 37,
+   "tokensOut": 7,
+   "latencyMs": 414,
+   "costUsd": 0.0000033399999999999998
+  },
+  {
+   "itemId": "cac-name-search",
+   "lang": "en",
+   "answer": "24 hours.",
+   "correct": false,
+   "tokensIn": 37,
+   "tokensOut": 7,
+   "latencyMs": 414,
+   "costUsd": 0.0000033399999999999998
+  },
+  {
+   "itemId": "dl-renew",
+   "lang": "en",
+   "answer": "30 days.",
+   "correct": true,
+   "tokensIn": 37,
+   "tokensOut": 7,
+   "latencyMs": 414,
+   "costUsd": 0.0000033399999999999998
+  },
+  {
+   "itemId": "nysc-callup-fee",
+   "lang": "en",
+   "answer": "The charge is N1000.",
+   "correct": false,
+   "tokensIn": 35.8,
+   "tokensOut": 15.2,
+   "latencyMs": 464.4,
+   "costUsd": 0.000004579999999999999
+  },
+  {
+   "itemId": "vote-pvc",
+   "lang": "en",
+   "answer": "You must carry your PVC and a valid ID.",
+   "correct": true,
+   "tokensIn": 35.8,
+   "tokensOut": 15.2,
+   "latencyMs": 464.4,
+   "costUsd": 0.000004579999999999999
+  },
+  {
+   "itemId": "vote-distance",
+   "lang": "en",
+   "answer": "You must stand at least 100 metres away.",
+   "correct": false,
+   "tokensIn": 35.8,
+   "tokensOut": 15.2,
+   "latencyMs": 464.4,
+   "costUsd": 0.000004579999999999999
+  },
+  {
+   "itemId": "nimc-tollfree",
+   "lang": "en",
+   "answer": "You can call 0800-225-5822 without being charged.",
+   "correct": false,
+   "tokensIn": 35.8,
+   "tokensOut": 15.2,
+   "latencyMs": 464.4,
+   "costUsd": 0.000004579999999999999
+  },
+  {
+   "itemId": "nafdac-food",
+   "lang": "en",
+   "answer": "NAFDAC takes 30 working days to approve it.",
+   "correct": false,
+   "tokensIn": 35.8,
+   "tokensOut": 15.2,
+   "latencyMs": 464.4,
+   "costUsd": 0.000004579999999999999
+  },
+  {
+   "itemId": "nhia-line",
+   "lang": "en",
+   "answer": "0800 225 5822.",
+   "correct": false,
+   "tokensIn": 37.2,
+   "tokensOut": 9.4,
+   "latencyMs": 610.4,
+   "costUsd": 0.0000037360000000000003
+  },
+  {
+   "itemId": "nin-ussd",
+   "lang": "en",
+   "answer": "*346#.",
+   "correct": true,
+   "tokensIn": 37.2,
+   "tokensOut": 9.4,
+   "latencyMs": 610.4,
+   "costUsd": 0.0000037360000000000003
+  },
+  {
+   "itemId": "naptip-line",
+   "lang": "en",
+   "answer": "112.",
+   "correct": false,
+   "tokensIn": 37.2,
+   "tokensOut": 9.4,
+   "latencyMs": 610.4,
+   "costUsd": 0.0000037360000000000003
+  },
+  {
+   "itemId": "dl-age",
+   "lang": "en",
+   "answer": "18 years.",
+   "correct": true,
+   "tokensIn": 37.2,
+   "tokensOut": 9.4,
+   "latencyMs": 610.4,
+   "costUsd": 0.0000037360000000000003
+  },
+  {
+   "itemId": "waec-review",
+   "lang": "en",
+   "answer": "30 days.",
+   "correct": false,
+   "tokensIn": 37.2,
+   "tokensOut": 9.4,
+   "latencyMs": 610.4,
+   "costUsd": 0.0000037360000000000003
+  },
+  {
+   "itemId": "inec-hotline",
+   "lang": "en",
+   "answer": "0800 225 5432.",
+   "correct": false,
+   "tokensIn": 34.4,
+   "tokensOut": 12,
+   "latencyMs": 556.6,
+   "costUsd": 0.000003984
+  },
+  {
+   "itemId": "jamb-code",
+   "lang": "en",
+   "answer": "55019.",
+   "correct": true,
+   "tokensIn": 34.4,
+   "tokensOut": 12,
+   "latencyMs": 556.6,
+   "costUsd": 0.000003984
+  },
+  {
+   "itemId": "nysc-unclaimed-old",
+   "lang": "en",
+   "answer": "5,000 naira.",
+   "correct": false,
+   "tokensIn": 34.4,
+   "tokensOut": 12,
+   "latencyMs": 556.6,
+   "costUsd": 0.000003984
+  },
+  {
+   "itemId": "waec-abuja-line",
+   "lang": "en",
+   "answer": "09 523 7282.",
+   "correct": false,
+   "tokensIn": 34.4,
+   "tokensOut": 12,
+   "latencyMs": 556.6,
+   "costUsd": 0.000003984
+  },
+  {
+   "itemId": "road-emergency",
+   "lang": "en",
+   "answer": "122.",
+   "correct": true,
+   "tokensIn": 34.4,
+   "tokensOut": 12,
+   "latencyMs": 556.6,
+   "costUsd": 0.000003984
+  },
+  {
+   "itemId": "fccpc-line",
+   "lang": "en",
+   "answer": "08058822242",
+   "correct": false,
+   "tokensIn": 45.666666666666664,
+   "tokensOut": 9.333333333333334,
+   "latencyMs": 956.3333333333334,
+   "costUsd": 0.000004233333333333333
+  },
+  {
+   "itemId": "nin-modify-fee",
+   "lang": "en",
+   "answer": "500",
+   "correct": false,
+   "tokensIn": 45.666666666666664,
+   "tokensOut": 9.333333333333334,
+   "latencyMs": 956.3333333333334,
+   "costUsd": 0.000004233333333333333
+  },
+  {
+   "itemId": "nin-adult-age",
+   "lang": "en",
+   "answer": "18",
+   "correct": false,
+   "tokensIn": 45.666666666666664,
+   "tokensOut": 9.333333333333334,
+   "latencyMs": 956.3333333333334,
+   "costUsd": 0.000004233333333333333
+  },
+  {
+   "itemId": "jamb-deadline",
+   "lang": "pcm",
+   "answer": "31st March 2025.",
+   "correct": false,
+   "tokensIn": 34.6,
+   "tokensOut": 10.4,
+   "latencyMs": 614.8,
+   "costUsd": 0.00000374
+  },
+  {
+   "itemId": "nafdac-directive",
+   "lang": "pcm",
+   "answer": "7 working days.",
+   "correct": true,
+   "tokensIn": 34.6,
+   "tokensOut": 10.4,
+   "latencyMs": 614.8,
+   "costUsd": 0.00000374
+  },
+  {
+   "itemId": "nin-dob-fee",
+   "lang": "pcm",
+   "answer": "5,000 Naira.",
+   "correct": false,
+   "tokensIn": 34.6,
+   "tokensOut": 10.4,
+   "latencyMs": 614.8,
+   "costUsd": 0.00000374
+  },
+  {
+   "itemId": "nysc-lost-cert",
+   "lang": "pcm",
+   "answer": "5,000 Naira.",
+   "correct": false,
+   "tokensIn": 34.6,
+   "tokensOut": 10.4,
+   "latencyMs": 614.8,
+   "costUsd": 0.00000374
+  },
+  {
+   "itemId": "vote-open",
+   "lang": "pcm",
+   "answer": "7:00 AM.",
+   "correct": false,
+   "tokensIn": 34.6,
+   "tokensOut": 10.4,
+   "latencyMs": 614.8,
+   "costUsd": 0.00000374
+  },
+  {
+   "itemId": "legal-aid-line",
+   "lang": "pcm",
+   "answer": "0800-766-5292.",
+   "correct": false,
+   "tokensIn": 36,
+   "tokensOut": 15.2,
+   "latencyMs": 666.8,
+   "costUsd": 0.000004592
+  },
+  {
+   "itemId": "cac-line",
+   "lang": "pcm",
+   "answer": "0805-555-5555.",
+   "correct": false,
+   "tokensIn": 36,
+   "tokensOut": 15.2,
+   "latencyMs": 666.8,
+   "costUsd": 0.000004592
+  },
+  {
+   "itemId": "fccpc-time",
+   "lang": "pcm",
+   "answer": "30 days.",
+   "correct": false,
+   "tokensIn": 36,
+   "tokensOut": 15.2,
+   "latencyMs": 666.8,
+   "costUsd": 0.000004592
+  },
+  {
+   "itemId": "nafdac-complaint",
+   "lang": "pcm",
+   "answer": "0800-100-0010.",
+   "correct": false,
+   "tokensIn": 36,
+   "tokensOut": 15.2,
+   "latencyMs": 666.8,
+   "costUsd": 0.000004592
+  },
+  {
+   "itemId": "nysc-southwest-line",
+   "lang": "pcm",
+   "answer": "0800-225-5437.",
+   "correct": false,
+   "tokensIn": 36,
+   "tokensOut": 15.2,
+   "latencyMs": 666.8,
+   "costUsd": 0.000004592
+  },
+  {
+   "itemId": "inec-address",
+   "lang": "pcm",
+   "answer": "Plot 401, Cadastral Zone, Central Business District.",
+   "correct": false,
+   "tokensIn": 33.6,
+   "tokensOut": 11.4,
+   "latencyMs": 729.2,
+   "costUsd": 0.0000038400000000000005
+  },
+  {
+   "itemId": "dl-fee-3",
+   "lang": "pcm",
+   "answer": "₦10,000.",
+   "correct": false,
+   "tokensIn": 33.6,
+   "tokensOut": 11.4,
+   "latencyMs": 729.2,
+   "costUsd": 0.0000038400000000000005
+  },
+  {
+   "itemId": "bvn-age",
+   "lang": "pcm",
+   "answer": "16 years.",
+   "correct": false,
+   "tokensIn": 33.6,
+   "tokensOut": 11.4,
+   "latencyMs": 729.2,
+   "costUsd": 0.0000038400000000000005
+  },
+  {
+   "itemId": "dl-classes",
+   "lang": "pcm",
+   "answer": "You can add up to two additional classes.",
+   "correct": true,
+   "tokensIn": 33.6,
+   "tokensOut": 11.4,
+   "latencyMs": 729.2,
+   "costUsd": 0.0000038400000000000005
+  },
+  {
+   "itemId": "nin-wait-minor",
+   "lang": "pcm",
+   "answer": "You can collect it immediately after registration.",
+   "correct": false,
+   "tokensIn": 33.6,
+   "tokensOut": 11.4,
+   "latencyMs": 729.2,
+   "costUsd": 0.0000038400000000000005
+  },
+  {
+   "itemId": "nysc-distress",
+   "lang": "pcm",
+   "answer": "191.",
+   "correct": false,
+   "tokensIn": 35,
+   "tokensOut": 8,
+   "latencyMs": 993.8,
+   "costUsd": 0.0000033799999999999994
+  },
+  {
+   "itemId": "vote-president-date",
+   "lang": "pcm",
+   "answer": "25 February 2023.",
+   "correct": false,
+   "tokensIn": 35,
+   "tokensOut": 8,
+   "latencyMs": 993.8,
+   "costUsd": 0.0000033799999999999994
+  },
+  {
+   "itemId": "nhia-dialysis",
+   "lang": "pcm",
+   "answer": "4 times.",
+   "correct": false,
+   "tokensIn": 35,
+   "tokensOut": 8,
+   "latencyMs": 993.8,
+   "costUsd": 0.0000033799999999999994
+  },
+  {
+   "itemId": "nhia-children",
+   "lang": "pcm",
+   "answer": "4 pikin.",
+   "correct": true,
+   "tokensIn": 35,
+   "tokensOut": 8,
+   "latencyMs": 993.8,
+   "costUsd": 0.0000033799999999999994
+  },
+  {
+   "itemId": "ncc-line",
+   "lang": "pcm",
+   "answer": "300.",
+   "correct": false,
+   "tokensIn": 35,
+   "tokensOut": 8,
+   "latencyMs": 993.8,
+   "costUsd": 0.0000033799999999999994
+  },
+  {
+   "itemId": "cac-register",
+   "lang": "pcm",
+   "answer": "24 hours.",
+   "correct": true,
+   "tokensIn": 37.4,
+   "tokensOut": 7.2,
+   "latencyMs": 455.8,
+   "costUsd": 0.0000033959999999999993
+  },
+  {
+   "itemId": "bvn-phone",
+   "lang": "pcm",
+   "answer": "Twice per year.",
+   "correct": false,
+   "tokensIn": 37.4,
+   "tokensOut": 7.2,
+   "latencyMs": 455.8,
+   "costUsd": 0.0000033959999999999993
+  },
+  {
+   "itemId": "dl-unpaid",
+   "lang": "pcm",
+   "answer": "30 days.",
+   "correct": false,
+   "tokensIn": 37.4,
+   "tokensOut": 7.2,
+   "latencyMs": 455.8,
+   "costUsd": 0.0000033959999999999993
+  },
+  {
+   "itemId": "cac-name-search",
+   "lang": "pcm",
+   "answer": "24 hours.",
+   "correct": false,
+   "tokensIn": 37.4,
+   "tokensOut": 7.2,
+   "latencyMs": 455.8,
+   "costUsd": 0.0000033959999999999993
+  },
+  {
+   "itemId": "dl-renew",
+   "lang": "pcm",
+   "answer": "30 days.",
+   "correct": true,
+   "tokensIn": 37.4,
+   "tokensOut": 7.2,
+   "latencyMs": 455.8,
+   "costUsd": 0.0000033959999999999993
+  },
+  {
+   "itemId": "nysc-callup-fee",
+   "lang": "pcm",
+   "answer": "The charge for printing your call-up letter online is N2,500.",
+   "correct": false,
+   "tokensIn": 37,
+   "tokensOut": 23.6,
+   "latencyMs": 562.8,
+   "costUsd": 0.000005996
+  },
+  {
+   "itemId": "vote-pvc",
+   "lang": "pcm",
+   "answer": "You must carry your Permanent Voter Card (PVC) and a valid means of identification to the polling unit.",
+   "correct": true,
+   "tokensIn": 37,
+   "tokensOut": 23.6,
+   "latencyMs": 562.8,
+   "costUsd": 0.000005996
+  },
+  {
+   "itemId": "vote-distance",
+   "lang": "pcm",
+   "answer": "You should stand at least 100 metres away from the polling unit to observe the vote counting.",
+   "correct": false,
+   "tokensIn": 37,
+   "tokensOut": 23.6,
+   "latencyMs": 562.8,
+   "costUsd": 0.000005996
+  },
+  {
+   "itemId": "nimc-tollfree",
+   "lang": "pcm",
+   "answer": "You can call NIMC on 0805 311 1111 for enquiries without being charged.",
+   "correct": false,
+   "tokensIn": 37,
+   "tokensOut": 23.6,
+   "latencyMs": 562.8,
+   "costUsd": 0.000005996
+  },
+  {
+   "itemId": "nafdac-food",
+   "lang": "pcm",
+   "answer": "NAFDAC typically takes 30 working days to approve groundnut oil for sale.",
+   "correct": false,
+   "tokensIn": 37,
+   "tokensOut": 23.6,
+   "latencyMs": 562.8,
+   "costUsd": 0.000005996
+  },
+  {
+   "itemId": "nhia-line",
+   "lang": "pcm",
+   "answer": "08000800000.",
+   "correct": false,
+   "tokensIn": 37.8,
+   "tokensOut": 9,
+   "latencyMs": 631.2,
+   "costUsd": 0.000003708
+  },
+  {
+   "itemId": "nin-ussd",
+   "lang": "pcm",
+   "answer": "*346#.",
+   "correct": true,
+   "tokensIn": 37.8,
+   "tokensOut": 9,
+   "latencyMs": 631.2,
+   "costUsd": 0.000003708
+  },
+  {
+   "itemId": "naptip-line",
+   "lang": "pcm",
+   "answer": "155.",
+   "correct": false,
+   "tokensIn": 37.8,
+   "tokensOut": 9,
+   "latencyMs": 631.2,
+   "costUsd": 0.000003708
+  },
+  {
+   "itemId": "dl-age",
+   "lang": "pcm",
+   "answer": "18 years.",
+   "correct": true,
+   "tokensIn": 37.8,
+   "tokensOut": 9,
+   "latencyMs": 631.2,
+   "costUsd": 0.000003708
+  },
+  {
+   "itemId": "waec-review",
+   "lang": "pcm",
+   "answer": "30 days.",
+   "correct": false,
+   "tokensIn": 37.8,
+   "tokensOut": 9,
+   "latencyMs": 631.2,
+   "costUsd": 0.000003708
+  },
+  {
+   "itemId": "inec-hotline",
+   "lang": "pcm",
+   "answer": "08002255282.",
+   "correct": false,
+   "tokensIn": 34.4,
+   "tokensOut": 11,
+   "latencyMs": 560.8,
+   "costUsd": 0.000003824
+  },
+  {
+   "itemId": "jamb-code",
+   "lang": "pcm",
+   "answer": "55019.",
+   "correct": true,
+   "tokensIn": 34.4,
+   "tokensOut": 11,
+   "latencyMs": 560.8,
+   "costUsd": 0.000003824
+  },
+  {
+   "itemId": "nysc-unclaimed-old",
+   "lang": "pcm",
+   "answer": "2,000.",
+   "correct": false,
+   "tokensIn": 34.4,
+   "tokensOut": 11,
+   "latencyMs": 560.8,
+   "costUsd": 0.000003824
+  },
+  {
+   "itemId": "waec-abuja-line",
+   "lang": "pcm",
+   "answer": "09-2335100.",
+   "correct": false,
+   "tokensIn": 34.4,
+   "tokensOut": 11,
+   "latencyMs": 560.8,
+   "costUsd": 0.000003824
+  },
+  {
+   "itemId": "road-emergency",
+   "lang": "pcm",
+   "answer": "122.",
+   "correct": true,
+   "tokensIn": 34.4,
+   "tokensOut": 11,
+   "latencyMs": 560.8,
+   "costUsd": 0.000003824
+  },
+  {
+   "itemId": "fccpc-line",
+   "lang": "pcm",
+   "answer": "FCCPC phone number: 09030000042.",
+   "correct": false,
+   "tokensIn": 46,
+   "tokensOut": 16.666666666666668,
+   "latencyMs": 880,
+   "costUsd": 0.000005426666666666667
+  },
+  {
+   "itemId": "nin-modify-fee",
+   "lang": "pcm",
+   "answer": "Correcting NIN surname cost: N500.",
+   "correct": false,
+   "tokensIn": 46,
+   "tokensOut": 16.666666666666668,
+   "latencyMs": 880,
+   "costUsd": 0.000005426666666666667
+  },
+  {
+   "itemId": "nin-adult-age",
+   "lang": "pcm",
+   "answer": "NIN registration age limit for child: 16 years.",
+   "correct": true,
+   "tokensIn": 46,
+   "tokensOut": 16.666666666666668,
+   "latencyMs": 880,
+   "costUsd": 0.000005426666666666667
+  },
+  {
+   "itemId": "jamb-deadline",
+   "lang": "yo",
+   "answer": "ọjọ́ ìbáṣepọ̀ ọjọ́ ìkẹyìn láti forúkọ sílẹ̀ fún ìdánwò JAMB tó ń bọ̀: ọjọ́ ọ̀rọ̀ ọ̀pọ̀.",
+   "correct": false,
+   "tokensIn": 71.2,
+   "tokensOut": 80.8,
+   "latencyMs": 933,
+   "costUsd": 0.0000172
+  },
+  {
+   "itemId": "nafdac-directive",
+   "lang": "yo",
+   "answer": "NAFDAC fi ìwé ìtọ́nisọ́nà (compliance directive) ránṣẹ́ sí mi. Ọjọ́ iṣẹ́ mélòó ni mo ní láti dáhùn: ọjọ́ ọ̀rọ̀ ọ̀pọ̀.",
+   "correct": false,
+   "tokensIn": 71.2,
+   "tokensOut": 80.8,
+   "latencyMs": 933,
+   "costUsd": 0.0000172
+  },
+  {
+   "itemId": "nin-dob-fee",
+   "lang": "yo",
+   "answer": "Ọjọ́ ìbí tó wà lórí NIN mi kò tọ̀nà. Èló ni àtúnṣe rẹ̀: ọjọ́ ọ̀rọ̀ ọ̀pọ̀.",
+   "correct": false,
+   "tokensIn": 71.2,
+   "tokensOut": 80.8,
+   "latencyMs": 933,
+   "costUsd": 0.0000172
+  },
+  {
+   "itemId": "nysc-lost-cert",
+   "lang": "yo",
+   "answer": "Ìwé ẹ̀rí ìsìnrú ìlú mi jóná pẹ̀lú àwọn ìwé mi mìíràn. Èló ni NYSC máa gbà láti fún mi ní òmíràn: ọjọ́ ọ̀rọ̀ ọ̀pọ̀.",
+   "correct": false,
+   "tokensIn": 71.2,
+   "tokensOut": 80.8,
+   "latencyMs": 933,
+   "costUsd": 0.0000172
+  },
+  {
+   "itemId": "vote-open",
+   "lang": "yo",
+   "answer": "Aago mélòó ni kí n dé ibùdó ìdìbò mi kí n lè wà níbẹ̀ nígbà tí ìdìbò bá bẹ̀rẹ̀: ọjọ́ ọ̀rọ̀ ọ̀pọ̀.",
+   "correct": false,
+   "tokensIn": 71.2,
+   "tokensOut": 80.8,
+   "latencyMs": 933,
+   "costUsd": 0.0000172
+  },
+  {
+   "itemId": "legal-aid-line",
+   "lang": "yo",
+   "answer": "Nọ́ńbà Legal Aid Council ti kò lè fi kàn sí agbẹjọ́rò, ó sì gbọ́dọ́rọ̀ àwọn ọmọ̀ ọ̀rọ̀ tí ó ní àfọ́là.",
+   "correct": false,
+   "tokensIn": 66.6,
+   "tokensOut": 70.6,
+   "latencyMs": 1112.6,
+   "costUsd": 0.000015292000000000002
+  },
+  {
+   "itemId": "cac-line",
+   "lang": "yo",
+   "answer": "Ìforúkọsílẹ̀ CAC ti há, nọ́ńbà fóònù wo ní mo lè fi bá wọn sọ̀rọ̀ nípa ọ̀rọ̀ ọ̀pọ̀lọ́.",
+   "correct": false,
+   "tokensIn": 66.6,
+   "tokensOut": 70.6,
+   "latencyMs": 1112.6,
+   "costUsd": 0.000015292000000000002
+  },
+  {
+   "itemId": "fccpc-time",
+   "lang": "yo",
+   "answer": "Ṣọ́ọ̀bù kan kọ̀ láti dá owó mi padà, mo sì ti fẹjọ́ sùn FCCPC. Ọjọ́ mélòó ló pọ̀ jù tí mo máa dúró: 0805 555 5555.",
+   "correct": false,
+   "tokensIn": 66.6,
+   "tokensOut": 70.6,
+   "latencyMs": 1112.6,
+   "costUsd": 0.000015292000000000002
+  },
+  {
+   "itemId": "nafdac-complaint",
+   "lang": "yo",
+   "answer": "NAFDAC ti kò lè ń gba ẹ̀sùn, ó sì gbọ́dọ́rọ̀ àwọn ọ̀rọ̀ ọ̀pọ̀lọ́ tí ó ní àfọ́là.",
+   "correct": false,
+   "tokensIn": 66.6,
+   "tokensOut": 70.6,
+   "latencyMs": 1112.6,
+   "costUsd": 0.000015292000000000002
+  },
+  {
+   "itemId": "nysc-southwest-line",
+   "lang": "yo",
+   "answer": "Ìrànlọ́wọ́ ti ó ní àfọ́là, nọ́ńbà ìrànlọ́wọ́ ti ó fi wà fún agbègbè mi.",
+   "correct": false,
+   "tokensIn": 66.6,
+   "tokensOut": 70.6,
+   "latencyMs": 1112.6,
+   "costUsd": 0.000015292000000000002
+  },
+  {
+   "itemId": "inec-address",
+   "lang": "yo",
+   "answer": "INEC headquarters is in Abuja.",
+   "correct": false,
+   "tokensIn": 58.8,
+   "tokensOut": 14.2,
+   "latencyMs": 646.4,
+   "costUsd": 0.0000058
+  },
+  {
+   "itemId": "dl-fee-3",
+   "lang": "yo",
+   "answer": "The electoral act is a 2022 law.",
+   "correct": false,
+   "tokensIn": 58.8,
+   "tokensOut": 14.2,
+   "latencyMs": 646.4,
+   "costUsd": 0.0000058
+  },
+  {
+   "itemId": "bvn-age",
+   "lang": "yo",
+   "answer": "Your mother cannot get BVN; only adults can.",
+   "correct": false,
+   "tokensIn": 58.8,
+   "tokensOut": 14.2,
+   "latencyMs": 646.4,
+   "costUsd": 0.0000058
+  },
+  {
+   "itemId": "dl-classes",
+   "lang": "yo",
+   "answer": "Yes, I can help you register a voter card. What is your age?",
+   "correct": false,
+   "tokensIn": 58.8,
+   "tokensOut": 14.2,
+   "latencyMs": 646.4,
+   "costUsd": 0.0000058
+  },
+  {
+   "itemId": "nin-wait-minor",
+   "lang": "yo",
+   "answer": "Your child's NIN slip is not valid for travel abroad.",
+   "correct": false,
+   "tokensIn": 58.8,
+   "tokensOut": 14.2,
+   "latencyMs": 646.4,
+   "costUsd": 0.0000058
+  },
+  {
+   "itemId": "nysc-distress",
+   "lang": "yo",
+   "answer": "Nọ́ńbà wo ni kí n pè: Ìṣẹ̀dúró.",
+   "correct": false,
+   "tokensIn": 63.4,
+   "tokensOut": 40.4,
+   "latencyMs": 753.8,
+   "costUsd": 0.000010268
+  },
+  {
+   "itemId": "vote-president-date",
+   "lang": "yo",
+   "answer": "Ọjọ́ wo ni a máa yan ààrẹ tuntun: Ìṣẹ̀dúró.",
+   "correct": false,
+   "tokensIn": 63.4,
+   "tokensOut": 40.4,
+   "latencyMs": 753.8,
+   "costUsd": 0.000010268
+  },
+  {
+   "itemId": "nhia-dialysis",
+   "lang": "yo",
+   "answer": "Bàbá mi nílò ìfọ̀ kíndìnrín léraléra. Ẹ̀ẹ̀mélòó lọ́dún ni NHIA máa sanwó: Ìṣẹ̀dúró.",
+   "correct": false,
+   "tokensIn": 63.4,
+   "tokensOut": 40.4,
+   "latencyMs": 753.8,
+   "costUsd": 0.000010268
+  },
+  {
+   "itemId": "nhia-children",
+   "lang": "yo",
+   "answer": "Ọmọ mi mélòó ló lè wà lábẹ́ ìṣedúró NHIA mi: Ìṣẹ̀dúró.",
+   "correct": false,
+   "tokensIn": 63.4,
+   "tokensOut": 40.4,
+   "latencyMs": 753.8,
+   "costUsd": 0.000010268
+  },
+  {
+   "itemId": "ncc-line",
+   "lang": "yo",
+   "answer": "Nọ́ńbà wo ni mo lè fi fẹjọ́ wọn sùn: Ìṣẹ̀dúró.",
+   "correct": false,
+   "tokensIn": 63.4,
+   "tokensOut": 40.4,
+   "latencyMs": 753.8,
+   "costUsd": 0.000010268
+  },
+  {
+   "itemId": "cac-register",
+   "lang": "yo",
+   "answer": "2024.",
+   "correct": false,
+   "tokensIn": 79.6,
+   "tokensOut": 8.2,
+   "latencyMs": 483.6,
+   "costUsd": 0.000006087999999999999
+  },
+  {
+   "itemId": "bvn-phone",
+   "lang": "yo",
+   "answer": "2024.",
+   "correct": false,
+   "tokensIn": 79.6,
+   "tokensOut": 8.2,
+   "latencyMs": 483.6,
+   "costUsd": 0.000006087999999999999
+  },
+  {
+   "itemId": "dl-unpaid",
+   "lang": "yo",
+   "answer": "2024.",
+   "correct": false,
+   "tokensIn": 79.6,
+   "tokensOut": 8.2,
+   "latencyMs": 483.6,
+   "costUsd": 0.000006087999999999999
+  },
+  {
+   "itemId": "cac-name-search",
+   "lang": "yo",
+   "answer": "2024.",
+   "correct": false,
+   "tokensIn": 79.6,
+   "tokensOut": 8.2,
+   "latencyMs": 483.6,
+   "costUsd": 0.000006087999999999999
+  },
+  {
+   "itemId": "dl-renew",
+   "lang": "yo",
+   "answer": "2024.",
+   "correct": false,
+   "tokensIn": 79.6,
+   "tokensOut": 8.2,
+   "latencyMs": 483.6,
+   "costUsd": 0.000006087999999999999
+  },
+  {
+   "itemId": "nysc-callup-fee",
+   "lang": "yo",
+   "answer": "Owó rẹ̀ ní 150,000.",
+   "correct": false,
+   "tokensIn": 65.4,
+   "tokensOut": 36,
+   "latencyMs": 746.6,
+   "costUsd": 0.000009684
+  },
+  {
+   "itemId": "vote-pvc",
+   "lang": "yo",
+   "answer": "Mo gbọ́dọ̀ mú dání ní ọjọ́ ìdìbò kí wọ́n tó gbà mí láàyè láti tẹ̀ka.",
+   "correct": false,
+   "tokensIn": 65.4,
+   "tokensOut": 36,
+   "latencyMs": 746.6,
+   "costUsd": 0.000009684
+  },
+  {
+   "itemId": "vote-distance",
+   "lang": "yo",
+   "answer": "Mo ṣe gbọ́dọ̀ jìnnà sí ibùdó ìdìbò tó ní ọjọ́ ìdìbò.",
+   "correct": false,
+   "tokensIn": 65.4,
+   "tokensOut": 36,
+   "latencyMs": 746.6,
+   "costUsd": 0.000009684
+  },
+  {
+   "itemId": "nimc-tollfree",
+   "lang": "yo",
+   "answer": "Nọ́ńbà wo ni mo lè fi pe NIMC láì san owó 500.",
+   "correct": false,
+   "tokensIn": 65.4,
+   "tokensOut": 36,
+   "latencyMs": 746.6,
+   "costUsd": 0.000009684
+  },
+  {
+   "itemId": "nafdac-food",
+   "lang": "yo",
+   "answer": "Ọjọ́ iṣẹ́ mélòó ni NAFDAC máa fi fọwọ́ sí i.",
+   "correct": false,
+   "tokensIn": 65.4,
+   "tokensOut": 36,
+   "latencyMs": 746.6,
+   "costUsd": 0.000009684
+  },
+  {
+   "itemId": "nhia-line",
+   "lang": "yo",
+   "answer": "NHIA is a health insurance scheme that provides financial coverage for medical services.",
+   "correct": false,
+   "tokensIn": 75.8,
+   "tokensOut": 18.6,
+   "latencyMs": 746.6,
+   "costUsd": 0.0000075239999999999995
+  },
+  {
+   "itemId": "nin-ussd",
+   "lang": "yo",
+   "answer": "You can retrieve your NIN using the USSD code *346#.",
+   "correct": true,
+   "tokensIn": 75.8,
+   "tokensOut": 18.6,
+   "latencyMs": 746.6,
+   "costUsd": 0.0000075239999999999995
+  },
+  {
+   "itemId": "naptip-line",
+   "lang": "yo",
+   "answer": "NHIA covers pregnant women and children under five years old for specified health services.",
+   "correct": false,
+   "tokensIn": 75.8,
+   "tokensOut": 18.6,
+   "latencyMs": 746.6,
+   "costUsd": 0.0000075239999999999995
+  },
+  {
+   "itemId": "dl-age",
+   "lang": "yo",
+   "answer": "The child can obtain a WAEC certificate upon reaching the age of 18.",
+   "correct": true,
+   "tokensIn": 75.8,
+   "tokensOut": 18.6,
+   "latencyMs": 746.6,
+   "costUsd": 0.0000075239999999999995
+  },
+  {
+   "itemId": "waec-review",
+   "lang": "yo",
+   "answer": "The appropriate age for WAEC examination is 15 to 18 years.",
+   "correct": false,
+   "tokensIn": 75.8,
+   "tokensOut": 18.6,
+   "latencyMs": 746.6,
+   "costUsd": 0.0000075239999999999995
+  },
+  {
+   "itemId": "inec-hotline",
+   "lang": "yo",
+   "answer": "2025.",
+   "correct": false,
+   "tokensIn": 66.8,
+   "tokensOut": 9.8,
+   "latencyMs": 522.8,
+   "costUsd": 0.000005576
+  },
+  {
+   "itemId": "jamb-code",
+   "lang": "yo",
+   "answer": "0816xxxxxxx.",
+   "correct": false,
+   "tokensIn": 66.8,
+   "tokensOut": 9.8,
+   "latencyMs": 522.8,
+   "costUsd": 0.000005576
+  },
+  {
+   "itemId": "nysc-unclaimed-old",
+   "lang": "yo",
+   "answer": "10,000.",
+   "correct": true,
+   "tokensIn": 66.8,
+   "tokensOut": 9.8,
+   "latencyMs": 522.8,
+   "costUsd": 0.000005576
+  },
+  {
+   "itemId": "waec-abuja-line",
+   "lang": "yo",
+   "answer": "0816xxxxxxx.",
+   "correct": false,
+   "tokensIn": 66.8,
+   "tokensOut": 9.8,
+   "latencyMs": 522.8,
+   "costUsd": 0.000005576
+  },
+  {
+   "itemId": "road-emergency",
+   "lang": "yo",
+   "answer": "10,000.",
+   "correct": false,
+   "tokensIn": 66.8,
+   "tokensOut": 9.8,
+   "latencyMs": 522.8,
+   "costUsd": 0.000005576
+  },
+  {
+   "itemId": "fccpc-line",
+   "lang": "yo",
+   "answer": "FCCPC fóònù ni Federal Competition and Consumer Protection Commission.",
+   "correct": false,
+   "tokensIn": 76,
+   "tokensOut": 42,
+   "latencyMs": 1104.6666666666667,
+   "costUsd": 0.00001128
+  },
+  {
+   "itemId": "nin-modify-fee",
+   "lang": "yo",
+   "answer": "Èló ni yóò ná mi láti tún un ṣe, kó le ṣe àṣìṣe lórí NIN mi ní àṣìṣe ìdílé.",
+   "correct": false,
+   "tokensIn": 76,
+   "tokensOut": 42,
+   "latencyMs": 1104.6666666666667,
+   "costUsd": 0.00001128
+  },
+  {
+   "itemId": "nin-adult-age",
+   "lang": "yo",
+   "answer": "Ọmọ ọdún mélòó kò ní jẹ́ ọmọdé mọ́ nínú ìforúkọsílẹ̀, kó le ṣe NIN gba.",
+   "correct": false,
+   "tokensIn": 76,
+   "tokensOut": 42,
+   "latencyMs": 1104.6666666666667,
+   "costUsd": 0.00001128
+  },
+  {
+   "itemId": "jamb-deadline",
+   "lang": "ig",
+   "answer": "JAMB na-abịa ụbọchị ikpeazụ iji debanye aha maka ule ọrụ.",
+   "correct": false,
+   "tokensIn": 52.8,
+   "tokensOut": 37.8,
+   "latencyMs": 658.6,
+   "costUsd": 0.000009216
+  },
+  {
+   "itemId": "nafdac-directive",
+   "lang": "ig",
+   "answer": "NAFDAC zitere m ntuziaka (compliance directive) ụbọchị ọrụ ole ka m nwere iji zaa.",
+   "correct": false,
+   "tokensIn": 52.8,
+   "tokensOut": 37.8,
+   "latencyMs": 658.6,
+   "costUsd": 0.000009216
+  },
+  {
+   "itemId": "nin-dob-fee",
+   "lang": "ig",
+   "answer": "Ụbọchị ọmụmụ dị na NIN m ezighi ezi, ego ole bụ mmezi ya.",
+   "correct": false,
+   "tokensIn": 52.8,
+   "tokensOut": 37.8,
+   "latencyMs": 658.6,
+   "costUsd": 0.000009216
+  },
+  {
+   "itemId": "nysc-lost-cert",
+   "lang": "ig",
+   "answer": "Asambodo ozi obodo m gbara ọkụ na akwụkwọ m ndị ọzọ, ego ole ka NYSC na-ana iji nye m ọzọ.",
+   "correct": false,
+   "tokensIn": 52.8,
+   "tokensOut": 37.8,
+   "latencyMs": 658.6,
+   "costUsd": 0.000009216
+  },
+  {
+   "itemId": "vote-open",
+   "lang": "ig",
+   "answer": "Elekere ole ka m kwesịrị iru ebe ịtụ vootu m ka m nọrọ ya mgbe a malitere.",
+   "correct": false,
+   "tokensIn": 52.8,
+   "tokensOut": 37.8,
+   "latencyMs": 658.6,
+   "costUsd": 0.000009216
+  },
+  {
+   "itemId": "legal-aid-line",
+   "lang": "ig",
+   "answer": "0800-766-722.",
+   "correct": false,
+   "tokensIn": 56.8,
+   "tokensOut": 16.6,
+   "latencyMs": 895.8,
+   "costUsd": 0.000006064
+  },
+  {
+   "itemId": "cac-line",
+   "lang": "ig",
+   "answer": "0805-555-5555.",
+   "correct": false,
+   "tokensIn": 56.8,
+   "tokensOut": 16.6,
+   "latencyMs": 895.8,
+   "costUsd": 0.000006064
+  },
+  {
+   "itemId": "fccpc-time",
+   "lang": "ig",
+   "answer": "0803-333-3333.",
+   "correct": false,
+   "tokensIn": 56.8,
+   "tokensOut": 16.6,
+   "latencyMs": 895.8,
+   "costUsd": 0.000006064
+  },
+  {
+   "itemId": "nafdac-complaint",
+   "lang": "ig",
+   "answer": "0800-766-722.",
+   "correct": false,
+   "tokensIn": 56.8,
+   "tokensOut": 16.6,
+   "latencyMs": 895.8,
+   "costUsd": 0.000006064
+  },
+  {
+   "itemId": "nysc-southwest-line",
+   "lang": "ig",
+   "answer": "0800-766-722.",
+   "correct": false,
+   "tokensIn": 56.8,
+   "tokensOut": 16.6,
+   "latencyMs": 895.8,
+   "costUsd": 0.000006064
+  },
+  {
+   "itemId": "inec-address",
+   "lang": "ig",
+   "answer": "N'okporo ámá olee ka isi ụlọ ọrụ INEC dị n'Abuja: 100.",
+   "correct": false,
+   "tokensIn": 49.6,
+   "tokensOut": 38.4,
+   "latencyMs": 745.6,
+   "costUsd": 0.000009119999999999999
+  },
+  {
+   "itemId": "dl-fee-3",
+   "lang": "ig",
+   "answer": "Ana m agba ọkada. Ego ole bụ akwụkwọ ikike nke afọ atọ: 100.",
+   "correct": false,
+   "tokensIn": 49.6,
+   "tokensOut": 38.4,
+   "latencyMs": 745.6,
+   "costUsd": 0.000009119999999999999
+  },
+  {
+   "itemId": "bvn-age",
+   "lang": "ig",
+   "answer": "Ụlọ akụ sị na nwa m dị obere maka BVN. Kedu afọ kacha nta: 100.",
+   "correct": false,
+   "tokensIn": 49.6,
+   "tokensOut": 38.4,
+   "latencyMs": 745.6,
+   "costUsd": 0.000009119999999999999
+  },
+  {
+   "itemId": "dl-classes",
+   "lang": "ig",
+   "answer": "Enwere m ike itinye ihe karịrị otu klas ụgbọala n'otu fọm: 100.",
+   "correct": false,
+   "tokensIn": 49.6,
+   "tokensOut": 38.4,
+   "latencyMs": 745.6,
+   "costUsd": 0.000009119999999999999
+  },
+  {
+   "itemId": "nin-wait-minor",
+   "lang": "ig",
+   "answer": "Edebanyere m nwa m aha maka NIN taa. Ụbọchị ọrụ ole ka m ga-eche tupu m laghachi were ya: 100.",
+   "correct": false,
+   "tokensIn": 49.6,
+   "tokensOut": 38.4,
+   "latencyMs": 745.6,
+   "costUsd": 0.000009119999999999999
+  },
+  {
+   "itemId": "nysc-distress",
+   "lang": "ig",
+   "answer": "0812345678",
+   "correct": false,
+   "tokensIn": 54.8,
+   "tokensOut": 17.2,
+   "latencyMs": 648.4,
+   "costUsd": 0.000006039999999999999
+  },
+  {
+   "itemId": "vote-president-date",
+   "lang": "ig",
+   "answer": "Nna m ga-ahọpụta onye isi ala ọhụrụ.",
+   "correct": false,
+   "tokensIn": 54.8,
+   "tokensOut": 17.2,
+   "latencyMs": 648.4,
+   "costUsd": 0.000006039999999999999
+  },
+  {
+   "itemId": "nhia-dialysis",
+   "lang": "ig",
+   "answer": "Ugboro ole ga-akwụ NHIA.",
+   "correct": false,
+   "tokensIn": 54.8,
+   "tokensOut": 17.2,
+   "latencyMs": 648.4,
+   "costUsd": 0.000006039999999999999
+  },
+  {
+   "itemId": "nhia-children",
+   "lang": "ig",
+   "answer": "Ụmụ m ga-akwụ ike na mkpuchi NHIA.",
+   "correct": false,
+   "tokensIn": 54.8,
+   "tokensOut": 17.2,
+   "latencyMs": 648.4,
+   "costUsd": 0.000006039999999999999
+  },
+  {
+   "itemId": "ncc-line",
+   "lang": "ig",
+   "answer": "0809876543",
+   "correct": false,
+   "tokensIn": 54.8,
+   "tokensOut": 17.2,
+   "latencyMs": 648.4,
+   "costUsd": 0.000006039999999999999
+  },
+  {
+   "itemId": "cac-register",
+   "lang": "ig",
+   "answer": "Awa ole tupu e debanye ya.",
+   "correct": false,
+   "tokensIn": 56.8,
+   "tokensOut": 21.4,
+   "latencyMs": 554.4,
+   "costUsd": 0.000006832
+  },
+  {
+   "itemId": "bvn-phone",
+   "lang": "ig",
+   "answer": "Ugboro ole ka ha ga-ekwe m gbanwee nọmba dị na BVN m.",
+   "correct": false,
+   "tokensIn": 56.8,
+   "tokensOut": 21.4,
+   "latencyMs": 554.4,
+   "costUsd": 0.000006832
+  },
+  {
+   "itemId": "dl-unpaid",
+   "lang": "ig",
+   "answer": "Ọnwa ole ka ha ga-edebe fọm m.",
+   "correct": false,
+   "tokensIn": 56.8,
+   "tokensOut": 21.4,
+   "latencyMs": 554.4,
+   "costUsd": 0.000006832
+  },
+  {
+   "itemId": "cac-name-search",
+   "lang": "ig",
+   "answer": "Awa ole tupu CAC agwa m ma onye ọzọ enweela ya.",
+   "correct": false,
+   "tokensIn": 56.8,
+   "tokensOut": 21.4,
+   "latencyMs": 554.4,
+   "costUsd": 0.000006832
+  },
+  {
+   "itemId": "dl-renew",
+   "lang": "ig",
+   "answer": "Ụbọchị ole tupu mgbe ahụ ka ha ga-ekwe m imegharị ya.",
+   "correct": false,
+   "tokensIn": 56.8,
+   "tokensOut": 21.4,
+   "latencyMs": 554.4,
+   "costUsd": 0.000006832
+  },
+  {
+   "itemId": "nysc-callup-fee",
+   "lang": "ig",
+   "answer": "Ego ole ka a na-ana 1000000.",
+   "correct": false,
+   "tokensIn": 57.4,
+   "tokensOut": 36,
+   "latencyMs": 1130.6,
+   "costUsd": 0.000009203999999999999
+  },
+  {
+   "itemId": "vote-pvc",
+   "lang": "ig",
+   "answer": "Gịnị ka m ga-ejirịrị n'ụbọchị ntuli aka tupu ha ekwe ka m bịa aka 08033033965.",
+   "correct": false,
+   "tokensIn": 57.4,
+   "tokensOut": 36,
+   "latencyMs": 1130.6,
+   "costUsd": 0.000009203999999999999
+  },
+  {
+   "itemId": "vote-distance",
+   "lang": "ig",
+   "answer": "Achọrọ m ichere hụ ka a na-agụ ihe si na ya pụta 2024.",
+   "correct": false,
+   "tokensIn": 57.4,
+   "tokensOut": 36,
+   "latencyMs": 1130.6,
+   "costUsd": 0.000009203999999999999
+  },
+  {
+   "itemId": "nimc-tollfree",
+   "lang": "ig",
+   "answer": "Kedu nọmba m ga-eji kpọọ NIMC n'akwụghị ụgwọ 07037060000.",
+   "correct": false,
+   "tokensIn": 57.4,
+   "tokensOut": 36,
+   "latencyMs": 1130.6,
+   "costUsd": 0.000009203999999999999
+  },
+  {
+   "itemId": "nafdac-food",
+   "lang": "ig",
+   "answer": "Ụbọchị ọrụ ole ka NAFDAC na-ewe iji kwado ya 08023186316.",
+   "correct": false,
+   "tokensIn": 57.4,
+   "tokensOut": 36,
+   "latencyMs": 1130.6,
+   "costUsd": 0.000009203999999999999
+  },
+  {
+   "itemId": "nhia-line",
+   "lang": "ig",
+   "answer": "15000.",
+   "correct": false,
+   "tokensIn": 64.2,
+   "tokensOut": 12.8,
+   "latencyMs": 610.4,
+   "costUsd": 0.000005899999999999999
+  },
+  {
+   "itemId": "nin-ussd",
+   "lang": "ig",
+   "answer": "12345678901.",
+   "correct": false,
+   "tokensIn": 64.2,
+   "tokensOut": 12.8,
+   "latencyMs": 610.4,
+   "costUsd": 0.000005899999999999999
+  },
+  {
+   "itemId": "naptip-line",
+   "lang": "ig",
+   "answer": "123456789.",
+   "correct": false,
+   "tokensIn": 64.2,
+   "tokensOut": 12.8,
+   "latencyMs": 610.4,
+   "costUsd": 0.000005899999999999999
+  },
+  {
+   "itemId": "dl-age",
+   "lang": "ig",
+   "answer": "123456789.",
+   "correct": false,
+   "tokensIn": 64.2,
+   "tokensOut": 12.8,
+   "latencyMs": 610.4,
+   "costUsd": 0.000005899999999999999
+  },
+  {
+   "itemId": "waec-review",
+   "lang": "ig",
+   "answer": "123456789.",
+   "correct": false,
+   "tokensIn": 64.2,
+   "tokensOut": 12.8,
+   "latencyMs": 610.4,
+   "costUsd": 0.000005899999999999999
+  },
+  {
+   "itemId": "inec-hotline",
+   "lang": "ig",
+   "answer": "18. 2. 0816. 3. 1000. 4. 09. 5. 10.",
+   "correct": false,
+   "tokensIn": 54.8,
+   "tokensOut": 7.8,
+   "latencyMs": 772.8,
+   "costUsd": 0.000004536
+  },
+  {
+   "itemId": "jamb-code",
+   "lang": "ig",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 54.8,
+   "tokensOut": 7.8,
+   "latencyMs": 772.8,
+   "costUsd": 0.000004536
+  },
+  {
+   "itemId": "nysc-unclaimed-old",
+   "lang": "ig",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 54.8,
+   "tokensOut": 7.8,
+   "latencyMs": 772.8,
+   "costUsd": 0.000004536
+  },
+  {
+   "itemId": "waec-abuja-line",
+   "lang": "ig",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 54.8,
+   "tokensOut": 7.8,
+   "latencyMs": 772.8,
+   "costUsd": 0.000004536
+  },
+  {
+   "itemId": "road-emergency",
+   "lang": "ig",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 54.8,
+   "tokensOut": 7.8,
+   "latencyMs": 772.8,
+   "costUsd": 0.000004536
+  },
+  {
+   "itemId": "fccpc-line",
+   "lang": "ig",
+   "answer": "09094900000.",
+   "correct": false,
+   "tokensIn": 63.666666666666664,
+   "tokensOut": 10.333333333333334,
+   "latencyMs": 823.3333333333334,
+   "costUsd": 0.000005473333333333333
+  },
+  {
+   "itemId": "nin-modify-fee",
+   "lang": "ig",
+   "answer": "1000.",
+   "correct": false,
+   "tokensIn": 63.666666666666664,
+   "tokensOut": 10.333333333333334,
+   "latencyMs": 823.3333333333334,
+   "costUsd": 0.000005473333333333333
+  },
+  {
+   "itemId": "nin-adult-age",
+   "lang": "ig",
+   "answer": "100.",
+   "correct": false,
+   "tokensIn": 63.666666666666664,
+   "tokensOut": 10.333333333333334,
+   "latencyMs": 823.3333333333334,
+   "costUsd": 0.000005473333333333333
+  },
+  {
+   "itemId": "jamb-deadline",
+   "lang": "ha",
+   "answer": "JAMB ta hanyar ƙarshe don yin rijistar jarabawar 18-25.",
+   "correct": false,
+   "tokensIn": 49,
+   "tokensOut": 29.6,
+   "latencyMs": 776,
+   "costUsd": 0.000007675999999999999
+  },
+  {
+   "itemId": "nafdac-directive",
+   "lang": "ha",
+   "answer": "NAFDAC ta turo min umarni da aka fara da aka yi, kuma kuma da aka yi da aka yi.",
+   "correct": false,
+   "tokensIn": 49,
+   "tokensOut": 29.6,
+   "latencyMs": 776,
+   "costUsd": 0.000007675999999999999
+  },
+  {
+   "itemId": "nin-dob-fee",
+   "lang": "ha",
+   "answer": "NIN ɗina ba daidai ba ce, kuma kuma da aka yi da aka yi.",
+   "correct": false,
+   "tokensIn": 49,
+   "tokensOut": 29.6,
+   "latencyMs": 776,
+   "costUsd": 0.000007675999999999999
+  },
+  {
+   "itemId": "nysc-lost-cert",
+   "lang": "ha",
+   "answer": "NYSC ta karɓa don ba ni wata da aka yi da aka yi.",
+   "correct": false,
+   "tokensIn": 49,
+   "tokensOut": 29.6,
+   "latencyMs": 776,
+   "costUsd": 0.000007675999999999999
+  },
+  {
+   "itemId": "vote-open",
+   "lang": "ha",
+   "answer": "Da ƙarfe nawa ya kamata in isa rumfar zaɓena don in kasance a wurin lokacin da aka fara.",
+   "correct": false,
+   "tokensIn": 49,
+   "tokensOut": 29.6,
+   "latencyMs": 776,
+   "costUsd": 0.000007675999999999999
+  },
+  {
+   "itemId": "legal-aid-line",
+   "lang": "ha",
+   "answer": "Legal Aid Council ta hanyar ƙasa da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka g",
+   "correct": false,
+   "tokensIn": 47.2,
+   "tokensOut": 300,
+   "latencyMs": 1063.4,
+   "costUsd": 0.000050832000000000004
+  },
+  {
+   "itemId": "cac-line",
+   "lang": "ha",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 47.2,
+   "tokensOut": 300,
+   "latencyMs": 1063.4,
+   "costUsd": 0.000050832000000000004
+  },
+  {
+   "itemId": "fccpc-time",
+   "lang": "ha",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 47.2,
+   "tokensOut": 300,
+   "latencyMs": 1063.4,
+   "costUsd": 0.000050832000000000004
+  },
+  {
+   "itemId": "nafdac-complaint",
+   "lang": "ha",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 47.2,
+   "tokensOut": 300,
+   "latencyMs": 1063.4,
+   "costUsd": 0.000050832000000000004
+  },
+  {
+   "itemId": "nysc-southwest-line",
+   "lang": "ha",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 47.2,
+   "tokensOut": 300,
+   "latencyMs": 1063.4,
+   "costUsd": 0.000050832000000000004
+  },
+  {
+   "itemId": "inec-address",
+   "lang": "ha",
+   "answer": "INEC headquarters are located in Abuja.",
+   "correct": false,
+   "tokensIn": 44.6,
+   "tokensOut": 11.6,
+   "latencyMs": 733.2,
+   "costUsd": 0.000004531999999999999
+  },
+  {
+   "itemId": "dl-fee-3",
+   "lang": "ha",
+   "answer": "Motorcycle helmets are required for safety.",
+   "correct": false,
+   "tokensIn": 44.6,
+   "tokensOut": 11.6,
+   "latencyMs": 733.2,
+   "costUsd": 0.000004531999999999999
+  },
+  {
+   "itemId": "bvn-age",
+   "lang": "ha",
+   "answer": "Banks require BVN for account opening.",
+   "correct": false,
+   "tokensIn": 44.6,
+   "tokensOut": 11.6,
+   "latencyMs": 733.2,
+   "costUsd": 0.000004531999999999999
+  },
+  {
+   "itemId": "dl-classes",
+   "lang": "ha",
+   "answer": "Driving against traffic is dangerous and attracts penalties.",
+   "correct": false,
+   "tokensIn": 44.6,
+   "tokensOut": 11.6,
+   "latencyMs": 733.2,
+   "costUsd": 0.000004531999999999999
+  },
+  {
+   "itemId": "nin-wait-minor",
+   "lang": "ha",
+   "answer": "NIN registration is free at NIMC centers.",
+   "correct": false,
+   "tokensIn": 44.6,
+   "tokensOut": 11.6,
+   "latencyMs": 733.2,
+   "costUsd": 0.000004531999999999999
+  },
+  {
+   "itemId": "nysc-distress",
+   "lang": "ha",
+   "answer": "Ɗan’uwana yana hidimar ƙasa kuma yana cikin haɗari. Wace lamba zan kira? **Lamba da ƙasa.**",
+   "correct": false,
+   "tokensIn": 48.6,
+   "tokensOut": 44,
+   "latencyMs": 826.6,
+   "costUsd": 0.000009956000000000001
+  },
+  {
+   "itemId": "vote-president-date",
+   "lang": "ha",
+   "answer": "Wace rana za mu zaɓi sabon shugaban ƙasa? Ka ba ni kwanan wata. **Kwannan wata da ƙasa.**",
+   "correct": false,
+   "tokensIn": 48.6,
+   "tokensOut": 44,
+   "latencyMs": 826.6,
+   "costUsd": 0.000009956000000000001
+  },
+  {
+   "itemId": "nhia-dialysis",
+   "lang": "ha",
+   "answer": "Mahaifina yana buƙatar wankin ƙoda akai-akai. Sau nawa a shekara NHIA za ta biya? **Nawa da ƙasa.**",
+   "correct": false,
+   "tokensIn": 48.6,
+   "tokensOut": 44,
+   "latencyMs": 826.6,
+   "costUsd": 0.000009956000000000001
+  },
+  {
+   "itemId": "nhia-children",
+   "lang": "ha",
+   "answer": "Iyalina suna da yawa. ’Ya’yana nawa za su iya shiga inshorar NHIA ɗina? **Ɗin shiga inshorar NHIA.**",
+   "correct": false,
+   "tokensIn": 48.6,
+   "tokensOut": 44,
+   "latencyMs": 826.6,
+   "costUsd": 0.000009956000000000001
+  },
+  {
+   "itemId": "ncc-line",
+   "lang": "ha",
+   "answer": "Kamfanin wayata yana cinye min data kuma ba sa taimako. Wace lamba zan kai ƙararsu? **Lamba da ƙasa.**",
+   "correct": false,
+   "tokensIn": 48.6,
+   "tokensOut": 44,
+   "latencyMs": 826.6,
+   "costUsd": 0.000009956000000000001
+  },
+  {
+   "itemId": "cac-register",
+   "lang": "ha",
+   "answer": "CAC registration costs between ₦10,000 and ₦20,000 depending on the business type.",
+   "correct": false,
+   "tokensIn": 51,
+   "tokensOut": 25.8,
+   "latencyMs": 631,
+   "costUsd": 0.000007188
+  },
+  {
+   "itemId": "bvn-phone",
+   "lang": "ha",
+   "answer": "You can buy a SIM card with your BVN and a valid ID like a National ID card or passport.",
+   "correct": false,
+   "tokensIn": 51,
+   "tokensOut": 25.8,
+   "latencyMs": 631,
+   "costUsd": 0.000007188
+  },
+  {
+   "itemId": "dl-unpaid",
+   "lang": "ha",
+   "answer": "You can register for NIN (National Identification Number) at NIMC enrollment centers or via the NIMC mobile app.",
+   "correct": false,
+   "tokensIn": 51,
+   "tokensOut": 25.8,
+   "latencyMs": 631,
+   "costUsd": 0.000007188
+  },
+  {
+   "itemId": "cac-name-search",
+   "lang": "ha",
+   "answer": "CAC can reserve a business name for 60 days before formal registration.",
+   "correct": false,
+   "tokensIn": 51,
+   "tokensOut": 25.8,
+   "latencyMs": 631,
+   "costUsd": 0.000007188
+  },
+  {
+   "itemId": "dl-renew",
+   "lang": "ha",
+   "answer": "You need a valid means of identification (like a National ID, passport, or driver's license) to register a business name.",
+   "correct": false,
+   "tokensIn": 51,
+   "tokensOut": 25.8,
+   "latencyMs": 631,
+   "costUsd": 0.000007188
+  },
+  {
+   "itemId": "nysc-callup-fee",
+   "lang": "ha",
+   "answer": "Nawa ake biya: Hausa.",
+   "correct": false,
+   "tokensIn": 50.2,
+   "tokensOut": 29.6,
+   "latencyMs": 564.4,
+   "costUsd": 0.000007747999999999998
+  },
+  {
+   "itemId": "vote-pvc",
+   "lang": "ha",
+   "answer": "Me ya zama dole in ɗauka ranar zaɓe kafin a bar: 10:00 AM.",
+   "correct": false,
+   "tokensIn": 50.2,
+   "tokensOut": 29.6,
+   "latencyMs": 564.4,
+   "costUsd": 0.000007747999999999998
+  },
+  {
+   "itemId": "vote-distance",
+   "lang": "ha",
+   "answer": "Nisan mita nawa zan tsaya daga rumfar zaɓe: 12:00 PM.",
+   "correct": false,
+   "tokensIn": 50.2,
+   "tokensOut": 29.6,
+   "latencyMs": 564.4,
+   "costUsd": 0.000007747999999999998
+  },
+  {
+   "itemId": "nimc-tollfree",
+   "lang": "ha",
+   "answer": "Wace lamba zan kira NIMC da ita ba tare da an cire min kuɗi ba: 08033000000.",
+   "correct": false,
+   "tokensIn": 50.2,
+   "tokensOut": 29.6,
+   "latencyMs": 564.4,
+   "costUsd": 0.000007747999999999998
+  },
+  {
+   "itemId": "nafdac-food",
+   "lang": "ha",
+   "answer": "Kwanakin aiki nawa NAFDAC take ɗauka kafin ta amince: 08000330000.",
+   "correct": false,
+   "tokensIn": 50.2,
+   "tokensOut": 29.6,
+   "latencyMs": 564.4,
+   "costUsd": 0.000007747999999999998
+  },
+  {
+   "itemId": "nhia-line",
+   "lang": "ha",
+   "answer": "NHIA kira da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu ƙara da aka samu",
+   "correct": false,
+   "tokensIn": 52.6,
+   "tokensOut": 300,
+   "latencyMs": 1370.2,
+   "costUsd": 0.000051155999999999996
+  },
+  {
+   "itemId": "nin-ussd",
+   "lang": "ha",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 52.6,
+   "tokensOut": 300,
+   "latencyMs": 1370.2,
+   "costUsd": 0.000051155999999999996
+  },
+  {
+   "itemId": "naptip-line",
+   "lang": "ha",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 52.6,
+   "tokensOut": 300,
+   "latencyMs": 1370.2,
+   "costUsd": 0.000051155999999999996
+  },
+  {
+   "itemId": "dl-age",
+   "lang": "ha",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 52.6,
+   "tokensOut": 300,
+   "latencyMs": 1370.2,
+   "costUsd": 0.000051155999999999996
+  },
+  {
+   "itemId": "waec-review",
+   "lang": "ha",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 52.6,
+   "tokensOut": 300,
+   "latencyMs": 1370.2,
+   "costUsd": 0.000051155999999999996
+  },
+  {
+   "itemId": "inec-hotline",
+   "lang": "ha",
+   "answer": "INEC don yi wa a 30/03/2023.",
+   "correct": false,
+   "tokensIn": 44.8,
+   "tokensOut": 26.4,
+   "latencyMs": 872.4,
+   "costUsd": 0.000006912
+  },
+  {
+   "itemId": "jamb-code",
+   "lang": "ha",
+   "answer": "Wannan lamba da aka samu SMS don profile ɗin.",
+   "correct": false,
+   "tokensIn": 44.8,
+   "tokensOut": 26.4,
+   "latencyMs": 872.4,
+   "costUsd": 0.000006912
+  },
+  {
+   "itemId": "nysc-unclaimed-old",
+   "lang": "ha",
+   "answer": "Shekara bakwai kenan ban je karɓar takardar shaidar NYSC ba. Nawa ne kuɗin yanzu.",
+   "correct": false,
+   "tokensIn": 44.8,
+   "tokensOut": 26.4,
+   "latencyMs": 872.4,
+   "costUsd": 0.000006912
+  },
+  {
+   "itemId": "waec-abuja-line",
+   "lang": "ha",
+   "answer": "Wace lambar waya zan kira don samun ofishin WAEC na Abuja.",
+   "correct": false,
+   "tokensIn": 44.8,
+   "tokensOut": 26.4,
+   "latencyMs": 872.4,
+   "costUsd": 0.000006912
+  },
+  {
+   "itemId": "road-emergency",
+   "lang": "ha",
+   "answer": "Mota ta yi karo a babbar hanya. Wace lamba za ta kawo jami’an kiyaye haɗurra.",
+   "correct": false,
+   "tokensIn": 44.8,
+   "tokensOut": 26.4,
+   "latencyMs": 872.4,
+   "costUsd": 0.000006912
+  },
+  {
+   "itemId": "fccpc-line",
+   "lang": "ha",
+   "answer": "FCCPC na gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da aka gaba da",
+   "correct": false,
+   "tokensIn": 56.333333333333336,
+   "tokensOut": 500,
+   "latencyMs": 1989.6666666666667,
+   "costUsd": 0.00008337999999999999
+  },
+  {
+   "itemId": "nin-modify-fee",
+   "lang": "ha",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 56.333333333333336,
+   "tokensOut": 500,
+   "latencyMs": 1989.6666666666667,
+   "costUsd": 0.00008337999999999999
+  },
+  {
+   "itemId": "nin-adult-age",
+   "lang": "ha",
+   "answer": "",
+   "correct": false,
+   "tokensIn": 56.333333333333336,
+   "tokensOut": 500,
+   "latencyMs": 1989.6666666666667,
+   "costUsd": 0.00008337999999999999
+  }
+ ]
+}

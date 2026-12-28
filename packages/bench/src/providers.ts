@@ -74,7 +74,7 @@ export function openAiCompatible(cfg: {
       const text = body.choices?.[0]?.message?.content?.trim() ?? ''
       if (!text) throw new ProviderError('BAD_REPLY', `${cfg.label} returned an empty reply.`)
       return {
-        text, model: body.model ?? cfg.model,
+        text, model: (body.model ?? cfg.model).replace(/^\/.*\//, ''), // local servers report a file path
         tokensIn: body.usage?.prompt_tokens ?? 0, tokensOut: body.usage?.completion_tokens ?? 0,
         latencyMs: Math.round(performance.now() - started),
       }

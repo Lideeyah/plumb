@@ -1,0 +1,96 @@
+{
+ "schema": 1,
+ "runId": "20261228T0920-token-tax",
+ "measuredAt": "2026-12-28T09:20:09.978Z",
+ "publishedSource": "arXiv 2606.24460. Published figures are tokens per word relative to English; the multiplier here is tokens per unit of the same content.",
+ "rows": [
+  {
+   "tokeniser": "o200k_base",
+   "lang": "yo",
+   "corpus": "Belebele passages",
+   "pairs": 488,
+   "englishTokens": 46922,
+   "languageTokens": 101807,
+   "multiplier": 2.169707173607263,
+   "perWordMultiplier": 1.8793538442939464,
+   "published": 1.85
+  },
+  {
+   "tokeniser": "o200k_base",
+   "lang": "ig",
+   "corpus": "Belebele passages",
+   "pairs": 488,
+   "englishTokens": 46922,
+   "languageTokens": 77536,
+   "multiplier": 1.6524444823323814,
+   "perWordMultiplier": 1.464742257759233,
+   "published": 1.42
+  },
+  {
+   "tokeniser": "o200k_base",
+   "lang": "ha",
+   "corpus": "Belebele passages",
+   "pairs": 488,
+   "englishTokens": 46922,
+   "languageTokens": 72883,
+   "multiplier": 1.5532799113422275,
+   "perWordMultiplier": 1.3455697948304766,
+   "published": 1.35
+  },
+  {
+   "tokeniser": "o200k_base",
+   "lang": "pcm",
+   "corpus": "MAFAND-MT en-pcm test",
+   "pairs": 1564,
+   "englishTokens": 44303,
+   "languageTokens": 50016,
+   "multiplier": 1.1289528925806378,
+   "perWordMultiplier": 1.0289798233956087,
+   "published": 1.032
+  },
+  {
+   "tokeniser": "gemma-3",
+   "lang": "yo",
+   "corpus": "Belebele passages",
+   "pairs": 488,
+   "englishTokens": 47471,
+   "languageTokens": 113709,
+   "multiplier": 2.395336099934697,
+   "perWordMultiplier": 2.0747887837343657,
+   "published": null
+  },
+  {
+   "tokeniser": "gemma-3",
+   "lang": "ig",
+   "corpus": "Belebele passages",
+   "pairs": 488,
+   "englishTokens": 47471,
+   "languageTokens": 101614,
+   "multiplier": 2.140548966737587,
+   "perWordMultiplier": 1.8974026419077878,
+   "published": null
+  },
+  {
+   "tokeniser": "gemma-3",
+   "lang": "ha",
+   "corpus": "Belebele passages",
+   "pairs": 488,
+   "englishTokens": 47471,
+   "languageTokens": 82049,
+   "multiplier": 1.7284026036948874,
+   "perWordMultiplier": 1.4972744576529728,
+   "published": null
+  },
+  {
+   "tokeniser": "gemma-3",
+   "lang": "pcm",
+   "corpus": "MAFAND-MT en-pcm test",
+   "pairs": 1564,
+   "englishTokens": 44493,
+   "languageTokens": 50241,
+   "multiplier": 1.1291888611691727,
+   "perWordMultiplier": 1.0291948960688382,
+   "published": null
+  }
+ ]
+}

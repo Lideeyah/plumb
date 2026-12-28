@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "runId": "20261228T0951-general-afrimmlu",
+ "arm": "general-afrimmlu",
+ "seed": 7,
+ "title": "General model on AfriMMLU, the general-knowledge control",
+ "dataset": {
+  "id": "masakhane/afrimmlu",
+  "version": "96f247619673906ae4c321a3232afc67b98ea57e",
+  "split": "test, mathematics excluded"
+ },
+ "model": {
+  "id": "openai-fast",
+  "provider": "pollinations",
+  "reported": ""
+ },
+ "sampleSize": 0,
+ "batchSize": 5,
+ "startedAt": "2026-12-28T09:51:48.207Z",
+ "finishedAt": "2026-12-28T09:51:48.814Z",
+ "status": "stopped",
+ "stopReason": "QUOTA_USED: The general model has no free replies left today.",
+ "price": {
+  "inputPerM": 0.06,
+  "outputPerM": 0.16,
+  "source": "ai-gateway.vercel.sh/v1/models, nvidia/nemotron-3.5-lightning, 2026-12-28"
+ },
+ "billedUsd": 0,
+ "listPriceUsd": 0,
+ "items": []
+}
