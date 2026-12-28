@@ -1,0 +1,104 @@
+# plumb
+
+Plumb measures how often a model is wrong about Nigerian public services, works out whether the cause is missing knowledge or language, fixes the knowledge with checked statements, and lets the fix serve only if it wins on questions it has never seen. Corrections from people who use it go through the same test.
+
+- **Ask a question**: https://lideeyah.github.io/plumb/
+- **The instrument**: https://lideeyah.github.io/plumb/instrument/
+
+It is for two people. One needs to know what a NIN correction costs, in English, Pidgin, Yoruba, Igbo or Hausa. The other has to decide whether an adapted model deserves to answer them.
+
+## Run it
+
+Needs Node 22.18 or later and pnpm. No account, no key, no accelerator.
+
+```bash
+pnpm install && pnpm start
+```
+
+Then open http://localhost:4173.
+
+## What was measured
+
+43 held-out questions in five languages. Every table is generated from the files in `results/`.
+
+<!-- results:main -->
+| Held-out questions | General model alone | Plumb | Likely range for Plumb |
+| --- | --- | --- | --- |
+| English | 16.3% (7 of 43) | 25.6% (11 of 43) | 14.9% to 40.2% |
+| Pidgin | 25.6% (11 of 43) | 30.2% (13 of 43) | 18.6% to 45.1% |
+| Yoruba | 7.0% (3 of 43) | 27.9% (12 of 43) | 16.7% to 42.7% |
+| Igbo | 0.0% (0 of 43) | 11.6% (5 of 43) | 5.1% to 24.5% |
+| Hausa | 0.0% (0 of 43) | 11.6% (5 of 43) | 5.1% to 24.5% |
+| All five | 9.8% (21 of 215) | 21.4% (46 of 215) | 16.4% to 27.4% |
+
+- Gate: 27 questions won, 2 lost, net 25 against 1 needed. Verdict: passed.
+- Cost per thousand questions at list price: $0.0066 against $0.0095. Tokens per question: 64 against 90.
+- Plumb answered 22.8% of held-out questions alone and passed on the rest.
+- When it answered alone it was right 57.1% (28 of 49). Of the 55 askings whose answer is nowhere in the corpus, it should have passed on all, and wrongly answered 18.
+- **Batching may understate the general model.** It was asked 5 questions to a request. Only the 49 askings Plumb answers alone can move the gate, since both sides get the same reply on the rest. There Plumb was right 57.1% (28 of 49) and the general model 6.1% (3 of 49). It has not yet been re-asked one question at a time. It would have to be right on 28 of them to overturn the result.
+- A small open model (gemma-3-1b-it-Q4_K_M) was right 2.3% (5 of 215) closed book, and 27.0% (58 of 215) when handed the statements Plumb chose.
+<!-- /results -->
+
+Plumb is better than the general model alone here. It is still wrong most of the time on held-out questions, because it covers 52 statements and passes on what it is not sure of. The sample is small and the translations have not been reviewed by native speakers. [docs/method.md](docs/method.md) has the rest of the limits.
+
+**Why the general model fails:**
+
+<!-- results:effect -->
+| Kind of failure | Questions | Meaning |
+| --- | --- | --- |
+| Knowledge | 31 of 43 | Wrong in English and in every other language |
+| Language | 7 of 43 | Right in English, wrong in at least one other language |
+| Mixed | 5 of 43 | Wrong in English, right in another language |
+| Known | 0 of 43 | Right in all five languages |
+<!-- /results -->
+
+**What each language pays in tokens:**
+
+<!-- results:premium -->
+| Language | Tokeniser | Same content | Per word | Published, per word | Corpus | Passages |
+| --- | --- | --- | --- | --- | --- | --- |
+| Yoruba | o200k_base | 2.17× | 1.88× | 1.85× | Belebele passages | 488 |
+| Igbo | o200k_base | 1.65× | 1.46× | 1.42× | Belebele passages | 488 |
+| Hausa | o200k_base | 1.55× | 1.35× | 1.35× | Belebele passages | 488 |
+| Pidgin | o200k_base | 1.13× | 1.03× | 1.03× | MAFAND-MT en-pcm test | 1564 |
+| Yoruba | gemma-3 | 2.40× | 2.07× | not reported | Belebele passages | 488 |
+| Igbo | gemma-3 | 2.14× | 1.90× | not reported | Belebele passages | 488 |
+| Hausa | gemma-3 | 1.73× | 1.50× | not reported | Belebele passages | 488 |
+| Pidgin | gemma-3 | 1.13× | 1.03× | not reported | MAFAND-MT en-pcm test | 1564 |
+<!-- /results -->
+
+The general model is a 30B open-weight model on a free tier, not a frontier model. None could be reached without an account.
+
+## Earlier work
+
+These are other people's findings, not measurements made here.
+
+- NaijaFacts ([arXiv 2611.06504](https://arxiv.org/abs/2611.06504)): 49 to 50% accuracy on US and UK facts against 20% on Nigerian facts, asked in English. Adapting to Nigerian languages does not supply Nigerian knowledge.
+- The African Language Tax ([arXiv 2606.24460](https://arxiv.org/abs/2606.24460)): every African language measured costs more tokens than English on every tokeniser. Yoruba 1.85 to 2.55 times, Hausa 1.35 to 1.74.
+
+## Commands
+
+| Command | Does |
+| --- | --- |
+| `pnpm start` | Builds and serves both surfaces |
+| `pnpm verify` | Runs the twenty checks. Needs `npx playwright install chromium` once |
+| `pnpm test` | Unit tests |
+| `pnpm sources` | Fetches every source page again and checks each answer is still there |
+| `pnpm data` | Downloads the public datasets |
+| `pnpm bench <arm>` | Runs one measurement, for example `general-civic` |
+| `pnpm token-tax` | Measures the token premium |
+| `pnpm record` | Rebuilds the shipped history from the newest baseline |
+| `pnpm adapt` | Adds a run. Uses the Adaption platform if `ADAPTION_API_KEY` is set |
+| `pnpm report` | Rewrites the tables in these documents |
+| `pnpm run deploy` | Publishes the build to GitHub Pages |
+
+To measure a different model, set `PLUMB_GENERAL_URL`, `PLUMB_GENERAL_KEY` and `PLUMB_GENERAL_MODEL`, with `PLUMB_GENERAL_IN` and `PLUMB_GENERAL_OUT` for its price per million tokens. The five-dollar ceiling still applies.
+
+## Read next
+
+- [docs/architecture.md](docs/architecture.md): the parts and how they connect
+- [docs/method.md](docs/method.md): what is measured and where it is weak
+- [DECISIONS.md](DECISIONS.md): what was decided and why
+- [docs/verification-run.txt](docs/verification-run.txt): the last full verification run
+
+Fonts are under the SIL Open Font License, with licences beside the files in `app/src/fonts`.

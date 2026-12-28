@@ -1,0 +1,71 @@
+/** Writes the results tables in the documents from the stored result files. `--check` only compares. */
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { classify, countEffects, summarise, wilson, type ResultFile } from '@plumb/bench'
+import { CORPUS, GROUND_TRUTH, LANGS } from '@plumb/corpus'
+import { evaluate, GENERAL, indexGeneral, toGateItems } from '@plumb/gate'
+import { Runtime, type GateBody, type RunBody } from '@plumb/serve'
+import { MemoryBackend, Store, type StoredRecord } from '@plumb/store'
+import { resultFiles, SEED } from './lib.ts'
+
+const NAME = { en: 'English', pcm: 'Pidgin', yo: 'Yoruba', ig: 'Igbo', ha: 'Hausa' }
+const files = resultFiles()
+const latest = (arm: string) => files.filter((f) => f.data.arm === arm && f.data.sampleSize > 0).at(-1)?.data
+const pct = (rows: { correct: boolean }[]) => { const s = summarise(rows); return `${(s.accuracy * 100).toFixed(1)}% (${s.correct} of ${s.n})` }
+const span = (rows: { correct: boolean }[]) => { const s = summarise(rows); return wilson(s.correct, s.n).map((v) => `${(v * 100).toFixed(1)}%`).join(' to ') }
+const table = (head: string[], rows: string[][]) => [head, head.map(() => '---'), ...rows].map((r) => `| ${r.join(' | ')} |`).join('\n')
+
+export function report(): Record<string, string> {
+  const civic = latest('general-civic')!, control = latest('general-afrimmlu'), bare = latest('small-civic')!, fed = latest('small-context')!, single = latest('general-single')
+  const reader = latest('reader-civic') as unknown as { items: (ResultFile['items'][number] & { sure: boolean })[] }
+  const records = (JSON.parse(readFileSync('results/records.json', 'utf8')) as { records: StoredRecord[] }).records
+  const gate = records.filter((r) => r.kind === 'gate').at(-1) as StoredRecord<GateBody>, run = records.find((r) => r.id === gate.body.runId) as StoredRecord<RunBody>
+  const runtime = new Runtime({ store: new Store(new MemoryBackend(records)), corpus: CORPUS, items: GROUND_TRUTH, general: civic, provider: undefined as never, seed: SEED })
+  const items = toGateItems(GROUND_TRUTH), index = indexGeneral(civic)
+  const plumb = evaluate(runtime.contender(run.body.artefact.id), items, index), alone = evaluate(GENERAL, items, index)
+  const split = new Map(GROUND_TRUTH.map((i) => [i.id, i.split]))
+  const sure = reader.items.filter((r) => r.sure), outside = reader.items.filter((r) => split.get(r.itemId) === 'withheld')
+  const effects = countEffects(classify(civic.items)), total = Object.values(effects).reduce((a, b) => a + b, 0)
+  const tax = JSON.parse(readFileSync('results/token-tax.json', 'utf8')) as { rows: { tokeniser: string; lang: keyof typeof NAME; corpus: string; pairs: number; multiplier: number; perWordMultiplier: number; published: number | null }[] }
+  const g = gate.body, per = (v: number) => `$${(v * 1000).toFixed(4)}`
+
+  const accuracy = table(['Held-out questions', 'General model alone', 'Plumb', 'Likely range for Plumb'],
+    [...LANGS.map((l) => [NAME[l], pct(alone.filter((r) => r.lang === l)), pct(plumb.filter((r) => r.lang === l)), span(plumb.filter((r) => r.lang === l))]), ['All five', pct(alone), pct(plumb), span(plumb)]])
+  const alonePlumb = plumb.filter((r) => r.route === 'adapted'), same = alone.filter((_, i) => plumb[i]!.route === 'adapted')
+  const need = summarise(alonePlumb).correct - g.threshold.minNetWins + 1
+  const main = [accuracy, '',
+    `- Gate: ${g.wins} questions won, ${g.losses} lost, net ${g.net} against ${g.threshold.minNetWins} needed. Verdict: ${g.verdict}.`,
+    `- Cost per thousand questions at list price: ${per(g.candidate.costPerTaskUsd)} against ${per(g.incumbent.costPerTaskUsd)}. Tokens per question: ${g.candidate.tokensPerTask.toFixed(0)} against ${g.incumbent.tokensPerTask.toFixed(0)}.`,
+    `- Plumb answered ${(g.candidate.handledAlone * 100).toFixed(1)}% of held-out questions alone and passed on the rest.`,
+    `- When it answered alone it was right ${pct(sure)}. Of the ${outside.length} askings whose answer is nowhere in the corpus, it should have passed on all, and wrongly answered ${outside.filter((r) => r.sure).length}.`,
+    `- **Batching may understate the general model.** It was asked ${civic.batchSize} questions to a request. Only the ${same.length} askings Plumb answers alone can move the gate, since both sides get the same reply on the rest. There Plumb was right ${pct(alonePlumb)} and the general model ${pct(same)}. ${single ? `Asked one at a time, the general model was right ${pct(single.items)}.` : 'It has not yet been re-asked one question at a time.'} It would have to be right on ${need} of them to overturn the result.`,
+    `- A small open model (${bare.model.id}) was right ${pct(bare.items)} closed book, and ${pct(fed.items)} when handed the statements Plumb chose.`,
+  ].join('\n')
+  const effect = [table(['Kind of failure', 'Questions', 'Meaning'], [
+    ['Knowledge', `${effects['knowledge-failure']} of ${total}`, 'Wrong in English and in every other language'],
+    ['Language', `${effects['language-failure']} of ${total}`, 'Right in English, wrong in at least one other language'],
+    ['Mixed', `${effects.mixed} of ${total}`, 'Wrong in English, right in another language'],
+    ['Known', `${effects.known} of ${total}`, 'Right in all five languages'],
+  ]), ...(control ? ['', `Control, AfriMMLU, multiple choice, chance is 25%: ${LANGS.filter((l) => l !== 'pcm').map((l) => `${NAME[l]} ${pct(control.items.filter((r) => r.lang === l))}`).join(', ')}. Pidgin is not in the dataset.`] : [])].join('\n')
+  const premium = table(['Language', 'Tokeniser', 'Same content', 'Per word', 'Published, per word', 'Corpus', 'Passages'],
+    tax.rows.map((r) => [NAME[r.lang], r.tokeniser, `${r.multiplier.toFixed(2)}×`, `${r.perWordMultiplier.toFixed(2)}×`, r.published ? `${r.published.toFixed(2)}×` : 'not reported', r.corpus, String(r.pairs)]))
+  const runsTable = table(['Run', 'Model', 'Sample', 'Batch', 'Status', 'Finished', 'List price'],
+    files.map(({ data: d }) => [d.runId, d.model.reported || d.model.id, String(d.sampleSize), String(d.batchSize), d.status, d.finishedAt.slice(0, 16).replace('T', ' ') + ' UTC', `$${d.listPriceUsd.toFixed(5)}`]))
+  const spend = `List price across every recorded run: $${files.reduce((s, f) => s + f.data.listPriceUsd, 0).toFixed(4)}. Billed: $${files.reduce((s, f) => s + f.data.billedUsd, 0).toFixed(2)}.`
+  return { main, effect, premium, runs: runsTable, spend }
+}
+
+const DOCS = ['README.md', 'SUBMISSION.md', 'DECISIONS.md', 'docs/method.md']
+/** Returns the documents whose tables no longer match the result files. */
+export function refresh(write: boolean): string[] {
+  const blocks = report(), stale: string[] = []
+  for (const doc of DOCS.filter((d) => existsSync(d))) {
+    const before = readFileSync(doc, 'utf8')
+    const after = before.replace(/<!-- results:(\w+) -->[\s\S]*?<!-- \/results -->/g, (_, k: string) => `<!-- results:${k} -->\n${blocks[k]}\n<!-- /results -->`)
+    if (after !== before) { stale.push(doc); if (write) writeFileSync(doc, after) }
+  }
+  return stale
+}
+if (process.argv[1]?.endsWith('report.ts')) {
+  const stale = refresh(!process.argv.includes('--check'))
+  console.log(stale.length ? `${process.argv.includes('--check') ? 'Out of date' : 'Updated'}: ${stale.join(', ')}` : 'Tables match the result files')
+}
