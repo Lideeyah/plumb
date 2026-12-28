@@ -3,7 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { classify, countEffects, summarise, wilson, type ResultFile } from '@plumb/bench'
 import { CORPUS, GROUND_TRUTH, LANGS } from '@plumb/corpus'
 import { evaluate, GENERAL, indexGeneral, toGateItems } from '@plumb/gate'
-import { Runtime, type GateBody, type RunBody } from '@plumb/serve'
+import { LEAD_FLOOR, Runtime, type GateBody, type RunBody } from '@plumb/serve'
 import { MemoryBackend, Store, type StoredRecord } from '@plumb/store'
 import { resultFiles, SEED } from './lib.ts'
 
@@ -50,7 +50,12 @@ export function report(): Record<string, string> {
   const runsTable = table(['Run', 'Model', 'Sample', 'Batch', 'Status', 'Finished', 'List price'],
     files.map(({ data: d }) => [d.runId, d.model.reported || d.model.id, String(d.sampleSize), String(d.batchSize), d.status, d.finishedAt.slice(0, 16).replace('T', ' ') + ' UTC', `$${d.listPriceUsd.toFixed(5)}`]))
   const spend = `List price across every recorded run: $${files.reduce((s, f) => s + f.data.listPriceUsd, 0).toFixed(4)}. Billed: $${files.reduce((s, f) => s + f.data.billedUsd, 0).toFixed(2)}.`
-  return { main, effect, premium, runs: runsTable, spend }
+  // How often the closest statement is about the question, on held-out askings Plumb passes on.
+  const passed = GROUND_TRUTH.filter((i) => i.split !== 'train').flatMap((i) => LANGS.map((l) => ({ id: i.id, near: runtime.closest(i.question[l], l, 0)! }))).filter((x) => x.near.confidence < run.body.artefact.threshold)
+  const below = passed.filter((x) => x.near.confidence < LEAD_FLOOR), above = passed.filter((x) => x.near.confidence >= LEAD_FLOOR)
+  const about = (rows: typeof passed) => `${rows.filter((x) => x.near.document.id === x.id).length} of ${rows.length}`
+  const leads = `Plumb passes on ${passed.length} of the held-out askings. Below the floor of ${LEAD_FLOOR}, the closest statement is about the question in ${about(below)}. At or above it, ${about(above)}.`
+  return { leads, main, effect, premium, runs: runsTable, spend }
 }
 
 const DOCS = ['README.md', 'SUBMISSION.md', 'DECISIONS.md', 'docs/method.md', 'docs/architecture.md']

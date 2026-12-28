@@ -25,7 +25,7 @@ flowchart LR
 
 1. **Answer.** The serving version matches the question to a checked statement and works out how sure it is. No language model is called for this step. [`Runtime.ask`](../packages/serve/src/runtime.ts)
 2. **Confidence gate.** The confidence is calibrated, and the threshold was learned from training questions (0.71875 in the shipped version). [`Reader.read`](../packages/adapt/src/reader.ts)
-3. **Withheld answer.** Below the threshold Plumb does not give its own answer. The question goes to a general model, the reply is marked UNVERIFIED, and the closest checked statement is shown beside it as a lead.
+3. **Withheld answer.** Below the threshold Plumb does not give its own answer. The question goes to a general model, the reply is marked UNVERIFIED, and the closest checked statement is shown beside it as a lead when the match is above a measured floor.
 4. **Correction.** Someone reports the answer as wrong. That alone changes nothing. A reviewer admits it only with a source address, the words a right answer must contain, and the same question asked another way. [`Runtime.admit`](../packages/serve/src/runtime.ts)
 5. **Re-adaptation.** The adapter rebuilds from the checked statements plus admitted corrections. It relearns its matching weights, cue words, calibration and threshold. [`openAdapter`](../packages/adapt/src/open.ts)
 6. **Promotion gate.** The new version and the serving one answer the same held-out questions, with the same recorded general-model replies. The new one must win more than it loses, at no higher cost. The reviewer's reworded question is in the test, and adaptation is never shown it. [`decide`](../packages/gate/src/index.ts)
@@ -113,7 +113,7 @@ Every refusal a person can meet carries a code, a sentence, and what to do next.
 
 | What happens | What Plumb does |
 | --- | --- |
-| The general model is unreachable, slow, over its limit, or replies with nothing | Gives up after 120 seconds, stores a failed request with `GENERAL_UNREACHABLE`, says so, and still shows the closest checked statement |
+| The general model is unreachable, slow, over its limit, or replies with nothing | Gives up after 120 seconds, stores a failed request with `GENERAL_UNREACHABLE`, says so, and offers the form to supply the answer |
 | Questions arrive faster than the free tier allows | The browser waits its turn, 46 seconds apart |
 | The same request is sent twice | The second returns the first record. No second call, no second charge |
 | Spending would pass five US dollars at list price | The call is refused before it is made. Checked answers keep working |

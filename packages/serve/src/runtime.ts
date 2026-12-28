@@ -5,6 +5,15 @@ import { decide, GENERAL, indexGeneral, toGateItems, type Contender, type GateDe
 import { sha256, type Store, type StoredRecord } from '@plumb/store'
 import { PlumbError } from './errors.ts'
 
+/**
+ * The least confidence at which the closest statement is worth showing. Confidence
+ * is learned: it is the share of training questions, matched this strongly, whose
+ * closest statement was the right one, counting each question once with its own
+ * statement in the index and once without. Below one half, the closest statement
+ * is more often about something else than about the question.
+ */
+export const LEAD_FLOOR = 0.5
+
 export type SlimArtefact = Omit<Artefact, 'documents' | 'examples'> & { documentIds: string[]; correctionDocuments: CorpusDocument[]; examples: Artefact['examples'] }
 
 export interface RunBody {
@@ -167,11 +176,11 @@ export class Runtime {
     }
   }
 
-  /** The nearest checked statement, offered as a lead when nothing was matched with enough certainty. */
-  closest(question: string, lang: Lang) {
+  /** The nearest checked statement, offered as a lead when nothing was matched with enough certainty. Null when even the nearest is too far off. */
+  closest(question: string, lang: Lang, floor = LEAD_FLOOR) {
     const id = this.servingId()
     const r = (this.reader(id) ?? this.reader(this.store.list<RunBody>('run').at(-1)?.body.artefact.id ?? 'general'))?.read(clean(question), lang)
-    return r?.document ? { text: r.text, lang: r.lang, document: r.document, confidence: r.confidence } : null
+    return r?.document && r.confidence >= floor ? { text: r.text, lang: r.lang, document: r.document, confidence: r.confidence } : null
   }
 
   // ------------------------------------------------------------ corrections

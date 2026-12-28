@@ -33,11 +33,12 @@ List price across every recorded run: $0.0038. Billed: $0.00.
 
 - **GitHub Pages, static.** The Vercel team available for this build is suspended for usage, and other hosts needed new accounts. A static site also means no key can leak and nothing can run out overnight.
 - **Records stay in the visitor's browser.** The interface says so. The store is one interface with two methods, and [docs/architecture.md](docs/architecture.md#scale) shows where it is swapped and what a shared service adds.
-- **Outside answers come straight from the free tier to the browser**, one a minute and a hundred a day per address. When it does not answer, the page says so and shows the closest checked statement.
+- **Outside answers come straight from the free tier to the browser**, one a minute and a hundred a day per address. When it does not answer, the page says so and offers the form to supply the answer.
 
 ## Interface
 
-- **MEASURED on an answer** means it was checked against a named official page. STALE means official pages disagree. UNVERIFIED means it came from outside. ESTIMATED marks the closest statement when nothing matched well.
+- **MEASURED on an answer** means it was checked against a named official page. STALE means official pages disagree. UNVERIFIED means it came from outside. ESTIMATED marks the closest statement when nothing matched well enough to answer with.
+- **A distant match is not shown.** The closest statement appears only at a confidence of one half or more, the point where, on the training questions, it stops being more often about something else. [docs/method.md](docs/method.md#when-the-closest-statement-is-shown) has the measurement.
 - **"How sure" is a sentence, not a percentage.** Held-out testing showed the confidence is too high on unanswerable questions, so showing it to the public would mislead.
 - **Interface text on the question page is English.** Unreviewed machine translation of instructions could mislead people. The examples, questions and answers are in all five languages.
 - **Dark on the question page follows the device**, because that page may carry no extra controls. The instrument has a switch and starts light.

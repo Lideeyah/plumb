@@ -145,6 +145,7 @@ async function drive() {
   await page.fill('textarea', loop.question.en); await page.getByRole('button', { name: 'Ask', exact: true }).click()
   await page.locator('article.answer .lede').waitFor()
   walk.first = (await page.locator('article.answer .lede').innerText()).trim()
+  must(!await page.locator('aside.answer').count(), 'A statement about something else was offered beside an unchecked answer')
   await look(page, 'question page, answered'); await listen()
   await page.getByRole('button', { name: 'This is wrong' }).click(); await listen()
   await page.getByLabel('What is the correct answer?').fill(loop.answer)

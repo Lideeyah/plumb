@@ -6,7 +6,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { test } from 'node:test'
 import { ProviderError, SpendGuard, type Provider, type ResultFile } from '@plumb/bench'
 import { CORPUS, GROUND_TRUTH, LANGS } from '@plumb/corpus'
-import { answerKey, PlumbError, Runtime } from '@plumb/serve'
+import { answerKey, LEAD_FLOOR, PlumbError, Runtime } from '@plumb/serve'
 import { MemoryBackend, Store, type Backend, type StoredRecord } from '@plumb/store'
 
 const wrong = 'It costs 3,000 naira.'
@@ -43,6 +43,13 @@ test('failures are structured and recorded, and the spend stop holds', async () 
   assert.equal(s.body.error!.code, 'SPEND_CEILING')
   assert.equal(p.calls, 0)
   await assert.rejects(r.ask({ question: ' ', lang: 'en', key: 'k' }), (e: PlumbError) => e.code === 'EMPTY_QUESTION')
+})
+test('the closest statement is offered only when it is near enough to be about the question', async () => {
+  const r = make(provider(wrong)); await r.adapt()
+  const far = GROUND_TRUTH.find((i) => i.id === 'legal-aid-line')!, near = GROUND_TRUTH.find((i) => i.id === 'nysc-callup-fee')!
+  for (const lang of LANGS) assert.equal(r.closest(far.question[lang], lang), null, `${lang} offered an unrelated statement`)
+  assert.ok(r.closest(far.question.en, 'en', 0)!.confidence < LEAD_FLOOR, 'something was nearest, and it was held back')
+  assert.equal(r.closest(near.question.yo, 'yo')!.document.id, near.id)
 })
 test('the loop closes: wrong answer, correction, review, adaptation, gate, changed answer', async () => {
   const r = make(provider(wrong))

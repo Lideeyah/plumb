@@ -60,6 +60,18 @@ The control and the civic questions are not scored alike. The control is multipl
 | Pidgin | gemma-3 | 1.13× | 1.03× | not reported | MAFAND-MT en-pcm test | 1564 |
 <!-- /results -->
 
+## When the closest statement is shown
+
+When Plumb passes a question on, it can show the closest checked statement as a lead, marked ESTIMATED. It does so only when the match is above a floor on confidence.
+
+The floor comes from the training questions. Each is matched twice, once with its own statement in the index and once with that statement taken out, so that whatever comes closest is about something else. Confidence is the share of those matches that were right at a given strength, smoothed so that it only rises. The floor is one half: below it, the closest statement is more often about something else than about the question, and nothing is shown. The held-out questions were then used to check the floor, not to choose it.
+
+<!-- results:leads -->
+Plumb passes on 166 of the held-out askings. Below the floor of 0.5, the closest statement is about the question in 53 of 162. At or above it, 2 of 4.
+<!-- /results -->
+
+The floor is strict. It also hides some statements that would have helped, because a distant match cannot be told apart from a useful one.
+
 ## Data
 
 **Civic ground truth.** 63 questions about Nigerian public procedure, written for this project. Each has an answer, an official source page, a phrase that page contained, and the date it was checked. `pnpm sources` fetches every page again and fails an item whose phrase or key has gone. On 28 December 2026 all 63 were confirmed on 30 live pages.

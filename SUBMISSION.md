@@ -10,7 +10,7 @@
 
 1. **Answer.** Plumb matches a question, in English, Pidgin, Yoruba, Igbo or Hausa, to a statement checked against an official page.
 2. **Confidence gate.** It compares how sure it is with a threshold it learned.
-3. **Withheld answer.** Below the threshold it does not give its own answer. It asks a general model, marks the reply UNVERIFIED, and shows the closest checked statement beside it.
+3. **Withheld answer.** Below the threshold it does not give its own answer. It asks a general model, marks the reply UNVERIFIED, and shows the closest checked statement beside it only when the match is above a measured floor.
 4. **Correction.** Someone reports the answer. A reviewer confirms the fix with a source and asks the question another way, and that wording joins the gate's questions.
 5. **Re-adaptation.** The adapter rebuilds itself from the checked statements plus the correction.
 6. **Promotion gate.** Old and new versions face the same held-out questions. The new one must win more than it loses, at no higher cost, or it is refused with its margin on record.
@@ -32,7 +32,7 @@ Seven small packages: `serve` runs the loop, `adapt` learns, `gate` decides, `co
 
 ## Errors and edge cases
 
-- **The outside model fails or runs out of free replies**: the page says so and still shows the closest checked statement.
+- **The outside model fails or runs out of free replies**: the page says so and offers the form to supply the answer.
 - **The same request is sent twice**: one record, one call.
 - **The spending ceiling is reached**: the call is refused before it is made.
 - **The Adaption platform fails**: the open adapter finishes the run and the timeline says why.
@@ -85,7 +85,7 @@ Control on school questions, AfriMMLU, multiple choice, chance is 25%: English 6
 ## Five minutes
 
 1. **Ask something checked.** Open the first address, choose a language and tap an example. The answer names the official page and the day it was checked.
-2. **Ask something it does not know.** Try "I cannot afford a lawyer. What number reaches the Legal Aid Council?" It goes to an outside service, comes back marked UNVERIFIED, and the closest checked statement sits beside it. The free outside service can take a minute. If it does not answer, the page says so, and "I know the answer" opens the same correction form.
+2. **Ask something it does not know.** Try "I cannot afford a lawyer. What number reaches the Legal Aid Council?" It goes to an outside service, and comes back marked UNVERIFIED. Nothing checked is close enough to be about it, so nothing else is shown. The free outside service can take a minute. If it does not answer, the page says so, and "I know the answer" opens the same correction form.
 3. **Correct it.** Tap "This is wrong". Enter `The Legal Aid Council can be called on +234 7031915990.` and the source `https://legalaidcouncil.gov.ng`. Send it and follow the link to the queue.
 4. **Review it.** Choose Review. A right answer must contain `7031915990`. Ask it another way: "Which phone number do I call for the Legal Aid Council?" Admit it.
 5. **Adapt.** Open Adapt and run. The gate card shows the wins, the losses and the margin. Ask the first question again: the answer has changed.
